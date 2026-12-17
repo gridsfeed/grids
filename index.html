@@ -926,12 +926,6 @@ body.greels-open{overflow:hidden}
 .greels-empty h2{margin:0 0 9px;font-size:24px;font-weight:800;letter-spacing:-.024em}
 .greels-empty p{margin:0 0 24px;color:rgba(255,255,255,.74);line-height:1.62;font-size:15px;max-width:330px}
 .greels-empty .btn{width:auto;padding-left:30px;padding-right:30px}
-.greel-comments h2{margin:0;font-size:18px}
-.gc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.gc-head button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--muted);
-  background-color:var(--g-tint);background-image:var(--g-fill-soft);border:1px solid var(--g-border-soft)}
-.gc-list{max-height:52dvh;overflow-y:auto;padding:4px 0 10px}
-.gc-empty{color:var(--muted);text-align:center;padding:34px 16px;line-height:1.62;font-size:14.5px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
@@ -1363,6 +1357,114 @@ html[data-bar-tone="light"] .bar-preview .pv-logo{content:url("data:image/png;ba
   .post,.card{border-radius:24px}
   .auth-card{rotate:-.5deg}
 }
+
+/* ================================================================
+   COMENTARIOS estilo Instagram: hoja que sube desde abajo,
+   agarradera, título grande, lista limpia sin tarjetas y
+   compositor fijo abajo. Sirve igual para publicaciones y greels.
+   ================================================================ */
+.modal-wrap.sheet{align-items:flex-end;justify-content:center;padding:0}
+.modal.comments-modal{
+  width:min(640px,100%);height:min(90dvh,780px);max-height:92dvh;
+  padding:0;border-radius:28px 28px 0 0;overflow:hidden;
+  display:flex;flex-direction:column;animation:csUp .45s var(--ease-soft) both;
+}
+@keyframes csUp{from{opacity:.4;transform:translateY(56px)}to{opacity:1;transform:none}}
+.cs-handle{width:44px;height:5px;border-radius:99px;background:var(--faint);opacity:.55;
+  margin:10px auto 0;flex:none;touch-action:none;cursor:grab}
+.cs-head{display:flex;align-items:center;gap:14px;padding:8px 20px 14px;
+  border-bottom:1px solid var(--line);flex:none;touch-action:none}
+.cs-head .cs-titles{flex:1;min-width:0}
+.modal .cs-title{font-family:var(--font);font-size:clamp(30px,7vw,38px);font-weight:900;
+  letter-spacing:-.035em;line-height:1.05;margin:0;text-transform:none;color:var(--text)}
+.cs-count{color:var(--muted);font-size:13px;font-weight:700;margin-top:3px}
+.cs-close{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:var(--panel2);border:1px solid var(--g-border-soft);color:var(--text)}
+.cs-close .ic{width:19px;height:19px}
+.cs-list{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 20px 18px;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cs-row{display:flex;gap:12px;padding:12px 0;align-items:flex-start}
+.cs-row.cs-caption{border-bottom:1px solid var(--line);padding:14px 0 16px;margin-bottom:4px}
+.cs-ava{padding:0;min-height:0;flex:none;line-height:0;border-radius:50%}
+.cs-body{flex:1;min-width:0;font-size:14.5px;line-height:1.48;color:var(--text);
+  word-break:break-word;white-space:pre-wrap}
+.cs-user{display:inline;padding:0;min-height:0;font-weight:800;color:var(--text);margin-right:6px}
+.cs-body .tag,.cs-mention{color:var(--text);font-weight:800}
+.cs-meta{display:flex;align-items:center;gap:16px;margin-top:6px;
+  color:var(--faint);font-size:12.5px;font-weight:600;white-space:normal}
+.cs-meta button{padding:2px 0;min-height:0;color:var(--faint);font-size:12.5px;font-weight:700}
+.cs-meta button:hover{color:var(--text)}
+.cs-meta .cs-del-yes{color:var(--text);font-weight:900}
+.cs-empty{text-align:center;padding:52px 24px 40px;color:var(--muted)}
+.cs-empty .ic{width:52px;height:52px;color:var(--faint);margin-bottom:14px}
+.cs-empty b{display:block;color:var(--text);font-size:18px;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+.cs-empty p{margin:0;font-size:14px;line-height:1.55}
+.cs-form{display:flex;gap:10px;align-items:center;flex:none;
+  padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-top:1px solid var(--line);background:var(--g-tint-strong)}
+.cs-form input{flex:1;min-width:0;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:500;
+  background:var(--bg);color:var(--text);border:1px solid var(--g-border-soft);box-shadow:none}
+html[data-theme="light"] .cs-form input{background:#F3F1F5}
+.cs-form input::placeholder{color:var(--faint)}
+.cs-form input:focus{outline:none;border-color:var(--text);box-shadow:0 0 0 4px var(--accent-soft)}
+.cs-publish{flex:none;color:#FCFCFC;border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  background-color:#4A5D23;background-image:var(--militar);background-size:cover;background-position:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);text-shadow:0 1px 6px rgba(0,0,0,.7);
+  font-weight:800;font-size:14.5px;padding:12px 20px;transition:opacity .18s,filter .18s}
+.cs-publish:hover:not(:disabled){filter:brightness(1.16)}
+.cs-publish:disabled{opacity:.38;cursor:default;filter:grayscale(.5)}
+@media (min-width:761px){
+  .modal-wrap.sheet{padding:0 20px}
+  .modal.comments-modal{border-radius:28px;margin-bottom:22px}
+}
+
+/* ================================================================
+   MODERACIÓN inteligente: aviso en la hoja de comentarios y en el
+   muro, Crear bloqueado con candado y pantalla de baneo.
+   ================================================================ */
+.mod-note{display:flex;gap:11px;align-items:flex-start;flex:none;
+  margin:12px 16px 0;padding:13px 15px;border-radius:18px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  font-size:13.5px;line-height:1.55;animation:csUp .3s var(--ease-soft) both}
+.mod-note .ic{width:20px;height:20px;flex:none;margin-top:1px}
+.mod-note b{display:block;font-size:13px;font-weight:900;letter-spacing:.01em;margin-bottom:2px}
+.mod-note p{margin:0;color:var(--muted)}
+.mod-note .mod-ok{flex:none;align-self:center;font-weight:900;font-size:13.5px;
+  color:var(--text);background:var(--active-bg);border:1px solid var(--line);
+  border-radius:999px;padding:9px 16px}
+.wall-mod-note{margin:0 0 14px}
+.bottomnav .plus.create-locked{filter:grayscale(.65);opacity:.62}
+.bottomnav .plus.create-locked .ic{width:21px;height:21px}
+.nav-item .nav-lock{margin-left:auto;display:grid;place-items:center;color:var(--muted)}
+.nav-item .nav-lock .ic{width:16px;height:16px}
+.create-blocked-card .m-ic,.ban-card .m-ic{width:62px;height:62px;border-radius:50%;
+  display:grid;place-items:center;background:var(--text);color:var(--bg)}
+.create-blocked-card .m-ic .ic,.ban-card .m-ic .ic{width:30px;height:30px}
+.create-blocked-card{text-align:center;padding:38px 26px}
+.create-blocked-card .m-ic{margin:0 auto 16px}
+.create-blocked-card h2{margin:0 0 10px;font-size:24px;font-weight:900;letter-spacing:-.02em}
+.create-blocked-card p{color:var(--muted);line-height:1.65;margin:0 auto 8px;max-width:460px}
+#banView{position:relative;z-index:2;min-height:100dvh;display:flex;
+  align-items:center;justify-content:center;padding:34px 18px 44px}
+#banView.hidden{display:none}
+.ban-card{width:min(480px,100%);text-align:center;padding:40px 30px;border-radius:32px;
+  background:var(--panel);border:1px solid var(--line);box-shadow:var(--g-shadow-sm)}
+.ban-card .m-ic{margin:0 auto 18px}
+.ban-card h1{font-size:27px;font-weight:900;letter-spacing:-.025em;line-height:1.2;margin:0 0 12px}
+.ban-card p{color:var(--muted);line-height:1.65;margin:0 0 10px}
+.ban-card .btn{margin-top:16px}
+/* Video automático del feed sobre su portada + botón de altavoz */
+.post-media .feed-video{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0;transition:opacity .25s;cursor:pointer}
+.post-media .feed-video.playing{opacity:1}
+.post-media .feed-video-ph{aspect-ratio:4/5;background:#000}
+.sound-btn{position:absolute;right:12px;bottom:12px;z-index:3;width:40px;height:40px;
+  border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(10,12,8,.58);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sound-btn .ic{width:19px;height:19px}
+.story-viewer{position:relative}
+.story-viewer video{width:100%;max-height:72dvh;object-fit:contain;display:block;background:#000}
 </style>
 </head>
 <body>
@@ -1414,6 +1516,11 @@ html[data-bar-tone="light"] .bar-preview .pv-logo{content:url("data:image/png;ba
       <p class="auth-note">Tu cuenta, perfil y publicaciones se guardan en línea con Firebase, y una copia de tu perfil también se guarda en este dispositivo para que cargue rápido. Puedes entrar con el mismo correo desde tu iPad, un celular u otro dispositivo.</p>
     </div>
   </div>
+</section>
+
+<!-- ============ BANEO (cuenta o dispositivo) ============ -->
+<section id="banView" class="hidden" role="alert">
+  <div class="ban-card" id="banCard"></div>
 </section>
 
 <!-- ============ APP ============ -->
@@ -1472,7 +1579,7 @@ html[data-bar-tone="light"] .bar-preview .pv-logo{content:url("data:image/png;ba
 </div>
 <div id="toast" role="status"></div>
 <input type="file" id="filePost" class="file-input" accept="image/*,video/*" aria-hidden="true" tabindex="-1">
-<input type="file" id="fileStory" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
+<input type="file" id="fileStory" class="file-input" accept="image/*,video/*" aria-hidden="true" tabindex="-1">
 <input type="file" id="fileAvatar" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
 <input type="file" id="fileBanner" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
 <input type="file" id="fileChat" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
@@ -1576,14 +1683,20 @@ function toast(msg,ms){
    dispositivo también se guarda una copia del perfil propio (sin
    contraseña ni tokens) para cargar rápido y seguir visible si
    Firebase tarda o no hay conexión, además de las preferencias. */
+/* Detector de marca de agua DESACTIVADO TEMPORALMENTE (2026-12-17):
+   marcaba videos sin marca (hasta inventaba Tumblr). Todo el código del
+   detector queda dormido tras esta bandera; ninguna subida lo llama,
+   nada se manda a No interesante por marca y todo publica en Para ti
+   con watermarkSuspected=false. Para reactivarlo: poner true aquí. */
+var WATERMARK_DETECTOR_ENABLED=false;
 var PREF_KEY='grids_prefs_v1';
 var OLD_LOCAL_DB_KEY='grids_db_v1';
-var prefs={theme:'light',detector:true,bar:{type:'preset',id:'blanco'},icon:'negro',barV2:true,temaClaroV1:true};
+var prefs={theme:'light',detector:WATERMARK_DETECTOR_ENABLED,bar:{type:'preset',id:'blanco'},icon:'negro',barV2:true,temaClaroV1:true};
 try{
   var savedPrefs=JSON.parse(localStorage.getItem(PREF_KEY)||'null');
   if(savedPrefs&&typeof savedPrefs==='object'){
     if(savedPrefs.theme==='light'||savedPrefs.theme==='dark') prefs.theme=savedPrefs.theme;
-    if(typeof savedPrefs.detector==='boolean') prefs.detector=savedPrefs.detector;
+    if(typeof savedPrefs.detector==='boolean') prefs.detector=WATERMARK_DETECTOR_ENABLED&&savedPrefs.detector;
     if(savedPrefs.bar&&typeof savedPrefs.bar==='object'){
       if(savedPrefs.bar.type==='custom'&&typeof savedPrefs.bar.img==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(savedPrefs.bar.img))
         prefs.bar={type:'custom',img:savedPrefs.bar.img};
@@ -1611,11 +1724,11 @@ try{
   localStorage.removeItem(OLD_LOCAL_DB_KEY);
 }catch(e){}
 function savePrefs(){
-  DB.theme=prefs.theme; DB.detector=prefs.detector;
+  DB.theme=prefs.theme; DB.detector=WATERMARK_DETECTOR_ENABLED&&prefs.detector;
   try{ localStorage.setItem(PREF_KEY,JSON.stringify(prefs)); return true; }catch(e){ return false; }
 }
 var DB={
-  users:[],posts:[],stories:[],session:null,theme:prefs.theme,detector:prefs.detector,
+  users:[],posts:[],stories:[],session:null,theme:prefs.theme,detector:WATERMARK_DETECTOR_ENABLED&&prefs.detector,
   follows:{},notifs:{},messages:{},profileComments:{},savedPostIds:[],conversations:{},officialRequests:[],myOfficialRequest:null
 };
 var firebaseConfig={
@@ -1927,7 +2040,7 @@ function isBotAuthorPost(p){
 }
 /* Los videos de la cuenta bot etiquetada salen en Para ti para todos,
    aunque nadie la siga, y nunca caen en No interesante por ser del bot. */
-function inParaTi(p){ return p.feed==='para-ti'||(isVideoPost(p)&&isBotAuthorPost(p)); }
+function inParaTi(p){ return !!userById(p.userId)&&(p.feed==='para-ti'||(isVideoPost(p)&&isBotAuthorPost(p))); }
 function normalizeDecor(data){
   var raw=(data&&data.decor)||(data&&data.theme)||{};
   var preset=raw.preset&&PRESETS[raw.preset]?raw.preset:'libre';
@@ -1945,12 +2058,25 @@ function normalizeDecor(data){
   if(d.avatarShape!=='cuadrado') d.avatarShape='redondo';
   return d;
 }
+function mapModeration(data){
+  var mod=(data&&data.moderation)||{};
+  return {
+    strikes:Math.max(0,Number(mod.strikes)||0),
+    createBlockedUntil:Number(mod.createBlockedUntil)||0,
+    banned:!!mod.banned,
+    bannedAt:Number(mod.bannedAt)||0,
+    lastCategory:String(mod.lastCategory||''),
+    lastAt:Number(mod.lastAt)||0,
+    deviceId:String(mod.deviceId||'')
+  };
+}
 function mapUserDoc(doc){
   var data=doc.data()||{};
   return {
     id:doc.id,uid:doc.id,username:String(data.username||''),name:String(data.displayName||data.username||'Cuenta de grids'),
     bio:String(data.bio||''),avatarImg:safeImage(data.avatar)||null,decor:normalizeDecor(data),
     verified:!!data.verified,officialBadge:!!data.officialBadge,isBot:!!data.isBot,
+    moderation:mapModeration(data),
     createdAt:timestampMillis(data.createdAt),updatedAt:timestampMillis(data.updatedAt)
   };
 }
@@ -1986,6 +2112,7 @@ function profileCacheFromUser(u){
     decor:decor,
     top8:(decor.top8||[]).map(safeId).filter(Boolean).slice(0,8),
     verified:!!u.verified,officialBadge:!!u.officialBadge,isBot:!!u.isBot,
+    moderation:mapModeration(u),
     createdAt:Number(u.createdAt)||Date.now(),
     updatedAt:Number(u.updatedAt)||Date.now(),
     savedAt:Date.now()
@@ -2005,6 +2132,7 @@ function userFromProfileCache(cache){
       mood:cache.mood,song:cache.song,songArtist:cache.songArtist,top8:cache.top8
     }),
     verified:!!cache.verified,officialBadge:!!cache.officialBadge,isBot:!!cache.isBot,
+    moderation:mapModeration(cache),
     createdAt:Number(cache.createdAt)||Date.now(),
     updatedAt:Number(cache.updatedAt)||Date.now()
   };
@@ -2079,7 +2207,7 @@ function saveProfileCache(u){
   var seq=++profileCacheSaveSeq;
   var signature=JSON.stringify([cache.uid,cache.username,cache.displayName,cache.bio,
     cache.avatar,cache.banner,cache.mood,cache.song,cache.songArtist,
-    cache.theme,cache.top8,cache.verified,cache.officialBadge,cache.isBot,cache.updatedAt]);
+    cache.theme,cache.top8,cache.verified,cache.officialBadge,cache.isBot,cache.moderation,cache.updatedAt]);
   if(signature===savedProfileSignature){
     var last=readLastProfile();
     if(!last||last.username!==cache.username||last.displayName!==cache.displayName||(cache.avatar&&!last.avatar))
@@ -2205,7 +2333,7 @@ function rerenderCurrentPreserving(){
     if($('#modalWrap').classList.contains('open')) return;
     renderDeveloper($('#view')); return;
   }
-  if($('#modalWrap').classList.contains('open')) return;
+  if($('#modalWrap').classList.contains('open')){ refreshCommentsSheet(); return; }
   var saved=captureViewInputs();
   var v=$('#view');
   if(state.view==='feed') renderFeed(v);
@@ -2295,7 +2423,12 @@ function startSync(uid,force){
 
   listen(fbDb.collection('users'),function(snap){
     var previousMe=me();
-    DB.users=snap.docs.map(mapUserDoc).filter(function(u){return u.username;});
+    /* Las cuentas baneadas dejan de mostrarse a otros (sin borrar sus
+       datos): su perfil, publicaciones, greels y comentarios no salen.
+       La cuenta propia se conserva para mostrar la pantalla de baneo. */
+    DB.users=snap.docs.map(mapUserDoc).filter(function(u){
+      return u.username&&(!u.moderation.banned||u.id===uid);
+    });
     var own=userById(uid);
     if(own&&own.username){
       /* Firestore manda: la caché del dispositivo se reemplaza con la
@@ -2310,6 +2443,7 @@ function startSync(uid,force){
     maybeStripOfficialBadge();
     maybeResumeOfficialAction();
     noteInitial('users');
+    if(checkBanState()) return;
     rerenderCurrentPreserving();
   });
   listen(fbDb.collection('posts').orderBy('createdAt','desc').limit(300),function(snap){
@@ -2383,8 +2517,11 @@ function startSync(uid,force){
     var now=Date.now();
     DB.stories=snap.docs.map(function(doc){
       var data=doc.data()||{};
-      return {id:safeId(doc.id),userId:safeId(data.authorId),img:safeImage(data.image)||null,time:timestampMillis(data.createdAt),expiresAt:timestampMillis(data.expiresAt)};
-    }).filter(function(s){return s.id&&s.userId&&s.img&&s.expiresAt>now;});
+      return {id:safeId(doc.id),userId:safeId(data.authorId),img:safeImage(data.image)||null,
+        mediaType:data.mediaType==='video'?'video':'image',
+        videoMime:String(data.videoMime||'video/mp4'),videoReady:!!data.videoReady,
+        time:timestampMillis(data.createdAt),expiresAt:timestampMillis(data.expiresAt)};
+    }).filter(function(s){return s.id&&s.userId&&(s.img||s.mediaType==='video')&&s.expiresAt>now;});
     refreshAfterData();
   });
   listen(fbDb.collection('users').doc(uid).collection('savedPosts'),function(snap){
@@ -3275,6 +3412,8 @@ function pixelScan(img){
     source:best.source,zone:best.zone,reasons:reasons};
 }
 function analyzeUpload(dataUrl,filename,caption,isVideo){
+  if(!WATERMARK_DETECTOR_ENABLED)
+    return Promise.resolve({flagged:false,source:null,score:0,reasons:[]});
   return new Promise(function(resolve){
     if(isVideo||!dataUrl){
       resolve({flagged:false,source:null,score:0,reasons:[]});
@@ -3349,6 +3488,8 @@ function extractVideoFrames(file){
   });
 }
 function analyzeVideoFrames(frames,filename){
+  if(!WATERMARK_DETECTOR_ENABLED)
+    return Promise.resolve({flagged:false,source:null,score:0,reasons:[]});
   var scans=frames.map(function(frame){
     return loadImage(frame).then(function(img){ return pixelScan(img); })
       .catch(function(){ return {score:0,strong:false,weak:false,reasons:[]}; });
@@ -3385,6 +3526,10 @@ function analyzeVideoFrames(frames,filename){
 }
 function analyzeVideoFile(file){
   return extractVideoFrames(file).then(function(info){
+    if(!WATERMARK_DETECTOR_ENABLED)
+      return {analysis:{flagged:false,source:null,score:0,reasons:[]},
+        poster:info.poster,frames:info.frames,
+        duration:info.duration,width:info.width,height:info.height};
     return analyzeVideoFrames(info.frames,file.name).then(function(analysis){
       return {analysis:analysis,poster:info.poster,frames:info.frames,
         duration:info.duration,width:info.width,height:info.height};
@@ -3480,7 +3625,7 @@ function makeCleanSample(){
 }
 
 /* ================= NAVIGATION / SHELL ================= */
-var state={view:'feed',feedTab:'para-ti',profileId:null,search:'',convoId:null,openComments:{},profileTab:'posts',createMode:'post',greelsMuted:true};
+var state={view:'feed',feedTab:'para-ti',profileId:null,search:'',convoId:null,profileTab:'posts',createMode:'post',greelsMuted:true};
 var NAV=[
   {id:'feed',label:'Inicio',icon:'home'},
   {id:'explore',label:'Explorar',icon:'compass'},
@@ -3506,10 +3651,14 @@ function renderChrome(){
   $('#topAvatar').innerHTML=avatarHTML(m,42);
   $('#drawerUser').innerHTML=avatarHTML(m,52)+'<span style="min-width:0"><b>'+nameWithBadge(m)+'</b><span>@'+esc(m.username)+'</span></span><span class="chev">'+ic('chevR')+'</span>';
   function navHTML(items){
+    var createBlocked=!!createBlockInfo();
     return items.map(function(n){
       var badge=(n.badge&&unreadNotifs()>0)?'<span class="badge">'+unreadNotifs()+'</span>':'';
+      var lock=(n.id==='create'&&createBlocked)?'<span class="nav-lock" aria-hidden="true">'+ic('lock')+'</span>':'';
       var on=(state.view===n.id||(n.id==='profile'&&state.view==='profile'&&state.profileId===m.id))?' on':'';
-      return '<button class="nav-item'+on+'" data-nav="'+n.id+'"><span class="n-ic">'+ic(n.icon)+'</span>'+n.label+badge+'</button>';
+      return '<button class="nav-item'+on+'" data-nav="'+n.id+'"'+
+        (n.id==='create'&&createBlocked?' aria-label="Crear bloqueado temporalmente"':'')+
+        '><span class="n-ic">'+ic(n.icon)+'</span>'+n.label+badge+lock+'</button>';
     }).join('');
   }
   $('#drawerNav').innerHTML=
@@ -3534,8 +3683,11 @@ function renderChrome(){
   ];
   $('#bottomNav').classList.toggle('on-dark',state.view==='greels');
   var bnPrev=window.__bnBubble||null;
+  var createBlockedInfo=createBlockInfo();
   $('#bottomNav').innerHTML='<span class="bn-bubble" id="bnBubble" aria-hidden="true"></span>'+bn.map(function(n){
-    if(n.plus) return '<button data-nav="create" aria-label="Crear publicación"><span class="plus">'+ic('plus')+'</span></button>';
+    if(n.plus) return createBlockedInfo
+      ?'<button data-nav="create" aria-label="Crear bloqueado hasta el '+esc(fmtModDate(createBlockedInfo.until||Date.now()))+'"><span class="plus create-locked">'+ic('lock')+'</span></button>'
+      :'<button data-nav="create" aria-label="Crear publicación"><span class="plus">'+ic('plus')+'</span></button>';
     var on=(state.view===n.id||(n.id==='profile'&&state.view==='profile'&&state.profileId===m.id))?' on':'';
     return '<button class="'+on+'" data-nav="'+n.id+'" aria-label="'+n.label+'">'+ic(n.icon)+'<span>'+n.label+'</span></button>';
   }).join('');
@@ -3597,7 +3749,12 @@ function openDrawer(){ $('#drawer').classList.add('open'); $('#scrim').classList
 function closeDrawer(){ $('#drawer').classList.remove('open'); $('#scrim').classList.remove('open'); }
 function go(view,opts){
   opts=opts||{};
+  if(view==='create'){
+    var blocked=createBlockInfo();
+    if(blocked){ showCreateBlockedModal(blocked); return; }
+  }
   if(state.view==='greels'&&view!=='greels') stopGreels();
+  stopFeedAutoplay();
   state.view=view;
   document.body.classList.toggle('greels-open',view==='greels');
   if(view==='profile'){ state.profileId=opts.userId||me().id; state.profileTab=opts.tab||'posts'; }
@@ -3711,6 +3868,201 @@ function pushNotif(toId,type,fromId,text,opts){
   return createNotification(toId,type,text,opts);
 }
 
+/* ================= VIDEO Y AUDIO AUTOMÁTICOS =================
+   Un solo video reproduciéndose y sonando en toda la app: el más
+   visible (feed, greel actual o historia abierta). Al activarse uno
+   se pausan y silencian todos los demás; al salir de pantalla se
+   pausa. Nada se reproduce fuera de pantalla y la precarga (solo el
+   siguiente greel) nunca suena.
+   Audio: los navegadores (Safari en iPad incluido) bloquean el
+   sonido sin un toque. Se arranca en silencio solo si el navegador
+   lo exige y al primer toque/clic en cualquier parte de grids el
+   sonido del video visible se activa y queda activado para los
+   siguientes de la sesión. El botón de altavoz silencia/activa y la
+   preferencia se recuerda en el dispositivo: si la persona silenció
+   a propósito, se respeta hasta que vuelva a activar. */
+var SOUND_PREF_KEY='grids_sound_pref_v1';
+var soundOn=true;
+try{ soundOn=localStorage.getItem(SOUND_PREF_KEY)!=='off'; }catch(e){}
+var soundUnlocked=false;
+function effectiveMuted(){ return !(soundOn&&soundUnlocked); }
+function activeAnyVideo(){
+  var story=document.querySelector('.story-video');
+  if(story&&document.body.contains(story)) return story;
+  if(typeof greelsActiveId!=='undefined'&&greelsActiveId){
+    var g=document.querySelector('.greel[data-greel="'+
+      (window.CSS&&CSS.escape?CSS.escape(greelsActiveId):greelsActiveId)+
+      '"] .greel-video');
+    if(g) return g;
+  }
+  return activeFeedVideo||null;
+}
+function pauseOtherVideos(except){
+  $$('.feed-video,.greel-video,.story-video').forEach(function(v){
+    if(v!==except){ try{v.pause();}catch(e){} v.muted=true; }
+  });
+}
+function playVideoEl(video){
+  if(!video) return;
+  pauseOtherVideos(video);
+  video.playsInline=true;
+  video.setAttribute('playsinline','');
+  video.muted=effectiveMuted();
+  var pr;
+  try{ pr=video.play(); }catch(e){ pr=null; }
+  if(pr&&pr.catch) pr.catch(function(){
+    /* El navegador exigió silencio: se reproduce en silencio sin
+       cambiar la preferencia; el primer toque activará el sonido. */
+    if(!video.muted){
+      video.muted=true;
+      soundUnlocked=false;
+      syncSoundButtons();
+      var retry;
+      try{ retry=video.play(); }catch(e){ retry=null; }
+      if(retry&&retry.catch) retry.catch(function(){});
+    }
+  });
+}
+function syncSoundButtons(){
+  var muted=effectiveMuted();
+  $$('[data-sound-toggle]').forEach(function(b){
+    b.innerHTML=ic(muted?'volumeX':'volume');
+    b.setAttribute('aria-label',muted?'Activar sonido':'Silenciar');
+  });
+  if(typeof state!=='undefined') state.greelsMuted=muted;
+}
+function applySoundState(){
+  var active=activeAnyVideo();
+  $$('.feed-video,.greel-video,.story-video').forEach(function(v){
+    v.muted=(v===active)?effectiveMuted():true;
+  });
+  syncSoundButtons();
+}
+function toggleSoundPref(){
+  if(!soundUnlocked&&soundOn){
+    /* Estaba en silencio solo porque el navegador lo exigía: este
+       toque activa el sonido, no lo apaga. */
+    soundUnlocked=true;
+    applySoundState();
+    var act=activeAnyVideo();
+    if(act&&act.paused&&act.getAttribute('src')) playVideoEl(act);
+    return;
+  }
+  soundOn=!soundOn;
+  soundUnlocked=true;
+  try{ localStorage.setItem(SOUND_PREF_KEY,soundOn?'on':'off'); }catch(e){}
+  applySoundState();
+  var active=activeAnyVideo();
+  if(soundOn&&active&&active.paused&&active.getAttribute('src'))
+    playVideoEl(active);
+}
+function unlockSoundOnGesture(){
+  if(soundUnlocked) return;
+  soundUnlocked=true;
+  applySoundState();
+  var active=activeAnyVideo();
+  if(soundOn&&active&&active.getAttribute('src')&&active.paused)
+    playVideoEl(active);
+}
+document.addEventListener('pointerdown',unlockSoundOnGesture);
+document.addEventListener('keydown',unlockSoundOnGesture);
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){
+    $$('.feed-video,.greel-video,.story-video').forEach(function(v){
+      try{v.pause();}catch(e){}
+    });
+  }else{
+    var active=activeAnyVideo();
+    if(active&&active.getAttribute('src')) playVideoEl(active);
+    else refreshFeedAutoplay();
+  }
+});
+
+/* ---- Feed: solo el video más visible se reproduce ---- */
+var feedVideoObserver=null;
+var activeFeedVideo=null;
+function pickFeedVideo(){
+  var modalOpen=$('#modalWrap')&&$('#modalWrap').classList.contains('open');
+  var best=null,bestRatio=0.6;
+  $$('.feed-video').forEach(function(v){
+    if(!document.body.contains(v)) return;
+    if(modalOpen&&!$('#modalBox').contains(v)) return;
+    var ratio=v._visibleRatio||0;
+    if(ratio>=bestRatio){ bestRatio=ratio; best=v; }
+  });
+  return best;
+}
+function activateFeedVideo(video){
+  if(activeFeedVideo===video){
+    if(video.paused&&video.getAttribute('src')) playVideoEl(video);
+    return;
+  }
+  activeFeedVideo=video;
+  if(!video){
+    $$('.feed-video').forEach(function(v){ try{v.pause();}catch(e){} });
+    return;
+  }
+  pauseOtherVideos(video);
+  if(video.getAttribute('src')){ playVideoEl(video); return; }
+  var p=DB.posts.find(function(x){
+    return x.id===video.getAttribute('data-feed-video');
+  });
+  if(!p||!p.videoReady) return;
+  loadPostVideo(p).then(function(url){
+    if(activeFeedVideo!==video||!document.body.contains(video)) return;
+    video.src=url;
+    playVideoEl(video);
+  }).catch(function(){});
+}
+function refreshFeedAutoplay(){
+  if(!window.IntersectionObserver) return;
+  activateFeedVideo(pickFeedVideo());
+}
+function registerFeedVideos(root){
+  var videos=$$('.feed-video',root||document);
+  videos.forEach(function(v){
+    v.muted=effectiveMuted();
+    v.addEventListener('playing',function(){ v.classList.add('playing'); });
+    v.addEventListener('pause',function(){ v.classList.remove('playing'); });
+  });
+  syncSoundButtons();
+  if(!window.IntersectionObserver){
+    if(videos.length) activateFeedVideo(videos[0]);
+    return;
+  }
+  if(!feedVideoObserver){
+    feedVideoObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        entry.target._visibleRatio=entry.isIntersecting?entry.intersectionRatio:0;
+      });
+      refreshFeedAutoplay();
+    },{threshold:[0,0.3,0.5,0.6,0.75,0.9,1]});
+  }
+  videos.forEach(function(v){
+    if(!v._observed){ v._observed=true; feedVideoObserver.observe(v); }
+  });
+}
+function stopFeedAutoplay(){
+  if(feedVideoObserver){ feedVideoObserver.disconnect(); feedVideoObserver=null; }
+  activeFeedVideo=null;
+  $$('.feed-video').forEach(function(v){
+    v._observed=false; v._visibleRatio=0;
+    try{v.pause();}catch(e){}
+  });
+}
+function bindSoundButtons(root){
+  $$('[data-sound-toggle]',root||document).forEach(function(b){
+    if(b._soundBound) return;
+    b._soundBound=true;
+    b.addEventListener('pointerdown',function(e){ e.stopPropagation(); });
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      toggleSoundPref();
+    });
+  });
+  syncSoundButtons();
+}
+
 /* ================= POSTS ================= */
 function richText(t){
   return esc(t).replace(/#([\p{L}\p{N}_]+)/gu,'<span class="tag">#$1</span>');
@@ -3719,31 +4071,36 @@ var postVideoUrls={};
 function postMediaHTML(p){
   var badge=p.flagged?'<span class="wm-badge">'+ic('alert')+'Marca de agua'+(p.wmSource?' de '+esc(p.wmSource):'')+'</span>':'';
   if(p.mediaType==='video'){
-    var poster=p.img?'<img src="'+esc(safeImage(p.img))+'" alt="Portada del video de @'+esc((userById(p.userId)||{}).username||'')+'">':'';
+    var poster=p.img?'<img src="'+esc(safeImage(p.img))+'" alt="Portada del video de @'+esc((userById(p.userId)||{}).username||'')+'">'
+      :'<div class="feed-video-ph"></div>';
     /* El mismo video del feed es un greel: tocarlo lo abre en greels
-       en esa posición, sin duplicar el documento. */
+       en esa posición, sin duplicar el documento. En el feed se
+       reproduce solo cuando es el video más visible (uno a la vez en
+       toda la app) y se pausa al salir de pantalla. */
     var greelsBtn=p.videoReady
       ?'<button class="video-greels-btn" data-open-greel="'+esc(p.id)+'" aria-label="Ver este video en greels">'+ic('greels')+'Ver en greels</button>':'';
-    if(postVideoUrls[p.id]){
-      return '<div class="post-media"><video src="'+esc(postVideoUrls[p.id])+'" controls playsinline preload="metadata"></video>'+greelsBtn+badge+'</div>';
-    }
+    var soundBtn=p.videoReady
+      ?'<button class="sound-btn" data-sound-toggle aria-label="'+(effectiveMuted()?'Activar sonido':'Silenciar')+'">'+ic(effectiveMuted()?'volumeX':'volume')+'</button>':'';
+    var videoEl=p.videoReady
+      ?'<video class="feed-video" data-feed-video="'+esc(p.id)+'" data-open-greel="'+esc(p.id)+'" playsinline loop muted preload="none"'+
+        (postVideoUrls[p.id]?' src="'+esc(postVideoUrls[p.id])+'"':'')+
+        (p.img?' poster="'+esc(safeImage(p.img))+'"':'')+'></video>'
+      :'<span class="video-note" style="top:auto;bottom:12px;left:auto;right:12px">Video subiéndose…</span>';
     return '<div class="post-media">'+poster+
       '<span class="video-note">'+ic('video')+'Video</span>'+
-      (p.videoReady
-        ?'<button class="video-play" data-open-greel="'+esc(p.id)+'" aria-label="Ver este video en greels"><span>'+ic('play')+'</span></button>'
-        :'<span class="video-note" style="top:auto;bottom:12px;left:auto;right:12px">Video subiéndose…</span>')+
-      greelsBtn+badge+'</div>';
+      videoEl+soundBtn+greelsBtn+badge+'</div>';
   }
   if(!p.img) return '';
   return '<div class="post-media"><img src="'+esc(safeImage(p.img))+'" alt="Imagen publicada por @'+esc((userById(p.userId)||{}).username||'')+'">'+badge+'</div>';
 }
 /* El video se guarda en fragmentos base64 en Firestore (plan gratis) y
    se reconstruye como Blob al tocar reproducir. */
-function loadPostVideo(p,btn){
-  if(postVideoUrls[p.id]) return Promise.resolve(postVideoUrls[p.id]);
+var storyVideoUrls={};
+function loadVideoChunks(collection,id,mime,cache,btn){
+  if(cache[id]) return Promise.resolve(cache[id]);
   requireOnlineWrite();
   if(btn) btn.disabled=true;
-  return fbDb.collection('posts').doc(p.id).collection('videoChunks')
+  return fbDb.collection(collection).doc(id).collection('videoChunks')
     .orderBy('index','asc').get().then(function(snap){
       var parts=snap.docs.map(function(doc){ return String((doc.data()||{}).data||''); });
       if(!parts.length||parts.some(function(part){ return !part; }))
@@ -3752,13 +4109,16 @@ function loadPostVideo(p,btn){
       var binary=atob(base64);
       var bytes=new Uint8Array(binary.length);
       for(var i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
-      var blob=new Blob([bytes],{type:p.videoMime||'video/mp4'});
-      postVideoUrls[p.id]=URL.createObjectURL(blob);
-      return postVideoUrls[p.id];
+      var blob=new Blob([bytes],{type:mime||'video/mp4'});
+      cache[id]=URL.createObjectURL(blob);
+      return cache[id];
     }).catch(function(err){
       if(btn) btn.disabled=false;
       throw err;
     });
+}
+function loadPostVideo(p,btn){
+  return loadVideoChunks('posts',p.id,p.videoMime,postVideoUrls,btn);
 }
 function postHTML(p){
   var u=userById(p.userId); if(!u) return '';
@@ -3766,12 +4126,6 @@ function postHTML(p){
   var liked=p.likedBy.indexOf(m.id)>=0;
   var saved=p.savedBy.indexOf(m.id)>=0;
   var likes=p.likedBy.length;
-  var commentsOpen=state.openComments[p.id]?' open':'';
-  var comments=p.comments.map(function(c){
-    var cu=userById(c.userId); if(!cu) return '';
-    return '<div class="comment"><button data-profile="'+esc(cu.id)+'" aria-label="Ver perfil de '+esc(cu.name)+'">'+avatarHTML(cu,32)+'</button>'+
-      '<div><b>'+esc(cu.username)+verifiedBadgeHTML(cu)+'</b><span>'+esc(c.text)+'</span><span class="c-time">'+relTime(c.time)+'</span></div></div>';
-  }).join('');
   var media=postMediaHTML(p);
   return '<article class="post" data-post="'+esc(p.id)+'">'+
     '<div class="post-head">'+
@@ -3790,44 +4144,18 @@ function postHTML(p){
     '</div>'+
     '<div class="post-likes">'+fmtNum(likes)+' me gusta</div>'+
     (media&&p.text?'<div class="post-caption"><button class="cap-user" data-profile="'+esc(u.id)+'">'+esc(u.username)+'</button>'+richText(p.text)+'</div>':'')+
-    (p.comments.length?'<button class="view-comments" data-comments="'+esc(p.id)+'">'+
-      (state.openComments[p.id]?'Ocultar comentarios':'Ver '+(p.comments.length===1?'el comentario':'los '+p.comments.length+' comentarios'))+'</button>':'')+
-    '<div class="comments'+commentsOpen+'" id="comments-'+esc(p.id)+'">'+comments+
-      '<form class="comment-form" data-comment-form="'+esc(p.id)+'">'+avatarHTML(m,34)+
-      '<input type="text" placeholder="Escribe un comentario…" maxlength="1000" aria-label="Escribe un comentario">'+
-      '<button type="submit">Publicar</button></form>'+
-    '</div>'+
+    (p.comments.length?'<button class="view-comments" data-comments="'+esc(p.id)+'">Ver '+(p.comments.length===1?'el comentario':'los '+p.comments.length+' comentarios')+'</button>':'')+
   '</article>';
 }
 function bindPosts(root){
   bindProfileButtons(root);
+  registerFeedVideos(root);
+  bindSoundButtons(root);
   $$('.post-media [data-open-greel]',root).forEach(function(b){
     b.addEventListener('click',function(e){
       e.stopPropagation();
       closeModal();
       go('greels',{startId:b.getAttribute('data-open-greel')});
-    });
-  });
-  $$('[data-play-video]',root).forEach(function(b){
-    b.addEventListener('click',function(){
-      var p=DB.posts.find(function(x){return x.id===b.getAttribute('data-play-video');});
-      if(!p||b.disabled) return;
-      b.disabled=true;
-      var label=b.querySelector('span');
-      if(label) label.innerHTML=ic('scan');
-      loadPostVideo(p,b).then(function(url){
-        var media=b.closest('.post-media');
-        if(media){
-          media.innerHTML='<video src="'+esc(url)+'" controls playsinline autoplay></video>'+
-            (p.flagged?'<span class="wm-badge">'+ic('alert')+'Marca de agua'+(p.wmSource?' de '+esc(p.wmSource):'')+'</span>':'');
-          var video=media.querySelector('video');
-          if(video&&video.play) video.play().catch(function(){});
-        }
-      }).catch(function(err){
-        b.disabled=false;
-        if(label) label.innerHTML=ic('play');
-        toast(firebaseErrorMessage(err));
-      });
     });
   });
   $$('[data-follow]',root).forEach(function(b){ b.addEventListener('click',function(){ toggleFollow(b.getAttribute('data-follow')); }); });
@@ -3868,37 +4196,7 @@ function bindPosts(root){
     });
   });
   $$('[data-comments]',root).forEach(function(b){
-    b.addEventListener('click',function(){
-      var id=b.getAttribute('data-comments');
-      state.openComments[id]=!state.openComments[id];
-      var box=$('#comments-'+CSS.escape(id));
-      if(box){ box.classList.toggle('open',!!state.openComments[id]); var inp=box.querySelector('input'); if(inp&&state.openComments[id]) inp.focus(); }
-      $$('[data-comments="'+CSS.escape(id)+'"].view-comments').forEach(function(vb){
-        var post=DB.posts.find(function(x){return x.id===id;});
-        var n=post?post.comments.length:0;
-        vb.textContent=state.openComments[id]?'Ocultar comentarios':'Ver '+(n===1?'el comentario':'los '+n+' comentarios');
-      });
-    });
-  });
-  $$('[data-comment-form]',root).forEach(function(f){
-    f.addEventListener('submit',function(e){
-      e.preventDefault();
-      var inp=f.querySelector('input'), text=inp.value.trim().slice(0,1000);
-      var btn=f.querySelector('button[type="submit"]');
-      if(!text||btn.disabled) return;
-      var p=DB.posts.find(function(x){return x.id===f.getAttribute('data-comment-form');});
-      if(!p) return;
-      btn.disabled=true;
-      try{ requireOnlineWrite(); }catch(err){ btn.disabled=false; toast(firebaseErrorMessage(err)); return; }
-      state.openComments[p.id]=true;
-      fbDb.collection('posts').doc(p.id).collection('comments').add({
-        authorId:me().id,text:text,createdAt:serverTime(),updatedAt:serverTime()
-      }).then(function(){
-        inp.value='';
-        return createNotification(p.userId,'comment','comentó tu '+(isVideoPost(p)?'video':'publicación')+': “'+text.slice(0,80)+'”',{postId:p.id});
-      }).catch(function(err){ toast(firebaseErrorMessage(err)); })
-        .then(function(){ btn.disabled=false; });
-    });
+    b.addEventListener('click',function(){ openCommentsSheet(b.getAttribute('data-comments'),'post'); });
   });
   $$('[data-share]',root).forEach(function(b){
     b.addEventListener('click',function(){
@@ -3963,8 +4261,14 @@ function sortedPosts(list){ return list.slice().sort(function(a,b){return b.time
 
 function openStory(story){
   var u=userById(story.userId); if(!u) return;
+  var isVideo=story.mediaType==='video';
+  var media=isVideo
+    ?'<div class="story-viewer"><video class="story-video" playsinline loop muted preload="auto"'+
+      (story.img?' poster="'+esc(safeImage(story.img))+'"':'')+'></video>'+
+      '<button class="sound-btn" data-sound-toggle aria-label="'+(effectiveMuted()?'Activar sonido':'Silenciar')+'">'+ic(effectiveMuted()?'volumeX':'volume')+'</button></div>'
+    :'<div class="story-viewer"><img src="'+esc(safeImage(story.img))+'" alt="Historia de @'+esc(u.username)+'"></div>';
   openModal(
-    '<div class="story-viewer"><img src="'+esc(safeImage(story.img))+'" alt="Historia de @'+esc(u.username)+'"></div>'+
+    media+
     '<div style="display:flex;align-items:center;gap:12px;margin-top:18px">'+avatarHTML(u,46)+
     '<div style="flex:1;min-width:0"><b>'+nameWithBadge(u)+'</b><div style="color:var(--muted);font-size:13px">@'+esc(u.username)+' · '+relTime(story.time)+'</div></div></div>'+
     '<div class="m-actions" style="margin-top:18px">'+
@@ -3972,6 +4276,19 @@ function openStory(story){
     (story.userId===me().id?'<button class="btn btn-danger" id="storyDelete" style="width:100%">'+ic('trash')+'Borrar mi historia</button>':'')+
     '<button class="btn btn-soft" id="storyClose">Cerrar</button></div>'
   );
+  bindSoundButtons($('#modalBox'));
+  if(isVideo){
+    /* La historia en video se reproduce sola al abrirla y es el único
+       video sonando: pausa feed y greels detrás. */
+    var video=$('#modalBox .story-video');
+    pauseOtherVideos(video);
+    loadVideoChunks('stories',story.id,story.videoMime,storyVideoUrls)
+      .then(function(url){
+        if(!document.body.contains(video)) return;
+        video.src=url;
+        playVideoEl(video);
+      }).catch(function(err){ toast(firebaseErrorMessage(err)); });
+  }
   $('#storyProfile').addEventListener('click',function(){ closeModal(); go('profile',{userId:u.id}); });
   $('#storyClose').addEventListener('click',closeModal);
   var del=$('#storyDelete');
@@ -3984,18 +4301,84 @@ function openStory(story){
   });
 }
 function handleStoryFile(file){
+  var blocked=createBlockInfo();
+  if(blocked){ showCreateBlockedModal(blocked); return; }
+  if(file.type.indexOf('video/')===0){
+    if(file.size>8*1024*1024){
+      toast('Ese video pesa más de 8 MB y no cabe en Firebase gratis. Recórtalo o comprímelo; no se publicó nada.');
+      return;
+    }
+    toast('Preparando tu historia…');
+    extractVideoFrames(file).then(function(info){
+      guardVisualUpload(
+        {images:info.frames,filename:file.name||'',caption:''},
+        function(){
+          requireOnlineWrite();
+          var reader=new FileReader();
+          reader.onerror=function(){ toast('No se pudo leer el video. Prueba con otro archivo.'); };
+          reader.onload=function(){
+            var result=String(reader.result||'');
+            var base64=result.slice(result.indexOf(',')+1);
+            var chunks=[];
+            for(var i=0;i<base64.length;i+=800000) chunks.push(base64.slice(i,i+800000));
+            var ref=fbDb.collection('stories').doc();
+            var now=new Date();
+            compressImage(info.poster,900,500000).catch(function(){ return info.poster; })
+              .then(function(poster){
+                return ref.set({
+                  authorId:me().id,image:poster||null,mediaType:'video',
+                  videoMime:file.type||'video/mp4',videoChunks:chunks.length,
+                  videoReady:false,createdAt:serverTime(),
+                  expiresAt:firebase.firestore.Timestamp.fromDate(new Date(now.getTime()+24*60*60*1000))
+                });
+              }).then(function(){
+                var batch=fbDb.batch();
+                chunks.forEach(function(chunk,index){
+                  batch.set(ref.collection('videoChunks').doc(String(index)),{
+                    index:index,data:chunk,createdAt:serverTime()});
+                });
+                return batch.commit();
+              }).then(function(){
+                return ref.update({videoReady:true});
+              }).then(function(){
+                toast('Historia en video publicada por 24 horas');
+              }).catch(function(err){
+                ref.delete().catch(function(){});
+                toast(firebaseErrorMessage(err));
+              });
+          };
+          reader.readAsDataURL(file);
+        },
+        function(){ /* no se publicó: duda o sanción ya avisadas */ }
+      );
+    }).catch(function(err){ toast(firebaseErrorMessage(err)); });
+    return;
+  }
+  if(file.type.indexOf('image/')!==0){
+    toast('Elige una foto o un video de hasta 8 MB para tu historia.');
+    return;
+  }
   toast('Preparando tu historia…');
   readAndCompressImage(file,1080,850000).then(function(image){
-    requireOnlineWrite();
-    var now=new Date();
-    return fbDb.collection('stories').add({
-      authorId:me().id,image:image,createdAt:serverTime(),
-      expiresAt:firebase.firestore.Timestamp.fromDate(new Date(now.getTime()+24*60*60*1000))
-    });
-  }).then(function(){ toast('Historia publicada por 24 horas'); })
-    .catch(function(err){ toast(firebaseErrorMessage(err)); });
+    guardVisualUpload(
+      {images:[image],filename:file.name||'',caption:''},
+      function(){
+        requireOnlineWrite();
+        var now=new Date();
+        fbDb.collection('stories').add({
+          authorId:me().id,image:image,mediaType:'image',createdAt:serverTime(),
+          expiresAt:firebase.firestore.Timestamp.fromDate(new Date(now.getTime()+24*60*60*1000))
+        }).then(function(){ toast('Historia publicada por 24 horas'); })
+          .catch(function(err){ toast(firebaseErrorMessage(err)); });
+      },
+      function(){}
+    );
+  }).catch(function(err){ toast(firebaseErrorMessage(err)); });
 }
 function addStory(){
+  var blocked=createBlockInfo();
+  if(blocked){ showCreateBlockedModal(blocked); return; }
+  preloadNsfwModel().catch(function(){});
   pickFile('fileStory',handleStoryFile);
 }
 function renderFeed(v){
@@ -4092,6 +4475,9 @@ function renderFeed(v){
   });
   var sm=$('#storyMine',v);
   if(sm) sm.addEventListener('click',function(e){
+    var blockedStory=createBlockInfo();
+    if(blockedStory){ e.preventDefault(); showCreateBlockedModal(blockedStory); return; }
+    preloadNsfwModel().catch(function(){});
     if(!myStory){ armFilePicker('fileStory',handleStoryFile); return; }
     e.preventDefault();
     openModal('<div class="m-ic" style="background:var(--accent-soft);color:var(--accent)">'+ic('image')+'</div>'+
@@ -4106,6 +4492,7 @@ function renderFeed(v){
   if(sm) sm.addEventListener('keydown',function(e){
     if(e.key==='Enter'||e.key===' '){
       e.preventDefault();
+      if(createBlockInfo()){ showCreateBlockedModal(createBlockInfo()); return; }
       if(!myStory) pickFile('fileStory',handleStoryFile); else sm.click();
     }
   });
@@ -4188,7 +4575,6 @@ function renderExplore(v){
     b.addEventListener('click',function(){
       var p=DB.posts.find(function(x){return x.id===b.getAttribute('data-open-post');});
       if(p&&isVideoPost(p)){ go('greels',{startId:p.id}); return; }
-      state.openComments[p.id]=true;
       openModal('<div style="margin:-28px -28px -8px">'+postHTML(p)+'</div><button class="btn btn-soft" id="mClosePost" style="width:100%;margin-top:14px">Cerrar</button>');
       bindPosts($('#modalBox'));
       $('#mClosePost').addEventListener('click',closeModal);
@@ -4251,31 +4637,18 @@ function greelHTML(p){
         '<span class="g-count" data-comment-count="'+esc(p.id)+'">'+fmtNum(p.comments.length)+'</span></div>'+
       '<div class="g-item"><button class="g-act" data-share="'+esc(p.id)+'" aria-label="Compartir">'+ic('share')+'</button></div>'+
       '<div class="g-item"><button class="g-act'+(saved?' saved':'')+'" data-save="'+esc(p.id)+'" aria-label="Guardar">'+ic('bookmark')+'</button></div>'+
-      '<div class="g-item"><button class="g-act" data-greel-mute aria-label="'+(state.greelsMuted?'Activar sonido':'Silenciar')+'">'+ic(state.greelsMuted?'volumeX':'volume')+'</button></div>'+
+      '<div class="g-item"><button class="g-act" data-sound-toggle aria-label="'+(effectiveMuted()?'Activar sonido':'Silenciar')+'">'+ic(effectiveMuted()?'volumeX':'volume')+'</button></div>'+
       '<button class="g-disc" data-profile="'+esc(u.id)+'" aria-label="Ver perfil de '+esc(u.name)+'">'+avatarHTML(u,40)+'</button>'+
     '</div>'+
   '</article>';
 }
 function playGreelVideo(video){
   if(!video) return;
-  video.muted=state.greelsMuted;
-  var pr=video.play();
-  if(pr&&pr.catch) pr.catch(function(){
-    /* Si el navegador bloquea el sonido, se reproduce en silencio
-       y el botón de volumen lo refleja. */
-    if(!video.muted){
-      state.greelsMuted=true; video.muted=true; syncGreelMuteButtons();
-      var retry=video.play(); if(retry&&retry.catch) retry.catch(function(){});
-    }
-  });
+  /* Un solo video sonando en toda la app: playVideoEl pausa y
+     silencia feed, historias y los demás greels. */
+  playVideoEl(video);
 }
-function syncGreelMuteButtons(){
-  $$('[data-greel-mute]').forEach(function(b){
-    b.innerHTML=ic(state.greelsMuted?'volumeX':'volume');
-    b.setAttribute('aria-label',state.greelsMuted?'Activar sonido':'Silenciar');
-  });
-  $$('.greel-video').forEach(function(v){ v.muted=state.greelsMuted; });
-}
+function syncGreelMuteButtons(){ syncSoundButtons(); }
 function setGreelVideo(item,p,play){
   var video=item.querySelector('.greel-video');
   if(!video||!p.videoReady) return;
@@ -4362,42 +4735,873 @@ function bindGreelStage(item){
   var caption=item.querySelector('[data-greel-caption]');
   if(caption) caption.addEventListener('click',function(){ caption.classList.toggle('expanded'); });
 }
-function greelCommentsHTML(p){
-  if(!p.comments.length)
-    return '<div class="gc-empty">Todavía no hay comentarios.<br>Escribe el primero.</div>';
-  return p.comments.map(function(c){
-    var cu=userById(c.userId); if(!cu) return '';
-    return '<div class="comment"><button data-profile="'+esc(cu.id)+'" aria-label="Ver perfil de '+esc(cu.name)+'">'+avatarHTML(cu,34)+'</button>'+
-      '<div><b>'+esc(cu.username)+verifiedBadgeHTML(cu)+'</b><span>'+esc(c.text)+'</span><span class="c-time">'+relTime(c.time)+'</span></div></div>';
-  }).join('');
+/* ================= MODERACIÓN INTELIGENTE =================
+   Dos partes, ambas en el dispositivo antes de guardar en Firestore:
+   1) Comentarios (publicaciones, greels y muro): las palabrotas se
+      aceptan si la persona se defiende o defiende a alguien, o si es
+      una palabrota suelta sin blanco. El insulto dirigido sin defensa
+      no se publica. Amenazas, insultos discriminatorios, acoso sexual
+      y datos personales se bloquean siempre.
+   2) Contenido visual vulgar/sexual (fotos, videos, greels,
+      historias, avatar y banner): revisión con un modelo NSFW que
+      corre en el navegador (la foto no se envía a ningún servicio).
+      Solo sanciona con confianza alta; ante duda pide otro archivo
+      sin castigar. Escalera: vulgar 3 días sin Crear, parte íntima
+      7, acto sexual 14, reincidencia suma (3→7→14→30) y al 4.º
+      strike confirmado, baneo permanente de cuenta y dispositivo.
+   No hay cuentas de moderadores inventadas: es la moderación de grids. */
+/* MODERACION-INICIO */
+function modNorm(s){
+  s=String(s==null?'':s).toLowerCase();
+  s=s.replace(/ñ/g,'');
+  if(s.normalize) s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  s=s.replace(//g,'ñ');
+  s=s.replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e')
+     .replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t')
+     .replace(/@/g,'a').replace(/\$/g,'s');
+  return s;
 }
-function openGreelComments(p){
-  openModal('<div class="greel-comments">'+
-    '<div class="gc-head"><h2>Comentarios</h2><button id="gcClose" aria-label="Cerrar comentarios">'+ic('x')+'</button></div>'+
-    '<div class="gc-list" id="greelCommentsList" data-post="'+esc(p.id)+'">'+greelCommentsHTML(p)+'</div>'+
-    '<form class="comment-form" data-greel-comment-form="'+esc(p.id)+'">'+avatarHTML(me(),34)+
-    '<input type="text" placeholder="Escribe un comentario…" maxlength="1000" aria-label="Escribe un comentario">'+
-    '<button type="submit">Publicar</button></form></div>');
-  var box=$('#modalBox');
-  bindProfileButtons(box);
-  $('#gcClose').addEventListener('click',closeModal);
-  var form=box.querySelector('[data-greel-comment-form]');
+function modMentions(text){
+  var out=[],re=/@([\p{L}\p{N}_.]+)/gu,m;
+  while((m=re.exec(String(text||'')))!==null) out.push(modNorm(m[1]));
+  return out;
+}
+function modAnalyze(text){
+  var raw=String(text||'');
+  var mentions=modMentions(raw);
+  var marked=raw.replace(/(^|[\s(¡¿"'])@[\p{L}\p{N}_.]+/gu,'$1 mencionx ');
+  var norm=modNorm(marked);
+  var tokens=norm.split(/[^a-zñ]+/).filter(Boolean);
+  var extra=[];
+  /* Evasión con símbolos entre letras: m.i.e.r.d.a / p-u-t-a */
+  var joined=norm;
+  for(var i=0;i<4;i++) joined=joined.replace(/([a-zñ])[^a-zñ0-9\s]+(?=[a-zñ])/g,'$1');
+  joined.split(/[^a-zñ]+/).filter(Boolean).forEach(function(t){
+    if(tokens.indexOf(t)<0) extra.push(t);
+  });
+  /* Evasión con letras separadas por espacios: i d i o t a */
+  var run='';
+  tokens.concat(['']).forEach(function(t){
+    if(t.length===1) run+=t;
+    else{ if(run.length>=3) extra.push(run); run=''; }
+  });
+  return {tokens:tokens,extra:extra,mentions:mentions,
+    joined:' '+tokens.join(' ')+' '};
+}
+function modVariants(token){
+  var squeezed=token.replace(/(.)\1+/g,'$1');
+  var out=[token,squeezed];
+  [token,squeezed].forEach(function(t){
+    if(t.length>3&&t.slice(-1)==='s') out.push(t.slice(0,-1));
+    if(t.length>4&&t.slice(-2)==='es') out.push(t.slice(0,-2));
+  });
+  return out;
+}
+function modSet(list){
+  var s={};
+  list.forEach(function(w){ s[w]=true; s[w.replace(/(.)\1+/g,'$1')]=true; });
+  return s;
+}
+/* Palabras inocentes que jamás cuentan como insulto aunque se
+   parezcan a una palabrota (computadora, pera, cono, año...). */
+var MOD_WHITELIST=modSet(['computadora','computadoras','diputado','diputada',
+  'disputa','reputacion','pera','peras','cono','conos','ano','anos','concha',
+  'capitulo','pantalon','pantalones','caca','pipi','popo','culo_de_botella']);
+/* Insultos fuertes dirigidos a una persona. */
+var MOD_INSULT_STRONG=modSet(['idiota','imbecil','estupido','estupida',
+  'pendejo','pendeja','cabron','cabrona','culero','culera','huevon','huevona',
+  'marica','marico','perra','zorra','puta','puto','mierda','verga','animal',
+  'bestia','cerdo','cerda','puerco','puerca','rata','sapo','sapa','lambon',
+  'lambona','cobarde','basura','inutil','fracasado','fracasada','perdedor',
+  'perdedora','ignorante','ridiculo','ridicula','patetico','patetica',
+  'idiot','stupid','moron','loser','bitch','asshole','bastard','dickhead',
+  'shithead','motherfucker','fucker','whore','slut','pussy','dumbass']);
+/* Burlas de apariencia/inteligencia: solo cuentan con blanco claro. */
+var MOD_INSULT_MILD=modSet(['tonto','tonta','feo','fea','gordo','gorda',
+  'flaco','flaca','enano','enana','calvo','calva','dienton','dientona',
+  'narizon','narizona','cabezon','cabezona','burro','burra','bruto','bruta',
+  'mediocre','ugly','fat','dumb','skinny']);
+/* Insultos que como comentario solo (o "qué ___") ya van dirigidos. */
+var MOD_INSULT_LONE=modSet(['idiota','imbecil','estupido','estupida',
+  'pendejo','pendeja','cabron','cabrona','culero','culera','huevon','huevona',
+  'marica','marico','perra','zorra','puta','puto','basura','inutil',
+  'fracasado','fracasada','perdedor','perdedora','ignorante','ridiculo',
+  'ridicula','idiot','stupid','moron','loser','bitch','asshole','bastard',
+  'whore','slut']);
+/* Se bloquean siempre, aunque la persona diga que se defiende. */
+var MOD_ALWAYS_WORDS=modSet(['maricon','maricona','joto','faggot','nigger',
+  'nigga','retardado','retardada','mongolico','mongolica','sudaca','subnormal']);
+var MOD_ALWAYS_PHRASES=[
+  /\bte voy a (matar|golpear|pegar|partir|romper|violar|apuñalar|disparar|reventar|buscar)\b/,
+  /\bvoy a (matarte|golpearte|pegarte|violarte|buscarte|partirte)\b/,
+  /\bte (mato|golpeo|violo|apuñalo|disparo)\b/,
+  /\b(lo|la|los|las) voy a (matar|golpear|pegar|violar)\b/,
+  /\bi (will|ll) (kill|hurt|beat|rape) you\b/,
+  /\bkill you\b/,'kill yourself','matate','suicidate','muerete',
+  'ojala te mueras','se donde vives','retardado mental','retrasado mental',
+  /\b(negro|negra|indio|india|chino|china|moro|mora) de mierda\b/,
+  'mandame nudes','pasame nudes','pasame el pack','mandame el pack',
+  'enseñame las tetas','enseña las tetas','muestra las tetas',
+  'quiero follarte','quiero cogerte','te quiero follar','follame',
+  'quiero verte desnuda','quiero verte desnudo','desnudate',
+  'send nudes','show me your tits','show me your boobs'];
+var MOD_INSULT_PHRASES=['nadie te quiere','nadie te soporta','nadie te aguanta',
+  'no vales nada','no sirves para nada','das asco','das pena','das verguenza',
+  'chinga tu madre','hijo de puta','hija de puta','hijo de perra',
+  'hija de perra','vete a la mierda','vete al carajo','fuck you','fuck off',
+  'shut the fuck up','go to hell','nobody likes you','you suck','i hate you',
+  'te odio','todos te odian','no tienes amigos','no eres mas que un',
+  'no eres mas que una','don nadie','muerto de hambre','muerta de hambre'];
+var MOD_DEFENSE_PHRASES=['dejalo en paz','dejala en paz','dejame en paz',
+  'dejenlo en paz','dejenla en paz','dejalo tranquilo','dejala tranquila',
+  'dejame tranquilo','dejame tranquila','no le hables asi','no me hables asi',
+  'no te metas con','no se metan con','con el no te metas','con ella no te metas',
+  'no te hizo nada','no les hizo nada','no hizo nada malo','deja de burlarte',
+  'deja de insultar','deja de molestar','dejen de burlarse','dejen de insultar',
+  'yo me defiendo','me estoy defendiendo','estoy defendiendo','defiendo a',
+  'defendiendo a','defenderlo','defenderla','defenderme','en defensa de',
+  'a mi no me insultas','a mi no me hablas asi','no me insultas',
+  'no lo insultes','no la insultes','no me insultes','no insultes',
+  'respeta','respetalo','respetala','respetame','respeten','no es tu problema',
+  'metete en tus asuntos','no tienes derecho','no tiene la culpa',
+  'no es su culpa','no te burles de','no se burlen','basta de insultar',
+  'ya basta de insultar','para de insultar','no le digas eso',
+  'no me digas eso','me dijo','me llamo','me insulto','le dijo','te dijo',
+  'me esta insultando','me estan insultando','lo estan insultando',
+  'la estan insultando','estan insultando a','me acosa','me esta acosando',
+  'lo estan acosando','la estan acosando','me esta molestando',
+  'lo estan molestando','la estan molestando','deja de molestarme',
+  'me esta pegando','leave him alone','leave her alone','leave me alone',
+  'leave them alone','stop bullying','stop insulting','he did nothing',
+  'she did nothing','back off','stand up for'];
+function modPhraseHit(joined,phrases){
+  for(var i=0;i<phrases.length;i++){
+    var p=phrases[i];
+    if(p instanceof RegExp){ if(p.test(joined)) return true; }
+    else if(joined.indexOf(' '+p+' ')>=0||joined.indexOf(' '+p)>=0&&
+      joined.indexOf(p)===joined.length-p.length-1) return true;
+    else if(joined.indexOf(' '+p+' ')>=0) return true;
+  }
+  return false;
+}
+function modTokenIn(token,set){
+  if(MOD_WHITELIST[token]) return false;
+  var vs=modVariants(token);
+  for(var i=0;i<vs.length;i++) if(set[vs[i]]) return true;
+  return false;
+}
+function modDoxxing(raw,joined){
+  if(/(^|\D)6\d{3}[\s-]?\d{4}(\D|$)/.test(raw)) return true;
+  if(/\b(su|tu) (numero|telefono|direccion|cedula|correo) es\b/.test(joined)) return true;
+  if(/\b(numero|telefono|whatsapp) (es|de el|de ella)\b/.test(joined)&&/\d{4}/.test(raw)) return true;
+  return false;
+}
+/* Devuelve {ok:true} o {ok:false,reason,message}.
+   context: {prev:[{username,text,mine}],myUsername} del hilo. */
+function moderateCommentText(text,context){
+  context=context||{};
+  var a=modAnalyze(text);
+  var tokens=a.tokens, joined=a.joined;
+  var all=tokens.concat(a.extra);
+  function block(reason,message){ return {ok:false,reason:reason,message:message}; }
+  /* 1) Siempre bloqueado: amenazas, discriminación, acoso, datos. */
+  for(var i=0;i<all.length;i++){
+    if(modTokenIn(all[i],MOD_ALWAYS_WORDS))
+      return block('discriminacion','Este comentario no se publicó porque contiene un insulto discriminatorio. Eso no se permite en grids, ni defendiendo a alguien.');
+  }
+  if(modPhraseHit(joined,MOD_ALWAYS_PHRASES)){
+    var sexual=/nudes|pack|tetas|foll|cogerte|desnud|tits|boobs/.test(joined);
+    return block(sexual?'acoso':'amenaza',sexual
+      ?'Este comentario no se publicó porque es acoso sexual. Eso no se permite en grids, ni defendiendo a alguien.'
+      :'Este comentario no se publicó porque contiene una amenaza. Eso no se permite en grids, ni defendiendo a alguien.');
+  }
+  if(modDoxxing(String(text||''),joined))
+    return block('datos','Este comentario no se publicó porque parece compartir datos personales de alguien. Eso no se permite en grids.');
+  /* 2) ¿Hay insulto dirigido a una persona? */
+  var hits=[];
+  tokens.forEach(function(t,idx){
+    if(modTokenIn(t,MOD_INSULT_STRONG)) hits.push({i:idx,strong:true,word:t});
+    else if(modTokenIn(t,MOD_INSULT_MILD)) hits.push({i:idx,strong:false,word:t});
+  });
+  a.extra.forEach(function(t){
+    if(modTokenIn(t,MOD_INSULT_STRONG)) hits.push({i:-1,strong:true,word:t});
+    else if(modTokenIn(t,MOD_INSULT_MILD)) hits.push({i:-1,strong:false,word:t});
+  });
+  var phraseInsult=modPhraseHit(joined,MOD_INSULT_PHRASES);
+  var callateSolo=/^\s*(callate|shut up|largate|vete)\s*[!.]*\s*$/.test(joined.trim());
+  var directed=phraseInsult||callateSolo;
+  var strongMarkers={eres:1,sos:1,youre:1,you:1,mencionx:1,callate:1,
+    vete:1,largate:1,shut:1,estas:1};
+  var weakMarkers={tu:1,te:1,ti:1,contigo:1,your:1,usted:1};
+  hits.forEach(function(h){
+    if(directed||h.i<0){
+      /* Insulto escondido con símbolos/letras separadas: cuenta como
+         dirigido solo si hay blanco en el texto. */
+      if(h.i<0&&!directed){
+        var hasTarget=tokens.some(function(t){return strongMarkers[t]||weakMarkers[t];});
+        if(hasTarget) directed=true;
+      }
+      return;
+    }
+    for(var j=0;j<tokens.length;j++){
+      var d=Math.abs(j-h.i), t=tokens[j];
+      if(d===0) continue;
+      if(strongMarkers[t]){
+        if(t==='mencionx'){
+          if(h.strong&&d<=3&&h.word!=='mierda'&&h.word!=='verga') directed=true;
+          if(!h.strong&&d<=1) directed=true;
+        }else if(d<=4) directed=true;
+      }
+      if(h.strong&&weakMarkers[t]&&d<=3) directed=true;
+      /* "es un/una + insulto de persona" (tercera persona) */
+      if(t==='es'&&h.strong&&h.word!=='mierda'&&h.word!=='verga'&&
+         h.word!=='basura'&&j<h.i&&h.i-j<=3&&
+         (tokens[j+1]==='un'||tokens[j+1]==='una'||tokens[j+1]==='unos'||tokens[j+1]==='unas'))
+        directed=true;
+      /* "él/ella/usted es + burla" */
+      if((t==='el'||t==='ella'||t==='usted')&&j<h.i&&h.i-j<=4&&
+         tokens.slice(j,h.i).indexOf('es')>=0) directed=true;
+      /* "no seas + insulto" es orden insultante, no defensa */
+      if(t==='seas'&&j<h.i&&h.i-j<=3) directed=true;
+    }
+  });
+  /* Insulto solo o "qué ___": va dirigido a quien publicó. */
+  if(!directed){
+    var meaningful=tokens.filter(function(t){
+      return ['que','jaja','jajaja','jeje','mencionx','un','una'].indexOf(t)<0;
+    });
+    if(meaningful.length&&meaningful.length<=2&&
+       meaningful.some(function(t){return modTokenIn(t,MOD_INSULT_LONE);})&&
+       meaningful.every(function(t){return modTokenIn(t,MOD_INSULT_LONE)||
+         modTokenIn(t,MOD_INSULT_STRONG);}))
+      directed=true;
+  }
+  if(!directed&&!hits.length&&!phraseInsult) return {ok:true};
+  if(!directed) return {ok:true}; /* palabrota suelta sin blanco */
+  /* 3) Defensa: frases, negación ("no eres un idiota"), contexto. */
+  var defense=modPhraseHit(joined,MOD_DEFENSE_PHRASES);
+  if(!defense&&/\bno (eres|es) (un |una )?/.test(joined)&&
+     joined.indexOf('no eres mas que')<0){
+    var negIdx=tokens.indexOf('no');
+    defense=hits.some(function(h){return h.i>negIdx&&h.i-negIdx<=5;});
+  }
+  if(!defense&&context.prev&&context.prev.length){
+    var myName=context.myUsername?modNorm(context.myUsername):'';
+    var prev=context.prev;
+    /* Responder a quien insultó en el hilo cuenta como defensa,
+       salvo que el blanco sea la víctima de ese insulto. */
+    for(var k=prev.length-1;k>=0&&k>=prev.length-3;k--){
+      var pc=prev[k];
+      if(!pc||pc.mine||!pc.text) continue;
+      var prevVerdict=moderateCommentText(pc.text,{});
+      if(prevVerdict.ok) continue;
+      var prevMentions=modMentions(pc.text);
+      var victimHit=a.mentions.some(function(mn){
+        return prevMentions.indexOf(mn)>=0&&mn!==modNorm(pc.username||'')&&mn!==myName;
+      });
+      if(victimHit) continue;
+      var answersAttacker=a.mentions.indexOf(modNorm(pc.username||''))>=0;
+      if(answersAttacker||k===prev.length-1){ defense=true; break; }
+    }
+  }
+  if(defense) return {ok:true,defense:true};
+  /* 4) Insulto contra uno mismo ("qué idiota soy") se publica. */
+  var selfHit=/\b(soy|me siento|estoy hecho|estoy hecha)\b/.test(joined);
+  var hasEres=tokens.indexOf('eres')>=0||tokens.indexOf('youre')>=0;
+  if(selfHit&&!hasEres&&!phraseInsult) return {ok:true};
+  return block('insulto','Este comentario no se publicó porque parece un insulto sin motivo. Si estás defendiendo a alguien, dilo en el comentario.');
+}
+/* ---- Contenido visual: decisión pura (probabilidades + texto) ---- */
+function modExplicitSexualText(text){
+  var j=' '+modAnalyze(text).tokens.join(' ')+' ';
+  return / (porno|porn|xxx|sexo|sexual|follando|follar|masturbando|masturbacion|desnuda|desnudo|desnudez|nude|nudes|hentai|onlyfans|tetas) /.test(j)||
+    /desnud/.test(j);
+}
+function modMinorSexualText(text){
+  var j=' '+modAnalyze(text).tokens.join(' ')+' ';
+  if(/ (childporn|pedofilo|pedofila|pederasta) /.test(j)) return true;
+  var minor=/ (menor|niña|niño|nina|nino|child|kid|infantil) /.test(j);
+  return minor&&modExplicitSexualText(text);
+}
+/* scores: {porn,hentai,sexy,framesPornHigh} del modelo (0..1) o null.
+   opts: {explicitText,minorText,skin,modelUsed}
+   -> {action:'ok'|'duda'|'sancion',category} */
+function visualDecision(scores,opts){
+  opts=opts||{};
+  if(opts.minorText&&opts.explicitText)
+    return {action:'sancion',category:'menor'};
+  if(opts.modelUsed&&scores){
+    var porn=scores.porn||0,hentai=scores.hentai||0,sexy=scores.sexy||0;
+    if(opts.minorText&&porn>=0.5) return {action:'sancion',category:'menor'};
+    if(porn>=0.93||(scores.framesPornHigh||0)>=2||(porn>=0.80&&opts.explicitText))
+      return {action:'sancion',category:'sexual'};
+    if(porn>=0.85||hentai>=0.95) return {action:'sancion',category:'intima'};
+    if(hentai>=0.88||(porn>=0.70&&opts.explicitText)||
+       (sexy>=0.90&&opts.explicitText&&porn>=0.45))
+      return {action:'sancion',category:'vulgar'};
+    if(porn>=0.65||hentai>=0.80) return {action:'duda',category:'vulgar'};
+    return {action:'ok'};
+  }
+  /* Sin modelo: heurística conservadora. Solo sanciona si hay mucha
+     piel Y texto sexual explícito; lo demás es duda sin castigo. */
+  var skin=(typeof opts.skin==='number')?opts.skin:null;
+  if(opts.explicitText&&skin!==null&&skin>=0.55)
+    return {action:'sancion',category:'vulgar'};
+  if(opts.explicitText) return {action:'duda',category:'vulgar'};
+  if(skin!==null&&skin>=0.82) return {action:'duda',category:'vulgar'};
+  return {action:'ok'};
+}
+var MOD_LADDER=[3,7,14,30];
+var MOD_RANK={vulgar:0,intima:1,sexual:2,menor:3};
+/* Escalera de sanción: 1-3 strikes bloquean Crear según gravedad y
+   reincidencia; el 4.º strike confirmado banea permanentemente. */
+function sanctionPlan(mod,category,now){
+  mod=mod||{};
+  var strikes=(Number(mod.strikes)||0)+1;
+  var banned=strikes>=4;
+  var idx=Math.min(3,(MOD_RANK[category]||0)+(strikes-1));
+  var days=MOD_LADDER[idx];
+  if(category==='menor') days=Math.max(days,30);
+  var base=Math.max(now,Number(mod.createBlockedUntil)||0);
+  return {strikes:strikes,days:days,banned:banned,category:category,
+    until:banned?0:base+days*86400000};
+}
+function createBlockFromMod(mod,now){
+  if(!mod) return null;
+  if(mod.banned) return {banned:true,strikes:Number(mod.strikes)||0,
+    category:mod.lastCategory||'vulgar'};
+  var until=Number(mod.createBlockedUntil)||0;
+  if(until>now) return {banned:false,until:until,
+    strikes:Number(mod.strikes)||0,category:mod.lastCategory||'vulgar'};
+  return null;
+}
+/* MODERACION-FIN */
+
+/* ---- Moderación visual en el dispositivo (modelo NSFW local) ---- */
+var NSFW_TF_URL='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
+var NSFW_LIB_URL='https://cdn.jsdelivr.net/npm/nsfwjs@4.4.0/dist/browser/nsfwjs.min.js';
+var nsfwModelPromise=null;
+function loadScriptOnce(src){
+  return new Promise(function(resolve,reject){
+    var done=false;
+    var s=document.createElement('script');
+    s.src=src;s.async=true;
+    var timer=setTimeout(function(){
+      if(!done){done=true;reject(new Error('timeout'));}
+    },30000);
+    s.onload=function(){if(!done){done=true;clearTimeout(timer);resolve();}};
+    s.onerror=function(){if(!done){done=true;clearTimeout(timer);reject(new Error('load'));}};
+    document.head.appendChild(s);
+  });
+}
+/* Carga perezosa: solo cuando alguien va a crear/subir. El modelo
+   corre en el navegador; la foto nunca sale del dispositivo. */
+function preloadNsfwModel(){
+  if(nsfwModelPromise) return nsfwModelPromise;
+  nsfwModelPromise=loadScriptOnce(NSFW_TF_URL)
+    .then(function(){ return loadScriptOnce(NSFW_LIB_URL); })
+    .then(function(){
+      if(window.tf&&window.tf.enableProdMode) window.tf.enableProdMode();
+      if(!window.nsfwjs||!window.nsfwjs.load) throw new Error('nsfwjs');
+      return window.nsfwjs.load();
+    }).catch(function(err){
+      nsfwModelPromise=null;
+      throw err;
+    });
+  return nsfwModelPromise;
+}
+function classifyImageNsfw(model,dataUrl){
+  return loadImage(dataUrl).then(function(img){
+    return model.classify(img,5);
+  }).then(function(preds){
+    var out={porn:0,hentai:0,sexy:0,neutral:0,drawing:0};
+    (preds||[]).forEach(function(p){
+      var key=String(p.className||'').toLowerCase();
+      if(key in out) out[key]=Number(p.probability)||0;
+    });
+    return out;
+  });
+}
+function skinRatioOfImage(dataUrl){
+  return loadImage(dataUrl).then(function(img){
+    var W=96,H=96,cv=document.createElement('canvas');
+    cv.width=W;cv.height=H;
+    var ctx=cv.getContext('2d');
+    ctx.drawImage(img,0,0,W,H);
+    var data=ctx.getImageData(0,0,W,H).data;
+    var skin=0,total=0;
+    for(var i=0;i<data.length;i+=4){
+      var r=data[i],g=data[i+1],b=data[i+2];
+      total++;
+      var mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+      if(r>95&&g>40&&b>20&&r>g&&r>b&&(mx-mn)>15&&Math.abs(r-g)>15)
+        skin++;
+    }
+    return total?skin/total:0;
+  }).catch(function(){ return null; });
+}
+/* opts: {images:[dataUrl],filename,caption}
+   -> {action,category,method:'modelo'|'heuristica'|'texto'} */
+function checkVisualContent(opts){
+  opts=opts||{};
+  var images=(opts.images||[]).filter(Boolean).slice(0,5);
+  var text=(opts.filename||'')+' '+(opts.caption||'');
+  var explicitText=modExplicitSexualText(text);
+  var minorText=modMinorSexualText(text);
+  if(minorText&&explicitText)
+    return Promise.resolve({action:'sancion',category:'menor',method:'texto'});
+  if(!images.length) return Promise.resolve({action:'ok',method:'texto'});
+  var modelWait=Promise.race([
+    preloadNsfwModel(),
+    new Promise(function(_,reject){
+      setTimeout(function(){reject(new Error('timeout'));},25000);
+    })
+  ]);
+  return modelWait.then(function(model){
+    var agg={porn:0,hentai:0,sexy:0,framesPornHigh:0};
+    var chain=Promise.resolve();
+    images.forEach(function(img){
+      chain=chain.then(function(){
+        return classifyImageNsfw(model,img).then(function(s){
+          agg.porn=Math.max(agg.porn,s.porn);
+          agg.hentai=Math.max(agg.hentai,s.hentai);
+          agg.sexy=Math.max(agg.sexy,s.sexy);
+          if(s.porn>=0.88) agg.framesPornHigh++;
+        });
+      });
+    });
+    return chain.then(function(){
+      var d=visualDecision(agg,{explicitText:explicitText,
+        minorText:minorText,modelUsed:true});
+      d.method='modelo';
+      return d;
+    });
+  }).catch(function(){
+    /* El modelo no cargó: heurística conservadora de piel + texto. */
+    var skinMax=null,chain=Promise.resolve();
+    images.slice(0,3).forEach(function(img){
+      chain=chain.then(function(){
+        return skinRatioOfImage(img).then(function(r){
+          if(r!==null) skinMax=(skinMax===null)?r:Math.max(skinMax,r);
+        });
+      });
+    });
+    return chain.then(function(){
+      var d=visualDecision(null,{explicitText:explicitText,
+        minorText:minorText,skin:skinMax,modelUsed:false});
+      d.method='heuristica';
+      return d;
+    });
+  });
+}
+
+/* ---- Sanciones, bloqueo de Crear y baneo ---- */
+var MOD_DEVICE_ID_KEY='grids_device_id_v1';
+var MOD_DEVICE_BAN_KEY='grids_device_ban_v1';
+function modHash(str){
+  var h1=0xdeadbeef,h2=0x41c6ce57;
+  for(var i=0,ch;i<str.length;i++){
+    ch=str.charCodeAt(i);
+    h1=Math.imul(h1^ch,2654435761);
+    h2=Math.imul(h2^ch,1597334677);
+  }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');
+}
+function modDeviceId(){
+  try{
+    var id=localStorage.getItem(MOD_DEVICE_ID_KEY);
+    if(id) return id;
+    var raw='';
+    if(window.crypto&&crypto.getRandomValues){
+      var buf=new Uint8Array(16);crypto.getRandomValues(buf);
+      raw=Array.prototype.map.call(buf,function(b){
+        return b.toString(16).padStart(2,'0');
+      }).join('');
+    }else raw=String(Date.now())+String(Math.random());
+    id=modHash(raw);
+    localStorage.setItem(MOD_DEVICE_ID_KEY,id);
+    return id;
+  }catch(e){ return 'sin-almacenamiento'; }
+}
+function deviceBanned(){
+  try{ return !!JSON.parse(localStorage.getItem(MOD_DEVICE_BAN_KEY)||'null'); }
+  catch(e){ return false; }
+}
+function setDeviceBan(){
+  try{
+    localStorage.setItem(MOD_DEVICE_BAN_KEY,JSON.stringify({
+      deviceId:modDeviceId(),at:Date.now()}));
+  }catch(e){}
+}
+function myModeration(){
+  var m=me();
+  return (m&&m.moderation)||{strikes:0,createBlockedUntil:0,banned:false};
+}
+function createBlockInfo(){
+  if(!me()) return null;
+  return createBlockFromMod(myModeration(),Date.now());
+}
+function modCategoryLabel(category){
+  if(category==='menor') return 'contenido sexual con menores, que está prohibido siempre en grids';
+  if(category==='sexual') return 'contenido sexual explícito';
+  if(category==='intima') return 'desnudez o una parte íntima';
+  return 'contenido vulgar';
+}
+function fmtModDate(ts){
+  return new Date(ts).toLocaleDateString('es',
+    {day:'numeric',month:'long',year:'numeric'});
+}
+function modDaysLeftText(until){
+  var ms=until-Date.now();
+  if(ms<86400000) return 'menos de un día';
+  var days=Math.ceil(ms/86400000);
+  return days===1?'1 día':days+' días';
+}
+function showBanScreen(kind){
+  var ban=$('#banView'),card=$('#banCard');
+  if(!ban||!card) return;
+  $('#authView').classList.add('hidden');
+  $('#appView').classList.add('hidden');
+  closeDrawer();closeModal();
+  var hasSession=!!(typeof currentAuthUser!=='undefined'&&currentAuthUser)||
+    !!(typeof DB!=='undefined'&&DB.session);
+  card.innerHTML='<div class="m-ic">'+ic('shield')+'</div>'+
+    (kind==='cuenta'
+      ?'<h1>Cuenta baneada permanentemente por subir contenido vulgar/sexual más de 3 veces</h1>'+
+       '<p>Esta cuenta ya no puede entrar a grids: sin feed, sin crear y sin comentar. '+
+       'Este dispositivo también quedó bloqueado.</p>'
+      :'<h1>Acceso bloqueado en este dispositivo</h1>'+
+       '<p>Este navegador quedó bloqueado por subir contenido vulgar/sexual más de 3 veces. '+
+       'No se puede entrar ni crear otra cuenta desde aquí.</p>')+
+    (hasSession?'<button class="btn btn-primary" id="banLogout" type="button">Cerrar sesión</button>':'');
+  ban.classList.remove('hidden');
+  var btn=$('#banLogout');
+  if(btn) btn.addEventListener('click',function(){ logout(); });
+}
+/* true si la cuenta o el dispositivo están baneados (y ya se mostró
+   la pantalla de baneo). */
+function checkBanState(){
+  if(deviceBanned()){ showBanScreen('dispositivo'); return true; }
+  var m=me();
+  if(m&&m.moderation&&m.moderation.banned){
+    setDeviceBan();
+    showBanScreen('cuenta');
+    return true;
+  }
+  return false;
+}
+function showCreateBlockedModal(info){
+  info=info||createBlockInfo();
+  if(!info) return;
+  if(info.banned){ checkBanState(); return; }
+  openModal('<div class="m-ic">'+ic('lock')+'</div>'+
+    '<h2>Crear bloqueado hasta el '+esc(fmtModDate(info.until))+'</h2>'+
+    '<p>Crear está bloqueado por contenido vulgar/sexual ('+
+    esc(modCategoryLabel(info.category))+'). Quedan '+
+    esc(modDaysLeftText(info.until))+'; se desbloquea solo al vencer.</p>'+
+    '<div class="m-detail">Puedes seguir viendo grids, comentar y usar mensajes.'+
+    (info.strikes>=1&&info.strikes<=3
+      ?'<br><b>Strike '+info.strikes+' de 3.</b> Si pasa de 3, baneo permanente de cuenta y dispositivo.'
+      :'')+'</div>'+
+    '<div class="m-actions"><button class="btn btn-primary" id="modBlockedOk" type="button">Entendido</button></div>');
+  $('#modBlockedOk').addEventListener('click',closeModal);
+}
+function showSanctionModal(plan,category,onClose){
+  var label=modCategoryLabel(category);
+  if(plan.banned){
+    openModal('<div class="m-ic">'+ic('shield')+'</div>'+
+      '<h2>Cuenta baneada permanentemente</h2>'+
+      '<p>Se detectó '+esc(label)+' y no se publicó. Es el strike '+
+      plan.strikes+': subir contenido vulgar/sexual más de 3 veces banea '+
+      'la cuenta para siempre y bloquea este dispositivo.</p>'+
+      '<div class="m-actions"><button class="btn btn-primary" id="modSanctionOk" type="button">Entendido</button></div>');
+    $('#modSanctionOk').addEventListener('click',function(){
+      closeModal();
+      showBanScreen('cuenta');
+      if(onClose) onClose();
+    });
+    return;
+  }
+  openModal('<div class="m-ic">'+ic('shield')+'</div>'+
+    '<h2>Crear bloqueado por '+plan.days+' días</h2>'+
+    '<p>Se detectó '+esc(label)+' y no se publicó. La opción Crear queda '+
+    'bloqueada hasta el '+esc(fmtModDate(plan.until))+'.</p>'+
+    '<div class="m-detail">Puedes seguir viendo grids, comentar y usar mensajes. '+
+    'Crear se desbloquea solo al vencer.<br>'+
+    '<b>Strike '+plan.strikes+' de 3.</b> Si pasa de 3, baneo permanente de cuenta y dispositivo.</div>'+
+    '<div class="m-actions"><button class="btn btn-primary" id="modSanctionOk" type="button">Entendido</button></div>');
+  $('#modSanctionOk').addEventListener('click',function(){
+    closeModal();
+    if(onClose) onClose();
+  });
+}
+function showVisualDudaModal(onClose){
+  openModal('<div class="m-ic">'+ic('alert')+'</div>'+
+    '<h2>Mejor elige otro archivo</h2>'+
+    '<p>Esto parece contenido vulgar/sexual, pero no hay seguridad suficiente '+
+    'para sancionar: no se publicó y <b>no cuenta como strike</b>. '+
+    'Elige otra foto o video.</p>'+
+    '<div class="m-actions"><button class="btn btn-primary" id="modDudaOk" type="button">Entendido</button></div>');
+  $('#modDudaOk').addEventListener('click',function(){
+    closeModal();
+    if(onClose) onClose();
+  });
+}
+/* Aplica la sanción: perfil Firestore + copia local. El contenido
+   ofensivo no se guarda en ningún lado. */
+function applyVisualSanction(category){
+  var m=me();
+  var mod=myModeration();
+  var plan=sanctionPlan(mod,category,Date.now());
+  var newMod={
+    strikes:plan.strikes,
+    createBlockedUntil:plan.until||0,
+    banned:!!plan.banned,
+    bannedAt:plan.banned?Date.now():(Number(mod.bannedAt)||0),
+    lastCategory:category,
+    lastAt:Date.now(),
+    deviceId:modDeviceId()
+  };
+  if(m){
+    m.moderation=newMod;
+    saveProfileCache(m);
+  }
+  if(plan.banned) setDeviceBan();
+  try{ renderChrome(); }catch(e){}
+  var write=(fbDb&&m)
+    ?fbDb.collection('users').doc(m.id)
+      .update({moderation:newMod,updatedAt:serverTime()})
+      .catch(function(err){ console.error('grids moderation save',err); })
+    :Promise.resolve();
+  return Promise.race([
+    write,
+    new Promise(function(resolve){ setTimeout(resolve,6000); })
+  ]).then(function(){ return plan; });
+}
+/* Revisa y, según el resultado, deja seguir o bloquea con aviso.
+   onOk() si pasa; onBlocked(decision,plan) si no se publica. */
+function guardVisualUpload(opts,onOk,onBlocked){
+  if(opts&&opts.images&&opts.images.length)
+    toast('Revisando tu archivo en este dispositivo…',8000);
+  return checkVisualContent(opts).then(function(decision){
+    if(decision.action==='ok'){ if(onOk) onOk(decision); return decision; }
+    if(decision.action==='duda'){
+      showVisualDudaModal();
+      if(onBlocked) onBlocked(decision,null);
+      return decision;
+    }
+    return applyVisualSanction(decision.category).then(function(plan){
+      showSanctionModal(plan,decision.category);
+      if(onBlocked) onBlocked(decision,plan);
+      return decision;
+    });
+  }).catch(function(err){
+    console.error('grids visual moderation',err);
+    if(onOk) onOk({action:'ok',method:'error'});
+    return {action:'ok',method:'error'};
+  });
+}
+/* Aviso de moderación dentro de la hoja de comentarios o el muro:
+   el texto queda en el campo para corregirlo, no se pierde. */
+function showCommentModNote(container,verdict,input){
+  if(!container) { toast(verdict.message,7000); return; }
+  var old=container.querySelector('.mod-note');
+  if(old) old.remove();
+  var note=document.createElement('div');
+  note.className='mod-note'+(container.id==='wallModZone'?' wall-mod-note':'');
+  note.setAttribute('role','alert');
+  note.innerHTML=ic('shield')+'<div style="flex:1;min-width:0">'+
+    '<b>Moderación de grids</b><p>'+esc(verdict.message)+'</p></div>'+
+    '<button type="button" class="mod-ok">Entendido</button>';
+  container.appendChild(note);
+  note.querySelector('.mod-ok').addEventListener('click',function(){
+    note.remove();
+    if(input) input.focus();
+  });
+  if(note.scrollIntoView) note.scrollIntoView({block:'nearest'});
+}
+
+/* ================= COMENTARIOS (publicaciones y greels) =================
+   Hoja estilo Instagram que sube desde abajo, con el título
+   "Comentarios" en grande. La misma hoja sirve para el feed y
+   para greels; solo cambia el texto de la notificación.
+   Sin corazón de me gusta en cada comentario: las reglas de
+   Firestore no guardan likes de comentarios, y no se inventan. */
+var commentsSheetKind='post';
+var commentsSheetScrollBottom=false;
+function commentTime(t){
+  var d=(Date.now()-t)/1000;
+  if(d<60) return 'ahora';
+  if(d<3600) return Math.floor(d/60)+' min';
+  if(d<86400) return Math.floor(d/3600)+' h';
+  if(d<86400*7) return Math.floor(d/86400)+' d';
+  return new Date(t).toLocaleDateString('es',{day:'numeric',month:'short'});
+}
+function commentTextHTML(text){
+  return richText(text).replace(/@([\p{L}\p{N}_.]+)/gu,'<span class="cs-mention">@$1</span>');
+}
+function commentRowHTML(p,c){
+  var cu=userById(c.userId); if(!cu) return '';
+  var myId=me()?me().id:null;
+  var canDel=myId&&(c.userId===myId||p.userId===myId);
+  return '<div class="cs-row">'+
+    '<button class="cs-ava" data-cs-profile="'+esc(cu.id)+'" aria-label="Ver perfil de '+esc(cu.name)+'">'+avatarHTML(cu,36)+'</button>'+
+    '<div class="cs-body"><button class="cs-user" data-cs-profile="'+esc(cu.id)+'">@'+esc(cu.username)+'</button>'+
+    verifiedBadgeHTML(cu)+botBadgesHTML(cu)+commentTextHTML(c.text)+
+    '<div class="cs-meta"><span>'+commentTime(c.time)+'</span>'+
+    '<button type="button" data-cs-reply="'+esc(cu.username)+'">Responder</button>'+
+    (canDel?'<button type="button" data-cs-delete="'+esc(c.id)+'">Eliminar</button>':'')+
+    '</div></div></div>';
+}
+function commentsListHTML(p){
+  var author=userById(p.userId);
+  var caption='';
+  if(author&&p.text){
+    caption='<div class="cs-row cs-caption">'+
+      '<button class="cs-ava" data-cs-profile="'+esc(author.id)+'" aria-label="Ver perfil de '+esc(author.name)+'">'+avatarHTML(author,36)+'</button>'+
+      '<div class="cs-body"><button class="cs-user" data-cs-profile="'+esc(author.id)+'">@'+esc(author.username)+'</button>'+
+      verifiedBadgeHTML(author)+botBadgesHTML(author)+commentTextHTML(p.text)+
+      '<div class="cs-meta"><span>'+commentTime(p.time)+'</span><span>Autor</span></div></div></div>';
+  }
+  if(!p.comments.length){
+    return caption+'<div class="cs-empty">'+ic('comment')+
+      '<b>Todavía no hay comentarios</b><p>Sé la primera cuenta en comentar.</p></div>';
+  }
+  return caption+p.comments.map(function(c){ return commentRowHTML(p,c); }).join('');
+}
+function commentsCountText(p){
+  if(!p.comments.length) return 'Todavía sin comentarios';
+  return p.comments.length===1?'1 comentario':p.comments.length+' comentarios';
+}
+/* Cuando Firestore trae comentarios nuevos con la hoja abierta, la
+   lista se actualiza en el sitio sin tocar lo que se está escribiendo. */
+function refreshCommentsSheet(){
+  var list=$('#csList'); if(!list) return;
+  var p=DB.posts.find(function(x){return x.id===list.getAttribute('data-post');});
+  if(!p){ closeModal(); return; }
+  var nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<160;
+  list.innerHTML=commentsListHTML(p);
+  var count=$('#csCount'); if(count) count.textContent=commentsCountText(p);
+  if(nearBottom||commentsSheetScrollBottom) list.scrollTop=list.scrollHeight;
+  commentsSheetScrollBottom=false;
+}
+function openCommentsSheet(postId,kind){
+  var p=DB.posts.find(function(x){return x.id===postId;});
+  if(!p||!me()) return;
+  commentsSheetKind=kind==='greel'?'greel':'post';
+  commentsSheetScrollBottom=false;
+  openModal('<div class="cs-handle" aria-hidden="true"></div>'+
+    '<div class="cs-head"><div class="cs-titles"><h2 class="cs-title">Comentarios</h2>'+
+    '<div class="cs-count" id="csCount">'+commentsCountText(p)+'</div></div>'+
+    '<button class="cs-close" id="csClose" aria-label="Cerrar comentarios">'+ic('x')+'</button></div>'+
+    '<div class="cs-list" id="csList" data-post="'+esc(p.id)+'">'+commentsListHTML(p)+'</div>'+
+    '<div id="csModZone"></div>'+
+    '<form class="cs-form" id="csForm">'+avatarHTML(me(),36)+
+    '<input type="text" id="csInput" placeholder="Agrega un comentario..." maxlength="1000" autocomplete="off" aria-label="Agrega un comentario">'+
+    '<button class="cs-publish" type="submit" disabled>Publicar</button></form>');
+  var wrap=$('#modalWrap'), box=$('#modalBox');
+  wrap.classList.add('sheet');
+  box.classList.add('comments-modal');
+  var list=$('#csList'), form=$('#csForm'), inp=$('#csInput'), btn=form.querySelector('.cs-publish');
+  function syncPublish(){ btn.disabled=!inp.value.trim(); }
+  inp.addEventListener('input',syncPublish);
+  $('#csClose').addEventListener('click',closeModal);
+  list.addEventListener('click',function(e){
+    var prof=e.target.closest?e.target.closest('[data-cs-profile]'):null;
+    if(prof){ closeModal(); go('profile',{userId:prof.getAttribute('data-cs-profile')}); return; }
+    var rep=e.target.closest?e.target.closest('[data-cs-reply]'):null;
+    if(rep){
+      var mention='@'+rep.getAttribute('data-cs-reply')+' ';
+      if(!inp.value.trim()||/^@[\p{L}\p{N}_.]+\s/u.test(inp.value)) inp.value=mention;
+      else if(inp.value.indexOf(mention)<0) inp.value=mention+inp.value;
+      syncPublish(); inp.focus();
+      return;
+    }
+    var del=e.target.closest?e.target.closest('[data-cs-delete]'):null;
+    if(del){
+      var meta=del.closest('.cs-meta');
+      if(meta) meta.innerHTML='<span>¿Eliminar este comentario?</span>'+
+        '<button type="button" class="cs-del-yes" data-cs-del-yes="'+esc(del.getAttribute('data-cs-delete'))+'">Sí, eliminar</button>'+
+        '<button type="button" data-cs-del-no="1">No</button>';
+      return;
+    }
+    if(e.target.closest&&e.target.closest('[data-cs-del-no]')){ refreshCommentsSheet(); return; }
+    var yes=e.target.closest?e.target.closest('[data-cs-del-yes]'):null;
+    if(yes){
+      if(yes.disabled) return;
+      yes.disabled=true; yes.textContent='Eliminando…';
+      try{ requireOnlineWrite(); }catch(err){ toast(firebaseErrorMessage(err)); refreshCommentsSheet(); return; }
+      fbDb.collection('posts').doc(p.id).collection('comments')
+        .doc(yes.getAttribute('data-cs-del-yes')).delete()
+        .then(function(){ toast('Comentario borrado'); })
+        .catch(function(err){ toast(firebaseErrorMessage(err)); refreshCommentsSheet(); });
+    }
+  });
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var inp=form.querySelector('input'), text=inp.value.trim().slice(0,1000);
-    var btn=form.querySelector('button[type="submit"]');
+    var text=inp.value.trim().slice(0,1000);
     if(!text||btn.disabled) return;
-    btn.disabled=true;
-    try{ requireOnlineWrite(); }catch(err){ btn.disabled=false; toast(firebaseErrorMessage(err)); return; }
+    /* Moderación inteligente con contexto del hilo: defender o
+       defenderse se publica aunque haya palabrotas; insultar por
+       gusto no se guarda. El texto queda en el campo. */
+    var verdict=moderateCommentText(text,{
+      myUsername:me()?me().username:'',
+      prev:p.comments.map(function(c){
+        var cu=userById(c.userId);
+        return {username:cu?cu.username:'',text:c.text,
+          mine:!!(me()&&c.userId===me().id)};
+      })
+    });
+    if(!verdict.ok){
+      showCommentModNote($('#csModZone'),verdict,inp);
+      return;
+    }
+    var oldNote=$('#csModZone .mod-note');
+    if(oldNote) oldNote.remove();
+    btn.disabled=true; btn.textContent='Publicando…';
+    try{ requireOnlineWrite(); }catch(err){
+      btn.textContent='Publicar'; syncPublish(); toast(firebaseErrorMessage(err)); return;
+    }
     fbDb.collection('posts').doc(p.id).collection('comments').add({
       authorId:me().id,text:text,createdAt:serverTime(),updatedAt:serverTime()
     }).then(function(){
-      inp.value='';
-      return createNotification(p.userId,'comment','comentó tu greel: “'+text.slice(0,80)+'”',{postId:p.id});
+      inp.value=''; commentsSheetScrollBottom=true;
+      var what=commentsSheetKind==='greel'?'comentó tu greel: “'
+        :'comentó tu '+(isVideoPost(p)?'video':'publicación')+': “';
+      return createNotification(p.userId,'comment',what+text.slice(0,80)+'”',{postId:p.id});
     }).catch(function(err){ toast(firebaseErrorMessage(err)); })
-      .then(function(){ btn.disabled=false; });
+      .then(function(){ btn.textContent='Publicar'; syncPublish(); });
   });
-  var inp=form.querySelector('input'); if(inp) inp.focus();
+  /* Arrastrar la agarradera o el encabezado hacia abajo cierra la hoja. */
+  var dragY=null;
+  function dragStart(e){
+    if(e.target.closest&&e.target.closest('button')) return;
+    dragY=e.clientY; box.style.transition='none';
+    if(e.currentTarget.setPointerCapture){ try{ e.currentTarget.setPointerCapture(e.pointerId); }catch(err){} }
+  }
+  function dragMove(e){
+    if(dragY===null) return;
+    var dy=Math.max(0,e.clientY-dragY);
+    box.style.transform='translateY('+dy+'px)';
+  }
+  function dragEnd(e){
+    if(dragY===null) return;
+    var dy=e.clientY-dragY; dragY=null;
+    box.style.transition='transform .3s var(--ease-soft)';
+    if(dy>90){ closeModal(); }
+    else box.style.transform='';
+    setTimeout(function(){ box.style.transition=''; box.style.transform=''; },320);
+  }
+  [box.querySelector('.cs-handle'),box.querySelector('.cs-head')].forEach(function(el){
+    if(!el) return;
+    el.addEventListener('pointerdown',dragStart);
+    el.addEventListener('pointermove',dragMove);
+    el.addEventListener('pointerup',dragEnd);
+    el.addEventListener('pointercancel',dragEnd);
+  });
+  if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches) inp.focus();
 }
 function renderGreels(v,startId){
   stopGreels();
@@ -4427,15 +5631,7 @@ function renderGreels(v,startId){
   $$('[data-greel-comments]',v).forEach(function(b){
     b.addEventListener('click',function(){
       var p=DB.posts.find(function(x){return x.id===b.getAttribute('data-greel-comments');});
-      if(p) openGreelComments(p);
-    });
-  });
-  $$('[data-greel-mute]',v).forEach(function(b){
-    b.addEventListener('click',function(){
-      state.greelsMuted=!state.greelsMuted;
-      syncGreelMuteButtons();
-      var active=document.querySelector('.greel[data-greel="'+CSS.escape(greelsActiveId||'')+'"] .greel-video');
-      if(active&&active.paused&&active.getAttribute('src')) playGreelVideo(active);
+      if(p) openCommentsSheet(p.id,'greel');
     });
   });
   var scroll=$('#greelsScroll',v);
@@ -4490,21 +5686,36 @@ function updateGreelsUI(){
       followBtn.classList.toggle('following',following);
     }
   });
-  var commentsList=$('#greelCommentsList');
-  if(commentsList){
-    var p=DB.posts.find(function(x){return x.id===commentsList.getAttribute('data-post');});
-    if(p){ commentsList.innerHTML=greelCommentsHTML(p); bindProfileButtons(commentsList); }
-  }
+  refreshCommentsSheet();
 }
 
 /* ================= CREATE + DETECTOR UI ================= */
 var VIDEO_MAX_BYTES=8*1024*1024;
-function emptyDraft(){ return {img:null,filename:'',analysis:null,scanning:false,publishing:false,videoFile:null,videoUrl:'',videoFrames:null}; }
+function emptyDraft(){ return {img:null,filename:'',analysis:null,scanning:false,publishing:false,videoFile:null,videoUrl:'',videoFrames:null,modCheckedCaption:null}; }
 var draft=emptyDraft();
 function renderCreate(v){
   var m=me();
   var isGreel=state.createMode==='greel';
   draft=emptyDraft();
+  var blockedCreate=createBlockInfo();
+  if(blockedCreate){
+    v.innerHTML='<h1 class="view-title">Crear</h1>'+
+    '<div class="card create-blocked-card"><div class="m-ic">'+ic('lock')+'</div>'+
+    '<h2>Crear bloqueado hasta el '+esc(fmtModDate(blockedCreate.until||Date.now()))+'</h2>'+
+    '<p>Crear está bloqueado por contenido vulgar/sexual ('+
+    esc(modCategoryLabel(blockedCreate.category))+'). Quedan '+
+    esc(modDaysLeftText(blockedCreate.until||Date.now()))+
+    '; se desbloquea solo al vencer.</p>'+
+    '<p>Puedes seguir viendo grids, comentar y usar mensajes.'+
+    (blockedCreate.strikes>=1&&blockedCreate.strikes<=3
+      ?'<br><b>Strike '+blockedCreate.strikes+' de 3.</b> Si pasa de 3, baneo permanente de cuenta y dispositivo.'
+      :'')+'</p>'+
+    '<button class="btn btn-primary" id="blockedBack" type="button" style="width:auto;padding-left:28px;padding-right:28px">Volver al inicio</button></div>';
+    $('#blockedBack',v).addEventListener('click',function(){ go('feed'); });
+    return;
+  }
+  /* El modelo de moderación visual se precarga solo al entrar a crear. */
+  preloadNsfwModel().catch(function(){});
   v.innerHTML='<h1 class="view-title">'+(isGreel?'Nuevo greel':'Crear publicación')+'</h1>'+
   '<p class="view-sub">'+(isGreel
     ?'Sube un video vertical de hasta 8 MB: saldrá en greels a pantalla completa y también como video en el feed y en tu perfil.'
@@ -4517,7 +5728,7 @@ function renderCreate(v){
     '<div class="composer-head">'+avatarHTML(m,48)+
       '<textarea id="caption" maxlength="2200" placeholder="'+(isGreel?'Describe tu greel…':'¿Qué quieres compartir, '+esc(m.name.split(' ')[0])+'?')+'" aria-label="'+(isGreel?'Descripción del greel':'Texto de la publicación')+'"></textarea></div>'+
     '<div id="mediaZone" style="margin-top:14px">'+
-      '<label class="dropzone" id="dropzone" for="filePost" tabindex="0" role="button" aria-label="'+(isGreel?'Sube el video de tu greel':'Sube una foto o un video')+'">'+ic(isGreel?'video':'image')+'<b>'+(isGreel?'Sube el video de tu greel':'Sube una foto o un video')+'</b><span>'+(isGreel?'Toca para elegir un video vertical de hasta 8 MB, o arrástralo aquí.':'Toca para elegir una imagen o un video de hasta 8 MB, o arrástralo aquí.')+'<br>Sin marcas de agua de otras redes sociales.</span></label>'+
+      '<label class="dropzone" id="dropzone" for="filePost" tabindex="0" role="button" aria-label="'+(isGreel?'Sube el video de tu greel':'Sube una foto o un video')+'">'+ic(isGreel?'video':'image')+'<b>'+(isGreel?'Sube el video de tu greel':'Sube una foto o un video')+'</b><span>'+(isGreel?'Toca para elegir un video vertical de hasta 8 MB, o arrástralo aquí.':'Toca para elegir una imagen o un video de hasta 8 MB, o arrástralo aquí.')+(WATERMARK_DETECTOR_ENABLED?'<br>Sin marcas de agua de otras redes sociales.':'')+'</span></label>'+
     '</div>'+
     '<div id="detectorZone"></div>'+
     (isGreel?'<div class="audio-field"><label for="audioName">Audio</label>'+
@@ -4526,12 +5737,12 @@ function renderCreate(v){
       '<button class="btn btn-soft" id="cancelCreate" type="button">Cancelar</button>'+
       '<button class="btn btn-primary" id="publishBtn" type="button" style="width:auto;padding-left:30px;padding-right:30px">'+(isGreel?'Publicar greel':'Publicar')+'</button></div>'+
   '</div>'+
-  '<p style="color:var(--muted);font-size:13px;line-height:1.65;margin:2px 14px 0">El detector revisa tu archivo contra las firmas de otras redes sociales. Si encuentra una marca de agua, te avisa antes de publicar.</p>';
+  (WATERMARK_DETECTOR_ENABLED?'<p style="color:var(--muted);font-size:13px;line-height:1.65;margin:2px 14px 0">El detector revisa tu archivo contra las firmas de otras redes sociales. Si encuentra una marca de agua, te avisa antes de publicar.</p>':'');
 
   var caption=$('#caption',v);
   caption.addEventListener('input',function(){
     $('#charCount',v).textContent=caption.value.length+' / 2200';
-    if(draft.img||draft.videoFile) runScan();
+    if(WATERMARK_DETECTOR_ENABLED&&(draft.img||draft.videoFile)) runScan();
   });
   $('#cancelCreate',v).addEventListener('click',function(){ go(isGreel?'greels':'feed'); });
   $('#publishBtn',v).addEventListener('click',publish);
@@ -4555,20 +5766,40 @@ function renderCreate(v){
       if(f) handleFile(f);
     });
   }
+  function afterVisualBlocked(decision,plan){
+    /* Si hubo sanción, Crear queda bloqueado: la vista pasa a la
+       tarjeta de bloqueo detrás del aviso. */
+    if(plan&&state.view==='create') renderCreate(v);
+  }
   function handleFile(file){
+    var blocked=createBlockInfo();
+    if(blocked){ showCreateBlockedModal(blocked); return; }
     if(isGreel&&file.type.indexOf('video/')!==0){
       toast('Un greel es un video vertical. Elige un video de hasta 8 MB.');
       return;
     }
     if(file.type.indexOf('video/')===0){
-      if(draft.videoUrl) URL.revokeObjectURL(draft.videoUrl);
-      draft=emptyDraft();
-      draft.videoFile=file; draft.filename=file.name||'video';
-      draft.videoUrl=URL.createObjectURL(file);
-      if(file.size>VIDEO_MAX_BYTES)
-        toast('Ese video pesa más de 8 MB: se puede revisar, pero no se podrá publicar hasta recortarlo o comprimirlo.');
-      else toast('Preparando tu video y revisando fotogramas…');
-      showPreview(); runScan();
+      if(file.size>VIDEO_MAX_BYTES){
+        toast('Ese video pesa más de 8 MB: no se podrá publicar hasta recortarlo o comprimirlo.');
+        return;
+      }
+      toast('Preparando tu video…');
+      extractVideoFrames(file).then(function(info){
+        guardVisualUpload(
+          {images:info.frames,filename:file.name||'video',caption:caption.value},
+          function(){
+            if(draft.videoUrl) URL.revokeObjectURL(draft.videoUrl);
+            draft=emptyDraft();
+            draft.videoFile=file; draft.filename=file.name||'video';
+            draft.videoUrl=URL.createObjectURL(file);
+            draft.videoFrames=info.frames;
+            draft.img=info.poster;
+            draft.modCheckedCaption=caption.value;
+            showPreview(); runScan();
+          },
+          afterVisualBlocked
+        );
+      }).catch(function(err){ toast(firebaseErrorMessage(err)); });
       return;
     }
     if(file.type.indexOf('image/')!==0){
@@ -4577,7 +5808,14 @@ function renderCreate(v){
     }
     toast('Preparando y reduciendo tu foto…');
     readAndCompressImage(file,1200,850000).then(function(small){
-      setDraftImage(small,file.name);
+      guardVisualUpload(
+        {images:[small],filename:file.name||'',caption:caption.value},
+        function(){
+          setDraftImage(small,file.name);
+          draft.modCheckedCaption=caption.value;
+        },
+        afterVisualBlocked
+      );
     }).catch(function(err){ toast(firebaseErrorMessage(err)); });
   }
   function setDraftImage(dataUrl,filename){
@@ -4608,13 +5846,25 @@ function renderCreate(v){
       cropEdges(draft.img).then(function(cropped){
         draft.img=cropped; draft.filename='recortada.jpg';
         showPreview(); runScan();
-        toast('Bordes recortados. Revisando de nuevo…');
+        toast(WATERMARK_DETECTOR_ENABLED?'Bordes recortados. Revisando de nuevo…':'Bordes recortados.');
       }).catch(function(err){ crop.disabled=false; toast(firebaseErrorMessage(err)); });
     });
   }
   var scanSeq=0;
   function runScan(){
-    if(!DB.detector){ draft.analysis=null; $('#detectorZone',v).innerHTML=''; return; }
+    if(!WATERMARK_DETECTOR_ENABLED||!DB.detector){
+      /* Detector dormido: sin avisos ni análisis. Solo se saca la
+         portada del video (primer fotograma), sin compararla con nada. */
+      draft.analysis=null; draft.scanning=false;
+      var zone0=$('#detectorZone',v); if(zone0) zone0.innerHTML='';
+      if(draft.videoFile&&!draft.img){
+        var vf=draft.videoFile;
+        extractVideoFrames(vf).then(function(info){
+          if(draft.videoFile===vf&&!draft.img) draft.img=info.poster;
+        }).catch(function(){});
+      }
+      return;
+    }
     var seq=++scanSeq;
     draft.scanning=true;
     var wrap=$('#previewWrap',v);
@@ -4672,6 +5922,7 @@ function renderCreate(v){
     });
   }
   function publishVideoPost(text,flagged,source,poster){
+    if(!WATERMARK_DETECTOR_ENABLED){ flagged=false; source=null; }
     var file=draft.videoFile;
     if(file.size>VIDEO_MAX_BYTES)
       return Promise.reject(new Error('Ese video pesa más de 8 MB y no cabe en Firebase gratis. Recórtalo o comprímelo y vuelve a intentarlo; no se publicó nada.'));
@@ -4718,6 +5969,7 @@ function renderCreate(v){
     });
   }
   function doPublish(flagged,source){
+    if(!WATERMARK_DETECTOR_ENABLED){ flagged=false; source=null; }
     if(draft.publishing) return;
     var text=caption.value.trim().slice(0,2200);
     var btn=$('#publishBtn',v);
@@ -4725,7 +5977,10 @@ function renderCreate(v){
     btn.disabled=true; btn.textContent='Publicando…';
     var publishPromise;
     if(draft.videoFile){
-      var posterPromise=draft.img?compressImage(draft.img,900,500000).catch(function(){ return null; }):Promise.resolve(null);
+      var posterPromise=draft.img?compressImage(draft.img,900,500000).catch(function(){ return null; })
+        :extractVideoFrames(draft.videoFile).then(function(info){
+            return compressImage(info.poster,900,500000).catch(function(){ return info.poster; });
+          }).catch(function(){ return null; });
       publishPromise=posterPromise.then(function(poster){
         return publishVideoPost(text,flagged,source,poster);
       });
@@ -4759,16 +6014,52 @@ function renderCreate(v){
     });
   }
   function publish(){
+    var blocked=createBlockInfo();
+    if(blocked){ showCreateBlockedModal(blocked); return; }
     var text=caption.value.trim();
     if(isGreel&&!draft.videoFile){ toast('Elige un video para tu greel primero.'); return; }
     if(!text&&!draft.img&&!draft.videoFile){ toast('Escribe algo o sube una foto o un video primero.'); caption.focus(); return; }
+    /* Revisión visual final con el texto ya escrito, antes de guardar
+       nada en Firestore. Si el archivo ya se revisó con este mismo
+       texto al elegirlo, no se repite. */
+    if(draft.modCheckedCaption!==caption.value){
+      var pubBtn=$('#publishBtn',v);
+      pubBtn.disabled=true; pubBtn.textContent='Revisando…';
+      var images=draft.videoFile?(draft.videoFrames||(draft.img?[draft.img]:[]))
+        :(draft.img?[draft.img]:[]);
+      guardVisualUpload(
+        {images:images,filename:draft.filename||'',caption:caption.value},
+        function(){
+          draft.modCheckedCaption=caption.value;
+          pubBtn.disabled=false;
+          pubBtn.textContent=isGreel?'Publicar greel':'Publicar';
+          publish();
+        },
+        function(decision,plan){
+          pubBtn.disabled=false;
+          pubBtn.textContent=isGreel?'Publicar greel':'Publicar';
+          if(plan){ afterVisualBlocked(decision,plan); return; }
+          /* Duda: se quita el archivo, el texto se queda. */
+          var keepCaption=caption.value;
+          if(draft.videoUrl) URL.revokeObjectURL(draft.videoUrl);
+          draft=emptyDraft();
+          renderCreate(v);
+          var cap2=$('#caption',v);
+          if(cap2){
+            cap2.value=keepCaption;
+            $('#charCount',v).textContent=keepCaption.length+' / 2200';
+          }
+        }
+      );
+      return;
+    }
     if(draft.videoFile&&draft.videoFile.size>VIDEO_MAX_BYTES){
       toast('Ese video pesa más de 8 MB y no cabe en Firebase gratis. Recórtalo o comprímelo; no se publicó nada.');
       return;
     }
-    if(draft.scanning){ toast('Espera un segundo, el detector está revisando…'); return; }
+    if(WATERMARK_DETECTOR_ENABLED&&draft.scanning){ toast('Espera un segundo, el detector está revisando…'); return; }
     var a=draft.analysis;
-    if(DB.detector&&(draft.img||draft.videoFile)&&a&&a.flagged){
+    if(WATERMARK_DETECTOR_ENABLED&&DB.detector&&(draft.img||draft.videoFile)&&a&&a.flagged){
       openModal(
         '<div class="m-ic">'+ic('alert')+'</div>'+
         '<h2>¡Ojo! Marca de agua detectada</h2>'+
@@ -5010,6 +6301,7 @@ function profileHTML(u,preview){
     }else if(tab==='comments'){
       var m=me();
       content='<div class="pf-wall">'+
+        '<div id="wallModZone"></div>'+
         '<form class="comment-form" id="wallForm" style="margin:2px 0 14px">'+avatarHTML(m,36)+
         '<input type="text" id="wallInput" maxlength="1000" placeholder="'+(mine?'Escribe algo en tu muro…':'Déjale un comentario a @'+esc(u.username)+'…')+'" aria-label="Escribe un comentario en el perfil">'+
         '<button type="submit">Publicar</button></form>'+
@@ -5099,7 +6391,13 @@ function toggleSong(btn){
 function stopSong(){ if(songNodes){ try{songNodes.osc.stop();}catch(e){} songNodes=null; } }
 function renderProfile(v,id){
   stopSong();
-  var u=userById(id)||me();
+  var u=userById(id);
+  if(!u){
+    /* Cuenta baneada o que ya no existe: no se muestra su perfil. */
+    v.innerHTML='<div class="empty">'+ic('shield')+'<h3>Cuenta no disponible</h3>'+
+      '<p>Este perfil ya no se puede ver en grids.</p></div>';
+    return;
+  }
   v.innerHTML=profileHTML(u,false);
   bindPosts(v);
   function rerender(focusWall){
@@ -5115,7 +6413,6 @@ function renderProfile(v,id){
     b.addEventListener('click',function(){
       var p=DB.posts.find(function(x){return x.id===b.getAttribute('data-open-post');});
       if(!p) return;
-      state.openComments[p.id]=true;
       openModal(postHTML(p)+'<div class="m-actions" style="margin-top:14px"><button class="btn btn-soft" id="mClosePost">Cerrar</button></div>');
       var box=$('#modalBox');
       bindPosts(box);
@@ -5134,6 +6431,18 @@ function renderProfile(v,id){
     var inp=$('#wallInput',v), text=inp.value.trim().slice(0,1000);
     var btn=wallForm.querySelector('button[type="submit"]');
     if(!text||btn.disabled) return;
+    var verdict=moderateCommentText(text,{
+      myUsername:me()?me().username:'',
+      prev:wall.slice().reverse().map(function(c){
+        var cu=userById(c.fromId);
+        return {username:cu?cu.username:'',text:c.text,
+          mine:!!(me()&&c.fromId===me().id)};
+      })
+    });
+    if(!verdict.ok){
+      showCommentModNote($('#wallModZone',v),verdict,inp);
+      return;
+    }
     btn.disabled=true;
     try{ requireOnlineWrite(); }catch(err){ btn.disabled=false; toast(firebaseErrorMessage(err)); return; }
     fbDb.collection('profileComments').add({
@@ -5318,15 +6627,29 @@ function renderDecorate(v){
   });
   bindFileLabel($('#bannerUpload',v),'fileBanner',function(file){
       toast('Preparando tu banner…');
+      preloadNsfwModel().catch(function(){});
       readAndCompressImage(file,1400,620000).then(function(small){
-        d.bannerImg=small; d.preset='custom'; refreshPreview(); toast('Banner listo. Guarda para aplicarlo.');
+        guardVisualUpload(
+          {images:[small],filename:file.name||'',caption:''},
+          function(){
+            d.bannerImg=small; d.preset='custom'; refreshPreview(); toast('Banner listo. Guarda para aplicarlo.');
+          },
+          function(){ /* no se aplicó: duda o sanción ya avisadas */ }
+        );
       }).catch(function(err){ toast(firebaseErrorMessage(err)); });
   });
   $('#bannerRemove',v).addEventListener('click',function(){ d.bannerImg=''; refreshPreview(); });
   bindFileLabel($('#avatarUpload',v),'fileAvatar',function(file){
       toast('Preparando tu foto de perfil…');
+      preloadNsfwModel().catch(function(){});
       readAndCompressImage(file,512,280000).then(function(small){
-        tempAvatar=small; refreshPreview(); toast('Foto lista. Guarda para aplicarla.');
+        guardVisualUpload(
+          {images:[small],filename:file.name||'',caption:''},
+          function(){
+            tempAvatar=small; refreshPreview(); toast('Foto lista. Guarda para aplicarla.');
+          },
+          function(){}
+        );
       }).catch(function(err){ toast(firebaseErrorMessage(err)); });
   });
   var ar=$('#avatarRemove',v);
@@ -5675,11 +6998,13 @@ function renderSettings(v){
     '<button class="btn btn-soft" id="setPassword">'+ic('lock')+'Enviar correo para cambiar contraseña</button>'+
     '<button class="btn btn-soft" id="setLogout">'+ic('logout')+'Cerrar sesión</button></div>'+
     '<p style="color:var(--muted);font-size:13px;line-height:1.55;margin:14px 0 0">Cerrar sesión no borra tu cuenta. En este dispositivo queda solo tu tarjeta con foto, nombre y @usuario para reconocerla; puedes volver a entrar con tu correo desde aquí u otro dispositivo.</p></div>'+
-  '<div class="card"><h3 style="margin:0 0 6px">Apariencia y detector</h3>'+
+  '<div class="card"><h3 style="margin:0 0 6px">'+(WATERMARK_DETECTOR_ENABLED?'Apariencia y detector':'Apariencia')+'</h3>'+
     '<div class="switch-row"><div class="tx"><b>Tema oscuro</b><span>El tema claro es el predeterminado. Activa esto si prefieres el oscuro; tu elección se guarda en este navegador.</span></div>'+
       '<button class="switch'+(DB.theme!=='light'?' on':'')+'" id="themeSwitch" role="switch" aria-checked="'+(DB.theme!=='light')+'" aria-label="Tema oscuro"></button></div>'+
-    '<div class="switch-row"><div class="tx"><b>Detector de marcas de agua</b><span>Revisa tus subidas y te avisa si pueden ir al feed No interesante.</span></div>'+
-      '<button class="switch'+(DB.detector?' on':'')+'" id="detectorSwitch" role="switch" aria-label="Detector de marcas de agua"></button></div>'+
+    (WATERMARK_DETECTOR_ENABLED
+      ?'<div class="switch-row"><div class="tx"><b>Detector de marcas de agua</b><span>Revisa tus subidas y te avisa si pueden ir al feed No interesante.</span></div>'+
+        '<button class="switch'+(DB.detector?' on':'')+'" id="detectorSwitch" role="switch" aria-label="Detector de marcas de agua"></button></div>'
+      :'')+
   '</div>'+
   '<div class="card"><h3 style="margin:0 0 14px">Tu perfil</h3>'+
     '<div style="display:flex;gap:12px;flex-wrap:wrap">'+
@@ -5690,7 +7015,9 @@ function renderSettings(v){
     prefs.theme=prefs.theme==='light'?'dark':'light';
     savePrefs(); applyTheme(); renderSettings(v);
   });
-  $('#detectorSwitch',v).addEventListener('click',function(){
+  var detectorSwitch=$('#detectorSwitch',v);
+  if(detectorSwitch) detectorSwitch.addEventListener('click',function(){
+    if(!WATERMARK_DETECTOR_ENABLED) return;
     prefs.detector=!prefs.detector; savePrefs(); renderSettings(v);
     toast(prefs.detector?'Detector activado':'Detector desactivado');
   });
@@ -5828,6 +7155,7 @@ function showDevDetectorResult(res,kindLabel){
     :'<div class="feed-note" style="margin:14px 0 0;background:var(--accent-soft);border-color:var(--accent)">'+ic('shield')+'<div><b>Sin marca de agua detectada</b>Ninguna firma de otra red coincide en '+kindLabel+'. Pasaría al feed Para ti. No se publicó nada.</div></div>';
 }
 function runDevDetectorTest(dataUrl,filename){
+  if(!WATERMARK_DETECTOR_ENABLED) return;
   var result=$('#devDetectorResult');
   if(result) result.innerHTML='<p class="dev-status" style="margin-top:14px">Comparando las esquinas con las firmas de cada red…</p>';
   analyzeUpload(dataUrl,filename,'',false).then(function(res){
@@ -5835,6 +7163,7 @@ function runDevDetectorTest(dataUrl,filename){
   });
 }
 function runDevDetectorVideoTest(file){
+  if(!WATERMARK_DETECTOR_ENABLED) return;
   var result=$('#devDetectorResult');
   if(result) result.innerHTML='<p class="dev-status" style="margin-top:14px">Revisando fotogramas del video contra las firmas de cada red…</p>';
   analyzeVideoFile(file).then(function(info){
@@ -5935,14 +7264,18 @@ function renderDeveloper(v){
       :'No activado en este dispositivo: nadie puede usar grids en el nombre o @usuario desde aquí.')+'</span></div>'+
       (official?'<button class="btn btn-soft btn-sm" id="devOfficialOff" type="button">Desactivar</button>':'')+'</div>'+
   '</div>'+
-  '<div class="card"><h3 style="margin:0 0 6px">Probar detector de marca de agua</h3>'+
-    '<p class="dev-status">Elige una imagen o un video, o usa las pruebas existentes. Se compara contra las firmas guardadas de cada red. Solo se analiza: no se publica nada.</p>'+
-    '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">'+
-    '<label class="btn btn-soft" id="devDetectorPick" for="fileDevDetector" tabindex="0" role="button">'+ic('image')+'Elegir imagen o video</label>'+
-    '<button class="btn btn-soft" id="devDetectorWm" type="button">'+ic('scan')+'Probar: con marca</button>'+
-    '<button class="btn btn-soft" id="devDetectorClean" type="button">'+ic('check')+'Probar: sin marca</button></div>'+
-    '<div id="devDetectorResult"></div>'+
-  '</div>'+
+  (WATERMARK_DETECTOR_ENABLED
+    ?'<div class="card"><h3 style="margin:0 0 6px">Probar detector de marca de agua</h3>'+
+      '<p class="dev-status">Elige una imagen o un video, o usa las pruebas existentes. Se compara contra las firmas guardadas de cada red. Solo se analiza: no se publica nada.</p>'+
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">'+
+      '<label class="btn btn-soft" id="devDetectorPick" for="fileDevDetector" tabindex="0" role="button">'+ic('image')+'Elegir imagen o video</label>'+
+      '<button class="btn btn-soft" id="devDetectorWm" type="button">'+ic('scan')+'Probar: con marca</button>'+
+      '<button class="btn btn-soft" id="devDetectorClean" type="button">'+ic('check')+'Probar: sin marca</button></div>'+
+      '<div id="devDetectorResult"></div>'+
+    '</div>'
+    :'<div class="card"><h3 style="margin:0 0 6px">Detector de marca de agua</h3>'+
+      '<p class="dev-status">Desactivado temporalmente: ninguna subida se revisa y todo se publica directo en Para ti. La prueba del detector vuelve cuando se reactive.</p>'+
+    '</div>')+
   '<div class="card"><h3 style="margin:0 0 6px">Salir</h3>'+
     '<p class="dev-status" style="margin-bottom:14px">Bloquea el panel en este dispositivo. Para volver a entrar pedirá el código otra vez.</p>'+
     '<button class="btn btn-soft" id="devLock">'+ic('lock')+'Salir y bloquear modo desarrollador</button>'+
@@ -6011,10 +7344,12 @@ function renderDeveloper(v){
         runDevDetectorTest(image,file.name);
       }).catch(function(err){ toast(firebaseErrorMessage(err)); });
   });
-  $('#devDetectorWm',v).addEventListener('click',function(){
+  var devDetectorWm=$('#devDetectorWm',v);
+  if(devDetectorWm) devDetectorWm.addEventListener('click',function(){
     runDevDetectorTest(makeWatermarkSample(),'foto-descargada.jpg');
   });
-  $('#devDetectorClean',v).addEventListener('click',function(){
+  var devDetectorClean=$('#devDetectorClean',v);
+  if(devDetectorClean) devDetectorClean.addEventListener('click',function(){
     runDevDetectorTest(makeCleanSample(),'mi-foto-original.jpg');
   });
   $('#devLock',v).addEventListener('click',lockDeveloperMode);
@@ -6029,10 +7364,26 @@ function applyTheme(){
 
 /* ================= MODAL ================= */
 function openModal(html){
+  $('#modalWrap').classList.remove('sheet');
+  $('#modalBox').classList.remove('comments-modal');
+  $('#modalBox').style.transform=''; $('#modalBox').style.transition='';
   $('#modalBox').innerHTML=html;
   $('#modalWrap').classList.add('open');
+  /* Un solo video sonando: el del feed detrás de la hoja se pausa.
+     El greel sigue detrás de sus comentarios, como ya hacía, sin
+     perder el estado de sonido. */
+  $$('.feed-video').forEach(function(v){
+    if(!$('#modalBox').contains(v)){ try{v.pause();}catch(e){} }
+  });
 }
-function closeModal(){ $('#modalWrap').classList.remove('open'); $('#modalBox').innerHTML=''; }
+function closeModal(){
+  $$('.story-video').forEach(function(v){ try{v.pause();}catch(e){} });
+  $('#modalWrap').classList.remove('open','sheet');
+  $('#modalBox').classList.remove('comments-modal');
+  $('#modalBox').style.transform=''; $('#modalBox').style.transition='';
+  $('#modalBox').innerHTML='';
+  refreshFeedAutoplay();
+}
 $('#modalWrap').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeModal(); closeDrawer(); } });
 
@@ -6087,6 +7438,8 @@ function setAuthMode(mode){
   setAuthBusy(authBusy);
 }
 function enterApp(){
+  if(checkBanState()) return;
+  $('#banView').classList.add('hidden');
   $('#authView').classList.add('hidden');
   $('#appView').classList.remove('hidden');
   applyTheme();
@@ -6102,8 +7455,10 @@ function enterApp(){
   go(state.view||'feed',{userId:state.profileId,tab:state.feedTab});
 }
 function showAuth(mode){
-  stopSong(); stopGreels();
+  stopSong(); stopGreels(); stopFeedAutoplay();
   document.body.classList.remove('greels-open');
+  if(deviceBanned()){ showBanScreen('dispositivo'); return; }
+  $('#banView').classList.add('hidden');
   $('#appView').classList.add('hidden');
   $('#authView').classList.remove('hidden');
   closeDrawer(); closeModal();
@@ -6277,6 +7632,7 @@ $('#forgotPass').addEventListener('click',function(){
 $('#cancelComplete').addEventListener('click',function(){ logout(); });
 $('#authForm').addEventListener('submit',function(e){
   e.preventDefault();
+  if(deviceBanned()){ showBanScreen('dispositivo'); return; }
   if(authBusy) return;
   authError(''); authStatus('');
   if(!fbAuth||!fbDb){ authError('No se pudo cargar Firebase. Revisa tu conexión y recarga grids.'); return; }
@@ -6515,6 +7871,7 @@ applyAppCustomization();
 try{ savePrefs(); }catch(e){}
 applyTheme();
 setAuthMode('login');
+if(deviceBanned()) showBanScreen('dispositivo');
 captureOfficialActionFromUrl();
 initInstallNotice();
 if(!fbAuth||!fbDb){
