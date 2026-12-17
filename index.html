@@ -40,6 +40,11 @@ a{color:var(--accent);text-decoration:none}
 ::selection{background:#5c6b3c;color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 .hidden{display:none!important}
+/* Selectores de imagen reales: nunca display:none (Safari/iPad puede bloquear
+   el menú Fotos/Archivos). Quedan renderizados, invisibles y sin interceptar toques. */
+input.file-input{position:fixed;left:0;bottom:0;width:1px;height:1px;min-height:0;margin:0;padding:0;border:0;opacity:0;pointer-events:none}
+label.btn,label.dropzone,label.chat-attach,label.story{cursor:pointer;-webkit-user-select:none;user-select:none}
+label.dropzone{display:block}
 .ic{width:22px;height:22px;flex:none;display:inline-block;vertical-align:middle}
 .ic svg{width:100%;height:100%;display:block}
 
@@ -98,6 +103,24 @@ a{color:var(--accent);text-decoration:none}
 .auth-link{display:block;margin:14px auto 0;color:#cdd9a8;font-weight:800;font-size:13.5px;padding:8px 12px}
 .auth-status{display:none;background:rgba(140,160,90,.15);border:1px solid rgba(168,189,122,.45);color:#dbe7bd;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:700;margin-bottom:14px;line-height:1.45}
 .auth-status.show{display:block}
+.last-profile{display:flex;align-items:center;gap:13px;background:rgba(140,160,90,.12);border:1px solid rgba(168,189,122,.4);border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.last-profile .who{min-width:0;flex:1}
+.last-profile .who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.last-profile .who span{display:block;color:#b9b9c6;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.last-profile .tag{flex:none;color:#cdd9a8;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:right;line-height:1.45}
+.device-profile-note{display:flex;align-items:center;gap:9px;background:var(--accent-soft);border-bottom:1px solid var(--line);color:var(--text);font-size:13px;font-weight:700;line-height:1.45;padding:9px 18px}
+.device-profile-note .ic{color:var(--accent);width:18px;height:18px}
+.verified-badge{display:inline-flex;width:max(15px,.68em);height:max(15px,.68em);margin-left:6px;vertical-align:-.08em;flex:none}
+.verified-badge svg{width:100%;height:100%;display:block}
+.verified-badge .vb-seal{fill:#5c7a35}
+.verified-badge .vb-check{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.official-pill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 11px;border-radius:999px;background:rgba(140,160,90,.2);border:1px solid rgba(168,189,122,.6);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.official-pill .ic{width:14px;height:14px}
+.dev-code-input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 15px;font-size:22px;font-weight:800;letter-spacing:.45em;text-align:center;color:var(--text)}
+.dev-code-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.dev-status{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0}
+.dev-status b{color:var(--text)}
+.dev-mono{font-family:"Courier New",ui-monospace,monospace;font-size:12.5px;word-break:break-all}
 button:disabled{opacity:.55;cursor:wait}
 .chat-attach{width:46px;height:46px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--text);display:grid;place-items:center;flex:none}
 .bubble img{display:block;max-width:min(320px,68vw);max-height:360px;border-radius:13px;margin-bottom:7px;object-fit:cover}
@@ -476,7 +499,7 @@ input[type="color"]{width:52px;height:44px;border:1px solid var(--line);border-r
 .modal .m-actions{display:flex;flex-direction:column;gap:10px}
 .modal .m-actions .btn{width:100%}
 .btn-warn{background:var(--warn);color:#231600}
-#toast{position:fixed;left:50%;transform:translate(-50%,90px);z-index:140;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;border-radius:999px;padding:13px 22px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.3,1.2,.4,1);max-width:min(92vw,480px);text-align:center;
+#toast{pointer-events:none;position:fixed;left:50%;transform:translate(-50%,90px);z-index:140;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;border-radius:999px;padding:13px 22px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.3,1.2,.4,1);max-width:min(92vw,480px);text-align:center;
   bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #toast.show{transform:translate(-50%,0)}
 .danger-zone{border-color:rgba(255,77,94,.45)}
@@ -552,6 +575,7 @@ input[type="color"]{width:52px;height:44px;border:1px solid var(--line);border-r
     <div class="auth-card">
       <h1 id="authTitle">Bienvenido de vuelta</h1>
       <p class="lead" id="authLead">Inicia sesión para entrar a tu feed.</p>
+      <div class="last-profile hidden" id="lastProfileCard" role="status"></div>
       <div class="auth-tabs" role="tablist">
         <button id="tabLogin" class="on" type="button">Iniciar sesión</button>
         <button id="tabRegister" type="button">Crear cuenta</button>
@@ -581,7 +605,7 @@ input[type="color"]{width:52px;height:44px;border:1px solid var(--line);border-r
         <button class="auth-link" id="forgotPass" type="button">¿Olvidaste tu contraseña?</button>
         <button class="auth-link hidden" id="cancelComplete" type="button">Cerrar sesión y usar otra cuenta</button>
       </form>
-      <p class="auth-note">Tu cuenta, perfil y publicaciones se guardan en línea con Firebase. Puedes entrar con el mismo correo desde tu iPad, un celular u otro dispositivo.</p>
+      <p class="auth-note">Tu cuenta, perfil y publicaciones se guardan en línea con Firebase, y una copia de tu perfil también se guarda en este dispositivo para que cargue rápido. Puedes entrar con el mismo correo desde tu iPad, un celular u otro dispositivo.</p>
     </div>
   </div>
 </section>
@@ -602,6 +626,7 @@ input[type="color"]{width:52px;height:44px;border:1px solid var(--line);border-r
       <button class="avatar-btn" id="topAvatar" aria-label="Mi perfil"></button>
     </div>
   </header>
+  <div class="device-profile-note hidden" id="deviceProfileNote" role="status"><span data-ic="shield"></span><span id="deviceProfileNoteText"></span></div>
 
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer" aria-label="Menú principal">
@@ -626,7 +651,12 @@ input[type="color"]{width:52px;height:44px;border:1px solid var(--line);border-r
   <div class="modal" id="modalBox"></div>
 </div>
 <div id="toast" role="status"></div>
-<input type="file" id="filePicker" accept="image/*" class="hidden" aria-hidden="true" tabindex="-1">
+<input type="file" id="filePost" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
+<input type="file" id="fileStory" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
+<input type="file" id="fileAvatar" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
+<input type="file" id="fileBanner" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
+<input type="file" id="fileChat" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
+<input type="file" id="fileDevDetector" class="file-input" accept="image/*" aria-hidden="true" tabindex="-1">
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -674,6 +704,7 @@ var P = {
   smile:'<circle cx="12" cy="12" r="9.2"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/>',
   pencil:'<path d="M4 20l1.2-4.2L16.7 4.3a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="m14.8 6.2 3 3"/>',
   lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  code:'<path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16"/>',
   link:'<path d="M10 14.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M14 9.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/>'
 };
 function ic(name, cls){
@@ -717,7 +748,9 @@ function toast(msg){
 
 /* ================= FIREBASE / DATOS EN LÍNEA =================
    Firebase Auth + Cloud Firestore son la fuente de verdad. En este
-   navegador solo se guardan preferencias de interfaz (tema y detector). */
+   dispositivo también se guarda una copia del perfil propio (sin
+   contraseña ni tokens) para cargar rápido y seguir visible si
+   Firebase tarda o no hay conexión, además de las preferencias. */
 var PREF_KEY='grids_prefs_v1';
 var OLD_LOCAL_DB_KEY='grids_db_v1';
 var prefs={theme:'dark',detector:true};
@@ -749,6 +782,7 @@ var firebaseConfig={
 var fbAuth=null,fbDb=null,currentAuthUser=null,authReady=false;
 var registering=false,completingProfile=false,syncStartedFor=null,dataReady=false;
 var unsubscribers=[],postSubscribers={},convoSubscribers={},markingNotifsRead=false;
+var syncReadyPromise=null,syncFailed=false;
 var initialSyncResolve=null,initialSyncReject=null,initialSyncSeen={};
 try{
   if(window.firebase&&firebase.initializeApp){
@@ -966,9 +1000,205 @@ function mapUserDoc(doc){
   return {
     id:doc.id,uid:doc.id,username:String(data.username||''),name:String(data.displayName||data.username||'Cuenta de grids'),
     bio:String(data.bio||''),avatarImg:safeImage(data.avatar)||null,decor:normalizeDecor(data),
+    verified:!!data.verified,officialBadge:!!data.officialBadge,
     createdAt:timestampMillis(data.createdAt),updatedAt:timestampMillis(data.updatedAt)
   };
 }
+/* ===== COPIA DEL PERFIL PROPIO EN ESTE DISPOSITIVO =====
+   Caché versionada en localStorage, además de Firebase. Guarda solo el
+   perfil propio: nunca la contraseña ni ningún token de sesión. */
+var PROFILE_CACHE_KEY='grids_profile_cache_v1';
+var LAST_PROFILE_KEY='grids_last_profile_v1';
+var PROFILE_CACHE_VERSION=1;
+var profileCacheSaveSeq=0,savedProfileSignature='';
+var usingDeviceProfile=false,deviceProfileNoticeTimer=null;
+function profileCacheFromUser(u){
+  if(!u||!safeId(u.id)||!/^[a-z0-9._]{3,24}$/.test(String(u.username||''))) return null;
+  var decor=normalizeDecor({
+    decor:u.decor||{},banner:(u.decor&&u.decor.bannerImg)||'',
+    mood:u.decor&&u.decor.mood,song:u.decor&&u.decor.song,
+    songArtist:u.decor&&u.decor.songArtist,top8:u.decor&&u.decor.top8
+  });
+  var banner=safeImage(decor.bannerImg)||null;
+  decor.bannerImg='';
+  return {
+    version:PROFILE_CACHE_VERSION,
+    uid:u.id,
+    username:String(u.username).slice(0,24),
+    displayName:String(u.name||u.username).trim().slice(0,60)||String(u.username),
+    bio:String(u.bio||'').slice(0,500),
+    avatar:safeImage(u.avatarImg)||null,
+    banner:banner,
+    mood:String(decor.mood||'').slice(0,30),
+    song:String(decor.song||'').slice(0,50),
+    songArtist:String(decor.songArtist||'').slice(0,50),
+    theme:JSON.parse(JSON.stringify(decor)),
+    decor:decor,
+    top8:(decor.top8||[]).map(safeId).filter(Boolean).slice(0,8),
+    verified:!!u.verified,officialBadge:!!u.officialBadge,
+    createdAt:Number(u.createdAt)||Date.now(),
+    updatedAt:Number(u.updatedAt)||Date.now(),
+    savedAt:Date.now()
+  };
+}
+function userFromProfileCache(cache){
+  if(!cache||cache.version!==PROFILE_CACHE_VERSION||!safeId(cache.uid)) return null;
+  if(!/^[a-z0-9._]{3,24}$/.test(String(cache.username||''))) return null;
+  var name=String(cache.displayName||'').trim().slice(0,60);
+  if(!name) return null;
+  return {
+    id:cache.uid,uid:cache.uid,username:String(cache.username),name:name,
+    bio:String(cache.bio||'').slice(0,500),
+    avatarImg:safeImage(cache.avatar)||null,
+    decor:normalizeDecor({
+      decor:cache.decor||cache.theme||{},banner:cache.banner||'',
+      mood:cache.mood,song:cache.song,songArtist:cache.songArtist,top8:cache.top8
+    }),
+    verified:!!cache.verified,officialBadge:!!cache.officialBadge,
+    createdAt:Number(cache.createdAt)||Date.now(),
+    updatedAt:Number(cache.updatedAt)||Date.now()
+  };
+}
+function readProfileCache(uid){
+  try{
+    var cache=JSON.parse(localStorage.getItem(PROFILE_CACHE_KEY)||'null');
+    if(!cache||cache.version!==PROFILE_CACHE_VERSION||!safeId(cache.uid)) return null;
+    if(uid&&cache.uid!==uid) return null;
+    return cache;
+  }catch(e){ return null; }
+}
+function readLastProfile(){
+  try{
+    var last=JSON.parse(localStorage.getItem(LAST_PROFILE_KEY)||'null');
+    if(!last||last.version!==PROFILE_CACHE_VERSION) return null;
+    if(!/^[a-z0-9._]{3,24}$/.test(String(last.username||''))) return null;
+    if(!String(last.displayName||'').trim()) return null;
+    last.displayName=String(last.displayName).trim().slice(0,60);
+    last.avatar=safeImage(last.avatar)||null;
+    return last;
+  }catch(e){ return null; }
+}
+function writeLocalJson(key,value){
+  try{ localStorage.setItem(key,JSON.stringify(value)); return true; }
+  catch(e){ return false; }
+}
+/* Tarjeta mínima para reconocer la última cuenta en este dispositivo.
+   Solo foto, nombre y @usuario: no da acceso a la cuenta. */
+function saveLastProfileCard(source){
+  if(!source) return false;
+  var name=String(source.name||source.displayName||'').trim().slice(0,60);
+  var username=String(source.username||'').trim().slice(0,24);
+  if(!name||!/^[a-z0-9._]{3,24}$/.test(username)) return false;
+  var card={
+    version:PROFILE_CACHE_VERSION,displayName:name,username:username,
+    avatar:safeImage(source.avatarImg||source.avatar)||null,savedAt:Date.now()
+  };
+  if(writeLocalJson(LAST_PROFILE_KEY,card)) return true;
+  card.avatar=null;
+  return writeLocalJson(LAST_PROFILE_KEY,card);
+}
+function renderLastProfileCard(){
+  var card=$('#lastProfileCard');
+  if(!card) return;
+  var last=authMode==='login'?readLastProfile():null;
+  if(!last){ card.classList.add('hidden'); card.innerHTML=''; return; }
+  card.innerHTML=avatarHTML({name:last.displayName,username:last.username,avatarImg:last.avatar,id:last.username},52)+
+    '<div class="who"><b>'+esc(last.displayName)+'</b><span>@'+esc(last.username)+'</span></div>'+
+    '<div class="tag">Última cuenta<br>en este dispositivo</div>';
+  card.classList.remove('hidden');
+}
+function clearFullProfileCache(){
+  profileCacheSaveSeq++;
+  savedProfileSignature='';
+  try{ localStorage.removeItem(PROFILE_CACHE_KEY); }catch(e){}
+}
+/* Al cerrar sesión se borra la copia completa y queda solo la tarjeta. */
+function reduceProfileCacheToLastCard(u){
+  var source=u||null;
+  if(!source){
+    var cache=readProfileCache();
+    if(cache) source={name:cache.displayName,username:cache.username,avatarImg:cache.avatar};
+  }
+  clearFullProfileCache();
+  if(source) saveLastProfileCard(source);
+  renderLastProfileCard();
+}
+function saveProfileCache(u){
+  var cache=profileCacheFromUser(u);
+  if(!cache) return Promise.resolve(false);
+  var seq=++profileCacheSaveSeq;
+  var signature=JSON.stringify([cache.uid,cache.username,cache.displayName,cache.bio,
+    cache.avatar,cache.banner,cache.mood,cache.song,cache.songArtist,
+    cache.theme,cache.top8,cache.verified,cache.officialBadge,cache.updatedAt]);
+  if(signature===savedProfileSignature){
+    var last=readLastProfile();
+    if(!last||last.username!==cache.username||last.displayName!==cache.displayName||(cache.avatar&&!last.avatar))
+      saveLastProfileCard(u);
+    return Promise.resolve(true);
+  }
+  function finish(ok){
+    if(ok&&seq===profileCacheSaveSeq){
+      savedProfileSignature=signature;
+      saveLastProfileCard(u);
+    }
+    return ok;
+  }
+  cache.savedAt=Date.now();
+  if(writeLocalJson(PROFILE_CACHE_KEY,cache)) return Promise.resolve(finish(true));
+  /* Si avatar/banner no caben en localStorage, se guardan versiones
+     reducidas; si ni así, al menos los datos esenciales del perfil.
+     Nunca se rompe el inicio de sesión por la caché. */
+  var reduced=JSON.parse(JSON.stringify(cache));
+  function shrink(value,maxSide,maxChars){
+    if(!value||value.indexOf('data:image/')!==0) return Promise.resolve(value||null);
+    return compressImage(value,maxSide,maxChars).catch(function(){
+      return value.length<=150000?value:null;
+    });
+  }
+  return Promise.all([shrink(cache.avatar,256,60000),shrink(cache.banner,800,150000)])
+    .then(function(images){
+      if(seq!==profileCacheSaveSeq) return false;
+      reduced.avatar=images[0]; reduced.banner=images[1]; reduced.savedAt=Date.now();
+      if(writeLocalJson(PROFILE_CACHE_KEY,reduced)) return finish(true);
+      reduced.banner=null; reduced.savedAt=Date.now();
+      if(writeLocalJson(PROFILE_CACHE_KEY,reduced)) return finish(true);
+      reduced.avatar=null; reduced.savedAt=Date.now();
+      return finish(writeLocalJson(PROFILE_CACHE_KEY,reduced));
+    }).catch(function(){ return false; });
+}
+function setDeviceProfileNotice(show,text){
+  var note=$('#deviceProfileNote');
+  if(!note) return;
+  if(text) $('#deviceProfileNoteText').textContent=text;
+  note.classList.toggle('hidden',!show);
+}
+function deviceProfileNoticeText(){
+  var m=me();
+  var who=m?' de '+m.name+' (@'+m.username+')':'';
+  if(navigator.onLine===false)
+    return 'Sin conexión: estás viendo el perfil guardado en este dispositivo'+who+'. Se sincronizará con Firebase cuando vuelva internet.';
+  if(syncFailed)
+    return 'No pudimos sincronizar con Firebase: estás viendo el perfil guardado en este dispositivo'+who+'.';
+  return 'Estás viendo el perfil guardado en este dispositivo'+who+' mientras grids se sincroniza con Firebase.';
+}
+function markUsingDeviceProfile(forceNotice){
+  usingDeviceProfile=true;
+  clearTimeout(deviceProfileNoticeTimer);
+  if(forceNotice||navigator.onLine===false){
+    setDeviceProfileNotice(true,deviceProfileNoticeText());
+    return;
+  }
+  deviceProfileNoticeTimer=setTimeout(function(){
+    if(usingDeviceProfile) setDeviceProfileNotice(true,deviceProfileNoticeText());
+  },1500);
+}
+function markProfileSynced(){
+  usingDeviceProfile=false;
+  syncFailed=false;
+  clearTimeout(deviceProfileNoticeTimer);
+  setDeviceProfileNotice(false,'');
+}
+
 function mapPostDoc(doc,old){
   var data=doc.data()||{};
   return {
@@ -1009,7 +1239,7 @@ function restoreViewInputs(saved){
 function rerenderCurrentPreserving(){
   if(!me()||$('#appView').classList.contains('hidden')) return;
   renderChrome();
-  if(state.view==='create'||state.view==='decorate'||state.view==='settings') return;
+  if(state.view==='create'||state.view==='decorate'||state.view==='settings'||state.view==='developer') return;
   if($('#modalWrap').classList.contains('open')) return;
   var saved=captureViewInputs();
   var v=$('#view');
@@ -1033,6 +1263,13 @@ function noteInitial(key){
 }
 function syncError(err){
   console.error('grids Firestore',err);
+  if(usingDeviceProfile){
+    /* Con la copia del dispositivo visible no se expulsa a nadie al
+       login: se conserva el perfil y se avisa discretamente. */
+    syncFailed=true;
+    markUsingDeviceProfile(true);
+    return;
+  }
   if(!dataReady&&initialSyncReject){
     var reject=initialSyncReject; initialSyncResolve=null; initialSyncReject=null; reject(err);
   }else if(dataReady) toast(firebaseErrorMessage(err));
@@ -1047,6 +1284,7 @@ function stopSync(){
   Object.keys(convoSubscribers).forEach(function(id){ try{convoSubscribers[id]();}catch(e){} });
   convoSubscribers={};
   syncStartedFor=null; dataReady=false; initialSyncResolve=null; initialSyncReject=null; initialSyncSeen={};
+  syncReadyPromise=null; syncFailed=false;
 }
 function listen(query,onNext,onError){
   var unsub=query.onSnapshot(onNext,onError||syncError);
@@ -1073,21 +1311,34 @@ function syncPostInteractions(postId){
   },syncError);
   postSubscribers[postId]=[unsubLikes,unsubComments];
 }
-function startSync(uid){
-  if(syncStartedFor===uid&&dataReady) return Promise.resolve();
+function startSync(uid,force){
+  if(!force&&syncStartedFor===uid&&syncReadyPromise) return syncReadyPromise;
   stopSync();
   syncStartedFor=uid;
   DB.session=uid;
   var readyPromise=new Promise(function(resolve,reject){ initialSyncResolve=resolve; initialSyncReject=reject; });
+  syncReadyPromise=readyPromise;
   var timeout=setTimeout(function(){
     if(initialSyncResolve){ var done=initialSyncResolve; initialSyncResolve=null; initialSyncReject=null; done(); }
+    if(usingDeviceProfile) markUsingDeviceProfile(true);
   },12000);
-  readyPromise.then(function(){ clearTimeout(timeout); dataReady=true; refreshAfterData(); });
+  readyPromise.then(function(){ clearTimeout(timeout); dataReady=true; refreshAfterData(); }).catch(function(){});
 
   listen(fbDb.collection('users'),function(snap){
+    var previousMe=me();
     DB.users=snap.docs.map(mapUserDoc).filter(function(u){return u.username;});
+    var own=userById(uid);
+    if(own&&own.username){
+      /* Firestore manda: la caché del dispositivo se reemplaza con la
+         versión más nueva del perfil propio. */
+      saveProfileCache(own);
+      markProfileSynced();
+    }else if(previousMe&&previousMe.id===uid){
+      DB.users.push(previousMe);
+    }
     DB.users.sort(function(a,b){return a.createdAt-b.createdAt;});
-    noteInitial('users'); refreshAfterData();
+    noteInitial('users');
+    rerenderCurrentPreserving();
   });
   listen(fbDb.collection('posts').orderBy('createdAt','desc').limit(300),function(snap){
     var oldById={};
@@ -1194,6 +1445,7 @@ function profileDataFor(authUser,name,username){
   return {
     uid:authUser.uid,username:username,displayName:name,bio:'',avatar:null,banner:null,
     mood:'',song:'',songArtist:'',theme:decor,decor:decor,top8:[],
+    verified:false,officialBadge:false,
     createdAt:serverTime(),updatedAt:serverTime()
   };
 }
@@ -1208,9 +1460,10 @@ function reserveProfile(authUser,name,username){
     return tx.get(usernameRef).then(function(usernameSnap){
       if(usernameSnap.exists) throw new Error('username-taken');
       return tx.get(userRef).then(function(userSnap){
-        if(userSnap.exists) return;
+        if(userSnap.exists) return false;
         tx.set(usernameRef,{uid:authUser.uid,username:username,createdAt:serverTime()});
         tx.set(userRef,profileDataFor(authUser,name,username));
+        return true;
       });
     });
   });
@@ -1290,6 +1543,14 @@ function avatarHTML(u,size,shape){
   var inner = safeAvatar ? '<img src="'+esc(safeAvatar)+'" alt="">' : esc(initials);
   return '<span class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.36)+'px;border-radius:'+radius+';background:'+bg+'">'+inner+'</span>';
 }
+function verifiedBadgeHTML(u){
+  if(!u||!u.verified) return '';
+  return '<span class="verified-badge" role="img" aria-label="Cuenta verificada" title="Cuenta verificada">'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true">'+
+    '<path class="vb-seal" d="M12 1.9l2.4 1.9 3-.4 1 2.9 2.9 1-.4 3 1.9 2.4-1.9 2.4.4 3-2.9 1-1 2.9-3-.4L12 23.5l-2.4-1.9-3 .4-1-2.9-2.9-1 .4-3L1.2 12.7l1.9-2.4-.4-3 2.9-1 1-2.9 3 .4z" transform="translate(0,-.7)"/>'+
+    '<path class="vb-check" d="m8.6 12.3 2.3 2.3 4.5-4.7"/></svg></span>';
+}
+function nameWithBadge(u){ return esc(u.name)+verifiedBadgeHTML(u); }
 
 /* ================= WATERMARK DETECTOR ================= */
 var WM_SOURCES=[
@@ -1491,7 +1752,7 @@ function unreadNotifs(){
 function renderChrome(){
   var m=me(); if(!m) return;
   $('#topAvatar').innerHTML=avatarHTML(m,42);
-  $('#drawerUser').innerHTML=avatarHTML(m,52)+'<span style="min-width:0"><b>'+esc(m.name)+'</b><span>@'+esc(m.username)+'</span></span><span class="chev">'+ic('chevR')+'</span>';
+  $('#drawerUser').innerHTML=avatarHTML(m,52)+'<span style="min-width:0"><b>'+nameWithBadge(m)+'</b><span>@'+esc(m.username)+'</span></span><span class="chev">'+ic('chevR')+'</span>';
   function navHTML(items){
     return items.map(function(n){
       var badge=(n.badge&&unreadNotifs()>0)?'<span class="badge">'+unreadNotifs()+'</span>':'';
@@ -1503,11 +1764,14 @@ function renderChrome(){
     '<div class="nav-label">Menú</div>'+navHTML(NAV)+
     '<div class="nav-label">Tu cuenta</div>'+navHTML(NAV2)+
     '<div class="nav-label">Sesión</div>'+
-    '<button class="nav-item" id="navLogout"><span class="n-ic">'+ic('logout')+'</span>Cerrar sesión</button>';
+    '<button class="nav-item" id="navLogout"><span class="n-ic">'+ic('logout')+'</span>Cerrar sesión</button>'+
+    '<div class="nav-label">Desarrollador</div>'+
+    '<button class="nav-item'+(state.view==='developer'?' on':'')+'" id="navDevMode"><span class="n-ic">'+ic('code')+'</span>Modo desarrollador</button>';
   $$('#drawerNav [data-nav]').forEach(function(b){
     b.addEventListener('click',function(){ closeDrawer(); go(b.getAttribute('data-nav')); });
   });
   $('#navLogout').addEventListener('click',logout);
+  $('#navDevMode').addEventListener('click',function(){ closeDrawer(); openDeveloperMode(); });
   $('#bellDot').classList.toggle('hidden',unreadNotifs()===0);
   var bn=[
     {id:'feed',label:'Inicio',icon:'home'},
@@ -1541,7 +1805,7 @@ function renderRail(){
   if(sugg.length){
     suggHTML=sugg.map(function(u){
       return '<div class="rail-user"><button data-profile="'+esc(u.id)+'" aria-label="Ver perfil de '+esc(u.name)+'">'+avatarHTML(u,44)+'</button>'+
-        '<div class="who"><b>'+esc(u.name)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
+        '<div class="who"><b>'+nameWithBadge(u)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
         '<button class="follow-btn" data-follow="'+esc(u.id)+'">Seguir</button></div>';
     }).join('');
   }else if(!others.length){
@@ -1567,7 +1831,7 @@ function go(view,opts){
   if(view==='profile'){ state.profileId=opts.userId||me().id; state.profileTab=opts.tab||'posts'; }
   if(view==='messages'&&opts.convoId) state.convoId=opts.convoId;
   if(view==='feed'&&opts.tab) state.feedTab=opts.tab;
-  var wide=(view==='profile'||view==='decorate'||view==='messages');
+  var wide=(view==='profile'||view==='decorate'||view==='messages'||view==='developer');
   $('#shell').classList.toggle('wide',wide);
   $('#rail').style.display=wide?'none':'';
   renderChrome();
@@ -1581,6 +1845,7 @@ function go(view,opts){
   else if(view==='messages') renderMessages(v);
   else if(view==='saved') renderSaved(v);
   else if(view==='settings') renderSettings(v);
+  else if(view==='developer') renderDeveloper(v);
   window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
 }
 function bindProfileButtons(root){
@@ -1631,12 +1896,12 @@ function postHTML(p){
   var comments=p.comments.map(function(c){
     var cu=userById(c.userId); if(!cu) return '';
     return '<div class="comment"><button data-profile="'+esc(cu.id)+'" aria-label="Ver perfil de '+esc(cu.name)+'">'+avatarHTML(cu,32)+'</button>'+
-      '<div><b>'+esc(cu.username)+'</b><span>'+esc(c.text)+'</span><span class="c-time">'+relTime(c.time)+'</span></div></div>';
+      '<div><b>'+esc(cu.username)+verifiedBadgeHTML(cu)+'</b><span>'+esc(c.text)+'</span><span class="c-time">'+relTime(c.time)+'</span></div></div>';
   }).join('');
   return '<article class="post" data-post="'+esc(p.id)+'">'+
     '<div class="post-head">'+
       '<button data-profile="'+esc(u.id)+'" aria-label="Ver perfil de '+esc(u.name)+'">'+avatarHTML(u,46)+'</button>'+
-      '<button class="who" data-profile="'+esc(u.id)+'"><b>'+esc(u.name)+'</b>'+
+      '<button class="who" data-profile="'+esc(u.id)+'"><b>'+nameWithBadge(u)+'</b>'+
       '<span>@'+esc(u.username)+' · '+relTime(p.time)+'</span></button>'+
       (p.userId!==m.id&&!isFollowing(u.id)?'<button class="follow-btn" data-follow="'+esc(u.id)+'">Seguir</button>':'')+
       '<button class="post-menu" data-menu="'+esc(p.id)+'" aria-label="Opciones de la publicación">'+ic('dots')+'</button>'+
@@ -1785,7 +2050,7 @@ function openStory(story){
   openModal(
     '<div class="story-viewer"><img src="'+esc(safeImage(story.img))+'" alt="Historia de @'+esc(u.username)+'"></div>'+
     '<div style="display:flex;align-items:center;gap:12px;margin-top:18px">'+avatarHTML(u,46)+
-    '<div style="flex:1;min-width:0"><b>'+esc(u.name)+'</b><div style="color:var(--muted);font-size:13px">@'+esc(u.username)+' · '+relTime(story.time)+'</div></div></div>'+
+    '<div style="flex:1;min-width:0"><b>'+nameWithBadge(u)+'</b><div style="color:var(--muted);font-size:13px">@'+esc(u.username)+' · '+relTime(story.time)+'</div></div></div>'+
     '<div class="m-actions" style="margin-top:18px">'+
     '<button class="btn btn-soft" id="storyProfile">Ver perfil</button>'+
     (story.userId===me().id?'<button class="btn btn-danger" id="storyDelete" style="width:100%">'+ic('trash')+'Borrar mi historia</button>':'')+
@@ -1802,19 +2067,20 @@ function openStory(story){
     }).catch(function(err){ del.disabled=false; toast(firebaseErrorMessage(err)); });
   });
 }
+function handleStoryFile(file){
+  toast('Preparando tu historia…');
+  readAndCompressImage(file,1080,850000).then(function(image){
+    requireOnlineWrite();
+    var now=new Date();
+    return fbDb.collection('stories').add({
+      authorId:me().id,image:image,createdAt:serverTime(),
+      expiresAt:firebase.firestore.Timestamp.fromDate(new Date(now.getTime()+24*60*60*1000))
+    });
+  }).then(function(){ toast('Historia publicada por 24 horas'); })
+    .catch(function(err){ toast(firebaseErrorMessage(err)); });
+}
 function addStory(){
-  pickFile(function(file){
-    toast('Preparando tu historia…');
-    readAndCompressImage(file,1080,850000).then(function(image){
-      requireOnlineWrite();
-      var now=new Date();
-      return fbDb.collection('stories').add({
-        authorId:me().id,image:image,createdAt:serverTime(),
-        expiresAt:firebase.firestore.Timestamp.fromDate(new Date(now.getTime()+24*60*60*1000))
-      });
-    }).then(function(){ toast('Historia publicada por 24 horas'); })
-      .catch(function(err){ toast(firebaseErrorMessage(err)); });
-  });
+  pickFile('fileStory',handleStoryFile);
 }
 function renderFeed(v){
   var m=me();
@@ -1824,7 +2090,7 @@ function renderFeed(v){
   });
   var myStory=latestStoryByUser[m.id];
   var stories='<div class="stories">'+
-    '<button class="story mine" id="storyMine"><span class="ring-wrap"><span class="ring" style="display:block">'+avatarHTML(m,60)+'</span><span class="add-badge">'+ic('plus')+'</span></span><span>Tu historia</span></button>'+
+    '<label class="story mine" id="storyMine" for="fileStory" tabindex="0" role="button" aria-label="Publicar una historia"><span class="ring-wrap"><span class="ring" style="display:block">'+avatarHTML(m,60)+'</span><span class="add-badge">'+ic('plus')+'</span></span><span>Tu historia</span></label>'+
     Object.keys(latestStoryByUser).filter(function(id){return id!==m.id;}).map(function(id){
       var u=userById(id); if(!u) return '';
       return '<button class="story" data-story="'+esc(latestStoryByUser[id].id)+'"><span class="ring" style="display:block">'+avatarHTML(u,60)+'</span><span>'+esc(u.username)+'</span></button>';
@@ -1865,8 +2131,9 @@ function renderFeed(v){
     });
   });
   var sm=$('#storyMine',v);
-  if(sm) sm.addEventListener('click',function(){
-    if(!myStory){ addStory(); return; }
+  if(sm) sm.addEventListener('click',function(e){
+    if(!myStory){ armFilePicker('fileStory',handleStoryFile); return; }
+    e.preventDefault();
     openModal('<div class="m-ic" style="background:var(--accent-soft);color:var(--accent)">'+ic('image')+'</div>'+
       '<h2>Tu historia</h2><p>Ya tienes una historia activa. Puedes verla o publicar otra foto.</p>'+
       '<div class="m-actions"><button class="btn btn-primary" id="storyViewMine">Ver mi historia</button>'+
@@ -1875,6 +2142,12 @@ function renderFeed(v){
     $('#storyViewMine').addEventListener('click',function(){ openStory(myStory); });
     $('#storyAddMine').addEventListener('click',function(){ closeModal(); addStory(); });
     $('#storyCancelMine').addEventListener('click',closeModal);
+  });
+  if(sm) sm.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      if(!myStory) pickFile('fileStory',handleStoryFile); else sm.click();
+    }
   });
   var ee=$('#emptyExplore',v); if(ee) ee.addEventListener('click',function(){ go('explore'); });
   var ec=$('#emptyCreate',v); if(ec) ec.addEventListener('click',function(){ go('create'); });
@@ -1902,7 +2175,7 @@ function renderExplore(v){
   }).join('');
   v.innerHTML='<h1 class="view-title">Explorar</h1><p class="view-sub">'+(q?'Resultados para “'+esc(state.search)+'”':'Lo que han publicado las cuentas que hay en grids.')+'</p>'+
     (people.length?'<div class="card" style="padding:8px 18px">'+people.map(function(u){
-      return '<div class="rail-user"><button data-profile="'+esc(u.id)+'">'+avatarHTML(u,48)+'</button><div class="who"><b>'+esc(u.name)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
+      return '<div class="rail-user"><button data-profile="'+esc(u.id)+'">'+avatarHTML(u,48)+'</button><div class="who"><b>'+nameWithBadge(u)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
       (u.id!==me().id?'<button class="follow-btn'+(isFollowing(u.id)?' following':'')+'" data-follow="'+esc(u.id)+'">'+(isFollowing(u.id)?'Siguiendo':'Seguir')+'</button>':'')+'</div>';
     }).join('')+'</div>':'')+
     (posts.length?'<div class="explore-grid">'+grid+'</div>'
@@ -1939,7 +2212,7 @@ function renderCreate(v){
     '<div class="composer-head">'+avatarHTML(m,48)+
       '<textarea id="caption" maxlength="2200" placeholder="¿Qué quieres compartir, '+esc(m.name.split(' ')[0])+'?" aria-label="Texto de la publicación"></textarea></div>'+
     '<div id="mediaZone" style="margin-top:14px">'+
-      '<button class="dropzone" id="dropzone" type="button">'+ic('image')+'<b>Sube una foto</b><span>Toca para elegir una imagen, o arrástrala aquí.<br>Sin marcas de agua de TikTok, Instagram, YouTube ni otras redes.</span></button>'+
+      '<label class="dropzone" id="dropzone" for="filePost" tabindex="0" role="button" aria-label="Sube una foto">'+ic('image')+'<b>Sube una foto</b><span>Toca para elegir una imagen, o arrástrala aquí.<br>Sin marcas de agua de TikTok, Instagram, YouTube ni otras redes.</span></label>'+
     '</div>'+
     '<div id="detectorZone"></div>'+
     '<div class="test-row">'+
@@ -1972,7 +2245,7 @@ function renderCreate(v){
 
   function bindDropzone(root){
     var dz=$('#dropzone',root); if(!dz) return;
-    dz.addEventListener('click',function(){ pickFile(function(file){ handleFile(file); }); });
+    bindFileLabel(dz,'filePost',function(file){ handleFile(file); });
     ['dragover','dragenter'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.add('drag'); }); });
     ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev,function(e){ e.preventDefault(); dz.classList.remove('drag'); }); });
     dz.addEventListener('drop',function(e){
@@ -2002,7 +2275,7 @@ function renderCreate(v){
       '<button type="button" id="removeBtn">'+ic('trash')+'Quitar</button></div></div>';
     $('#removeBtn',v).addEventListener('click',function(){
       draft={img:null,filename:'',analysis:null,scanning:false,publishing:false};
-      zone.innerHTML='<button class="dropzone" id="dropzone" type="button">'+ic('image')+'<b>Sube una foto</b><span>Toca para elegir una imagen, o arrástrala aquí.</span></button>';
+      zone.innerHTML='<label class="dropzone" id="dropzone" for="filePost" tabindex="0" role="button" aria-label="Sube una foto">'+ic('image')+'<b>Sube una foto</b><span>Toca para elegir una imagen, o arrástrala aquí.</span></label>';
       $('#detectorZone',v).innerHTML='';
       bindDropzone(v);
     });
@@ -2104,17 +2377,45 @@ function renderCreate(v){
     doPublish(false,null);
   }
 }
-var fileCb=null;
-function pickFile(cb){
-  fileCb=cb;
-  var inp=$('#filePicker');
-  inp.value='';
-  inp.click();
+/* Cada superficie tiene su propio input type=file real y permanente en el DOM
+   (filePost, fileStory, fileAvatar, fileBanner, fileChat, fileDevDetector).
+   Los controles visibles son <label for=...> para que el sistema abra
+   Fotos/Archivos/cámara de forma nativa al tocarlos; armFilePicker solo
+   guarda qué hacer con la foto elegida, sin frenar ese toque.
+   pickFile queda para botones que deben abrir el selector de forma
+   síncrona dentro del mismo gesto del usuario. */
+var fileCallbacks={};
+function armFilePicker(inputId,cb){
+  fileCallbacks[inputId]=cb;
+  var inp=document.getElementById(inputId);
+  if(inp) inp.value='';
 }
-$('#filePicker').addEventListener('change',function(e){
-  var f=e.target.files&&e.target.files[0];
-  if(f&&fileCb) fileCb(f);
-  fileCb=null;
+function pickFile(inputId,cb){
+  armFilePicker(inputId,cb);
+  var inp=document.getElementById(inputId);
+  if(inp) inp.click();
+}
+function bindFileLabel(el,inputId,cb){
+  if(!el) return;
+  el.addEventListener('click',function(){ armFilePicker(inputId,cb); });
+  el.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pickFile(inputId,cb); }
+  });
+}
+['filePost','fileStory','fileAvatar','fileBanner','fileChat','fileDevDetector'].forEach(function(inputId){
+  var inp=document.getElementById(inputId);
+  if(!inp) return;
+  inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0];
+    var cb=fileCallbacks[inputId];
+    fileCallbacks[inputId]=null;
+    inp.value=''; /* limpia para poder elegir la misma foto otra vez */
+    if(f&&cb) cb(f);
+  });
+  inp.addEventListener('cancel',function(){
+    fileCallbacks[inputId]=null;
+    inp.value='';
+  });
 });
 
 /* ================= PROFILE (MySpace style) ================= */
@@ -2200,7 +2501,7 @@ function profileHTML(u,preview){
           var cu=userById(c.fromId); if(!cu) return '';
           var canDel=mine||c.fromId===m.id;
           return '<div class="comment"><button data-profile="'+esc(cu.id)+'" aria-label="Ver perfil de '+esc(cu.name)+'">'+avatarHTML(cu,38)+'</button>'+
-            '<div class="c-body"><b>'+esc(cu.name)+'</b><span>@'+esc(cu.username)+'</span><span class="c-time">'+relTime(c.time)+'</span>'+
+            '<div class="c-body"><b>'+nameWithBadge(cu)+'</b><span>@'+esc(cu.username)+'</span><span class="c-time">'+relTime(c.time)+'</span>'+
             '<div>'+esc(c.text)+'</div></div>'+
             (canDel?'<button class="c-del" data-del-wall="'+esc(c.id)+'" aria-label="Borrar comentario">'+ic('trash')+'</button>':'')+
             '</div>';
@@ -2229,8 +2530,9 @@ function profileHTML(u,preview){
           '<span class="pf-ava'+(d.avatarShape==='cuadrado'?' sq':'')+'">'+avatarHTML(u,132,d.avatarShape)+'</span>'+
           (mine&&!preview?'<button class="pf-plus" id="pfPlus" aria-label="Cambiar mi foto de perfil">'+ic('plus')+'</button>':'')+
         '</span>'+
-        '<div class="pf-id"><h1>'+esc(u.name)+'</h1>'+
+        '<div class="pf-id"><h1>'+nameWithBadge(u)+'</h1>'+
           '<div class="pf-handle">@'+esc(u.username)+'</div>'+
+          (u.officialBadge?'<div><span class="official-pill">'+ic('shield')+'Oficial</span></div>':'')+
           '<div class="pf-stats">'+
             '<div><b>'+fmtNum(followingCount(u))+'</b><span>Siguiendo</span></div>'+
             '<div><b>'+fmtNum(followerCount(u))+'</b><span>Seguidores</span></div>'+
@@ -2375,7 +2677,7 @@ function renderDecorate(v){
       '<div style="display:flex;gap:10px;flex-wrap:wrap" id="bannerRow">'+
         banners.map(function(b){return '<button class="texture-chip'+(!d.bannerImg&&d.banner===b?' on':'')+'" data-banner="'+b+'"><span class="tx-sw" style="'+bannerCSS(b)+'"></span><b>'+bannerLabel(b)+'</b></button>';}).join('')+
       '</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
-        '<button class="btn btn-primary btn-sm" id="bannerUpload" type="button" style="width:auto">'+ic('image')+'Subir mi imagen</button>'+
+        '<label class="btn btn-primary btn-sm" id="bannerUpload" for="fileBanner" tabindex="0" role="button" style="width:auto">'+ic('image')+'Subir mi imagen</label>'+
         '<button class="btn btn-soft btn-sm'+(d.bannerImg?'':' hidden')+'" id="bannerRemove" type="button">'+ic('trash')+'Quitar mi imagen</button>'+
       '</div>'+
       (d.bannerImg?'<p style="color:var(--muted);font-size:13px;margin:12px 0 0">Ahora mismo estás usando tu propia imagen. Toca un predeterminado para cambiarla.</p>':'')+
@@ -2404,7 +2706,7 @@ function renderDecorate(v){
       '</div>'+
       '<div class="ctl" style="margin-top:14px"><label for="dBio">Sobre mí (opcional)</label><textarea id="dBio" maxlength="500" placeholder="Escribe lo que quieras, o nada.">'+esc(m.bio||'')+'</textarea></div>'+
       '<div class="ctl" style="margin-top:16px"><label>Foto de perfil</label><div style="display:flex;gap:10px;flex-wrap:wrap">'+
-        '<button class="btn btn-soft btn-sm" id="avatarUpload" type="button">'+ic('image')+'Subir foto</button>'+
+        '<label class="btn btn-soft btn-sm" id="avatarUpload" for="fileAvatar" tabindex="0" role="button">'+ic('image')+'Subir foto</label>'+
         (m.avatarImg?'<button class="btn btn-soft btn-sm" id="avatarRemove" type="button">'+ic('trash')+'Quitar foto</button>':'')+
       '</div></div>'+
     '</div>'+
@@ -2441,7 +2743,7 @@ function renderDecorate(v){
       '<div class="mini-banner" style="'+(d.bannerImg?'':bannerCSS(d.banner))+'position:relative;overflow:hidden">'+
         (d.bannerImg?'<img class="banner-img" src="'+esc(safeImage(d.bannerImg))+'" alt="">':'')+'<div class="mini-fade"></div></div>'+
       '<div class="mini-head"><span class="mini-ava">'+avatarHTML(pu,72,d.avatarShape)+'</span>'+
-      '<div style="min-width:0;padding-bottom:4px"><h3>'+esc(pu.name)+'</h3><div class="handle" style="color:var(--muted);font-size:13px;font-weight:600">@'+esc(m.username)+'</div></div></div>'+
+      '<div style="min-width:0;padding-bottom:4px"><h3>'+nameWithBadge(pu)+'</h3><div class="handle" style="color:var(--muted);font-size:13px;font-weight:600">@'+esc(m.username)+'</div></div></div>'+
       '<div style="padding:12px 18px 18px;text-align:center">'+
       (pu.decor.mood?'<p style="margin:0 0 6px;font-size:13px;font-weight:700">'+esc(pu.decor.mood)+'</p>':'')+
       (pu.bio?'<p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:0;white-space:pre-wrap">'+esc(pu.bio)+'</p>':'')+
@@ -2493,22 +2795,18 @@ function renderDecorate(v){
       refreshPreview();
     });
   });
-  $('#bannerUpload',v).addEventListener('click',function(){
-    pickFile(function(file){
+  bindFileLabel($('#bannerUpload',v),'fileBanner',function(file){
       toast('Preparando tu banner…');
       readAndCompressImage(file,1400,620000).then(function(small){
         d.bannerImg=small; d.preset='custom'; refreshPreview(); toast('Banner listo. Guarda para aplicarlo.');
       }).catch(function(err){ toast(firebaseErrorMessage(err)); });
-    });
   });
   $('#bannerRemove',v).addEventListener('click',function(){ d.bannerImg=''; refreshPreview(); });
-  $('#avatarUpload',v).addEventListener('click',function(){
-    pickFile(function(file){
+  bindFileLabel($('#avatarUpload',v),'fileAvatar',function(file){
       toast('Preparando tu foto de perfil…');
       readAndCompressImage(file,512,280000).then(function(small){
         tempAvatar=small; refreshPreview(); toast('Foto lista. Guarda para aplicarla.');
       }).catch(function(err){ toast(firebaseErrorMessage(err)); });
-    });
   });
   var ar=$('#avatarRemove',v);
   if(ar) ar.addEventListener('click',function(){ tempAvatar=null; refreshPreview(); });
@@ -2545,9 +2843,19 @@ function renderDecorate(v){
         displayName:name,bio:bio,avatar:avatar,banner:banner,
         mood:d.mood,song:d.song,songArtist:d.songArtist,
         theme:decorToSave,decor:decorToSave,top8:d.top8,updatedAt:serverTime()
+      }).then(function(){
+        return {avatar:avatar,banner:banner,decor:decorToSave};
       });
-    }).then(function(){
-      toast('Perfil guardado en Firebase.');
+    }).then(function(saved){
+      var updatedProfile=Object.assign({},m,{
+        name:name,bio:bio,avatarImg:saved.avatar,updatedAt:Date.now(),
+        decor:Object.assign({},saved.decor,{bannerImg:saved.banner||''})
+      });
+      var ownIndex=DB.users.findIndex(function(u){return u.id===m.id;});
+      if(ownIndex>=0) DB.users[ownIndex]=updatedProfile;
+      saveProfileCache(updatedProfile);
+      markProfileSynced();
+      toast('Perfil guardado en Firebase y en este dispositivo.');
       go('profile');
     }).catch(function(err){
       btn.disabled=false; btn.innerHTML=ic('check')+'Guardar';
@@ -2567,7 +2875,7 @@ function renderNotifs(v){
       var warn=n.type==='watermark'?' style="border-color:rgba(255,176,32,.55)"':'';
       var unread=!n.read?' style="border-color:var(--accent)"':'';
       return '<div class="list-row"'+(warn||unread)+'><button data-profile="'+esc(from.id)+'">'+avatarHTML(from,46)+'</button>'+
-        '<div class="tx"><b>'+esc(from.name)+'</b> <span>@'+esc(from.username)+'</span> '+esc(n.text)+'</div>'+
+        '<div class="tx"><b>'+nameWithBadge(from)+'</b> <span>@'+esc(from.username)+'</span> '+esc(n.text)+'</div>'+
         '<span class="when">'+relTime(n.time)+'</span></div>';
     }).join('')
     :'<div class="empty">'+ic('bell')+'<h3>Sin notificaciones</h3><p>Cuando otra cuenta te siga, te dé me gusta o te comente, aparecerá aquí.</p></div>');
@@ -2626,11 +2934,11 @@ function renderMessages(v){
   '<div class="msg-layout">'+
     '<div class="card" style="padding:10px">'+people.map(function(u){
       return '<button class="convo'+(u.id===other.id?' on':'')+'" data-convo="'+esc(u.id)+'">'+avatarHTML(u,46)+
-        '<span class="who"><b>'+esc(u.name)+'</b><span>'+esc(lastMsg(u))+'</span></span></button>';
+        '<span class="who"><b>'+nameWithBadge(u)+'</b><span>'+esc(lastMsg(u))+'</span></span></button>';
     }).join('')+'</div>'+
     '<div class="card chat-box">'+
       '<div class="chat-head"><button data-profile="'+esc(other.id)+'">'+avatarHTML(other,44)+'</button>'+
-      '<div><b>'+esc(other.name)+'</b><div style="color:var(--muted);font-size:13px">@'+esc(other.username)+'</div></div></div>'+
+      '<div><b>'+nameWithBadge(other)+'</b><div style="color:var(--muted);font-size:13px">@'+esc(other.username)+'</div></div></div>'+
       '<div class="chat-msgs" id="chatMsgs">'+
         ((DB.messages[key]||[]).length
           ? (DB.messages[key]||[]).map(function(msg){
@@ -2641,7 +2949,7 @@ function renderMessages(v){
           : '<p style="color:var(--muted);font-size:14px;line-height:1.55;margin:auto;text-align:center;max-width:320px">Todavía no se han escrito. El primer mensaje lo mandas tú, cuando quieras.</p>')+
       '</div>'+
       '<form class="chat-form" id="chatForm">'+
-      '<button class="chat-attach" id="chatAttach" type="button" aria-label="Enviar una foto">'+ic('image')+'</button>'+
+      '<label class="chat-attach" id="chatAttach" for="fileChat" tabindex="0" role="button" aria-label="Enviar una foto">'+ic('image')+'</label>'+
       '<input id="chatInput" type="text" placeholder="Escribe un mensaje…" maxlength="4000" aria-label="Escribe un mensaje">'+
       '<button type="submit" aria-label="Enviar mensaje">'+ic('send')+'</button></form>'+
     '</div></div>';
@@ -2650,14 +2958,12 @@ function renderMessages(v){
     b.addEventListener('click',function(){ state.convoId=b.getAttribute('data-convo'); renderMessages(v); });
   });
   var box=$('#chatMsgs',v); box.scrollTop=box.scrollHeight;
-  $('#chatAttach',v).addEventListener('click',function(){
-    pickFile(function(file){
+  bindFileLabel($('#chatAttach',v),'fileChat',function(file){
       toast('Preparando tu foto…');
       readAndCompressImage(file,1080,850000).then(function(image){
         return sendChatMessage(other,'',image);
       }).then(function(){ toast('Foto enviada'); })
         .catch(function(err){ toast(firebaseErrorMessage(err)); });
-    });
   });
   $('#chatForm',v).addEventListener('submit',function(e){
     e.preventDefault();
@@ -2676,13 +2982,13 @@ function renderMessages(v){
 function renderSettings(v){
   var m=me();
   var email=currentAuthUser&&currentAuthUser.email?currentAuthUser.email:'';
-  v.innerHTML='<h1 class="view-title">Configuración</h1><p class="view-sub">Tu cuenta @'+esc(m.username)+' está guardada en Firebase.</p>'+
+  v.innerHTML='<h1 class="view-title">Configuración</h1><p class="view-sub">Tu cuenta @'+esc(m.username)+' está guardada en Firebase y una copia de tu perfil en este dispositivo.</p>'+
   '<div class="card"><h3 style="margin:0 0 6px">Cuenta</h3>'+
     '<p style="color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 16px">Correo: <b style="color:var(--text)">'+esc(email)+'</b><br>Usuario: <b style="color:var(--text)">@'+esc(m.username)+'</b></p>'+
     '<div style="display:flex;gap:12px;flex-wrap:wrap">'+
     '<button class="btn btn-soft" id="setPassword">'+ic('lock')+'Enviar correo para cambiar contraseña</button>'+
     '<button class="btn btn-soft" id="setLogout">'+ic('logout')+'Cerrar sesión</button></div>'+
-    '<p style="color:var(--muted);font-size:13px;line-height:1.55;margin:14px 0 0">Cerrar sesión no borra tu cuenta. Puedes volver a entrar con tu correo desde otro dispositivo.</p></div>'+
+    '<p style="color:var(--muted);font-size:13px;line-height:1.55;margin:14px 0 0">Cerrar sesión no borra tu cuenta. En este dispositivo queda solo tu tarjeta con foto, nombre y @usuario para reconocerla; puedes volver a entrar con tu correo desde aquí u otro dispositivo.</p></div>'+
   '<div class="card"><h3 style="margin:0 0 6px">Apariencia y detector</h3>'+
     '<div class="switch-row"><div class="tx"><b>Tema oscuro</b><span>Oscuro o claro, como prefieras. Esta preferencia se guarda en este navegador.</span></div>'+
       '<button class="switch'+(DB.theme!=='light'?' on':'')+'" id="themeSwitch" role="switch" aria-label="Tema oscuro"></button></div>'+
@@ -2716,6 +3022,221 @@ function renderSettings(v){
       .then(function(){ btn.disabled=false; });
   });
 }
+/* ================= MODO DESARROLLADOR =================
+   Panel bloqueado con código de 6 dígitos. En el código publicado solo
+   va el SHA-256 del código, nunca el código en claro. El desbloqueo es
+   una marca local de este dispositivo/navegador. */
+var DEV_MODE_KEY='gridsDeveloperMode';
+var DEV_CODE_HASH='2879a628463d6be0954a4172a470140cc8bd7dab1bcb7a50ff81564aaa135d1d';
+function isDeveloperMode(){
+  try{ return localStorage.getItem(DEV_MODE_KEY)==='1'; }catch(e){ return false; }
+}
+function openDeveloperMode(){
+  if(isDeveloperMode()) go('developer');
+  else promptDeveloperCode();
+}
+function promptDeveloperCode(){
+  openModal('<div class="m-ic" style="background:var(--accent-soft);color:var(--accent)">'+ic('code')+'</div>'+
+    '<h2>Modo desarrollador</h2><p>Escribe el código de 6 dígitos para desbloquear el panel en este dispositivo.</p>'+
+    '<form id="devCodeForm">'+
+    '<input class="dev-code-input" id="devCodeInput" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Código de 6 dígitos">'+
+    '<p class="field-hint bad" id="devCodeError" aria-live="polite"></p>'+
+    '<div class="m-actions" style="margin-top:16px">'+
+    '<button class="btn btn-primary" id="devCodeSubmit" type="submit">Desbloquear</button>'+
+    '<button class="btn btn-soft" id="devCodeCancel" type="button">Cancelar</button>'+
+    '</div></form>');
+  var input=$('#devCodeInput');
+  input.focus();
+  input.addEventListener('input',function(){
+    input.value=input.value.replace(/\D/g,'').slice(0,6);
+    setFieldHint($('#devCodeError'),'','');
+  });
+  $('#devCodeCancel').addEventListener('click',function(){
+    closeModal();
+    if(state.view==='developer') go('feed');
+  });
+  $('#devCodeForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var code=input.value.trim();
+    var btn=$('#devCodeSubmit');
+    if(!/^\d{6}$/.test(code)){
+      setFieldHint($('#devCodeError'),'Escribe el código completo de 6 dígitos.','bad');
+      input.focus();
+      return;
+    }
+    btn.disabled=true; btn.textContent='Comprobando…';
+    sha256Hex(code).then(function(hex){
+      code=''; input.value='';
+      if(hex!==DEV_CODE_HASH){
+        btn.disabled=false; btn.textContent='Desbloquear';
+        setFieldHint($('#devCodeError'),'Código incorrecto. El modo desarrollador sigue bloqueado.','bad');
+        input.focus();
+        return;
+      }
+      try{ localStorage.setItem(DEV_MODE_KEY,'1'); }catch(err){}
+      closeModal();
+      toast('Modo desarrollador desbloqueado en este dispositivo.');
+      go('developer');
+    });
+  });
+}
+function lockDeveloperMode(){
+  try{ localStorage.removeItem(DEV_MODE_KEY); }catch(e){}
+  toast('Modo desarrollador bloqueado en este dispositivo.');
+  go('feed');
+}
+function setOwnProfileFlag(field,value,btn){
+  var m=me();
+  if(!m||btn.disabled) return;
+  if(m.username!=='grids'){
+    toast('Solo la cuenta oficial @grids puede ponerse verificado o la insignia Oficial.');
+    return;
+  }
+  try{ requireOnlineWrite(); }catch(err){ toast(firebaseErrorMessage(err)); return; }
+  btn.disabled=true;
+  var update={updatedAt:serverTime()};
+  update[field]=value;
+  fbDb.collection('users').doc(m.id).update(update).then(function(){
+    var updated=Object.assign({},m);
+    updated[field]=value;
+    updated.updatedAt=Date.now();
+    upsertOwnProfile(updated);
+    saveProfileCache(updated);
+    renderChrome();
+    renderDeveloper($('#view'));
+    toast(field==='verified'
+      ?(value?'Ya estás verificado.':'Verificado quitado.')
+      :(value?'Insignia Oficial activada en tu perfil.':'Insignia Oficial quitada.'));
+  }).catch(function(err){
+    btn.disabled=false;
+    toast(firebaseErrorMessage(err));
+  });
+}
+function runDevDetectorTest(dataUrl,filename){
+  var result=$('#devDetectorResult');
+  if(result) result.innerHTML='<p class="dev-status">Analizando imagen…</p>';
+  analyzeUpload(dataUrl,filename,'',false).then(function(res){
+    var el=$('#devDetectorResult');
+    if(!el) return;
+    el.innerHTML=res.flagged
+      ?'<div class="feed-note" style="margin:14px 0 0">'+ic('alert')+'<div><b>Marca de agua detectada'+(res.source?' ('+esc(res.source)+')':'')+'</b>'+esc(res.reasons.join(' '))+' Si se publicara, iría al feed No interesante. No se publicó nada.</div></div>'
+      :'<div class="feed-note" style="margin:14px 0 0;background:var(--accent-soft);border-color:var(--accent)">'+ic('shield')+'<div><b>Sin marca de agua detectada</b>Esta imagen pasaría al feed Para ti. No se publicó nada.</div></div>';
+  });
+}
+function renderDeveloper(v){
+  var m=me();
+  if(!m) return;
+  if(!isDeveloperMode()){
+    v.innerHTML='<h1 class="view-title">Modo desarrollador</h1><p class="view-sub">Este panel está bloqueado en este dispositivo.</p>';
+    promptDeveloperCode();
+    return;
+  }
+  var cache=readProfileCache(m.id);
+  var cacheText=cache
+    ?'Guardada en este dispositivo · '+new Date(cache.savedAt||cache.updatedAt).toLocaleString('es')
+    :'Sin copia guardada en este dispositivo.';
+  var connected=!!(fbAuth&&fbDb&&currentAuthUser&&navigator.onLine!==false&&!syncFailed);
+  var official=isOfficialDevice();
+  v.innerHTML='<h1 class="view-title">Modo desarrollador</h1><p class="view-sub">Panel desbloqueado solo en este dispositivo. Tu cuenta es @'+esc(m.username)+'.</p>'+
+  '<div class="card"><h3 style="margin:0 0 6px">Insignias de tu perfil</h3>'+
+    '<div class="switch-row"><div class="tx"><b>'+(m.verified?'Quitar verificado':'Ponerme verificado')+'</b><span>Insignia de verificado junto a tu nombre en tu perfil, el feed, la búsqueda, los comentarios y los mensajes.</span></div>'+
+      '<button class="switch'+(m.verified?' on':'')+'" id="devVerified" role="switch" aria-checked="'+!!m.verified+'" aria-label="Verificado"></button></div>'+
+    '<div class="switch-row"><div class="tx"><b>'+(m.officialBadge?'Quitar insignia Oficial':'Activar insignia Oficial')+'</b><span>Muestra la insignia «Oficial» en tu perfil.</span></div>'+
+      '<button class="switch'+(m.officialBadge?' on':'')+'" id="devOfficial" role="switch" aria-checked="'+!!m.officialBadge+'" aria-label="Insignia Oficial"></button></div>'+
+  '</div>'+
+  '<div class="card"><h3 style="margin:0 0 10px">Estado de Firebase</h3>'+
+    '<p class="dev-status">Estado: <b>'+(connected?'Conectado':'Desconectado')+'</b>'+(usingDeviceProfile?' · viendo la copia del dispositivo':'')+'<br>'+
+    'Proyecto: <b>'+esc(firebaseConfig.projectId)+'</b><br>'+
+    'Usuario: <b>@'+esc(m.username)+'</b><br>'+
+    'UID: <span class="dev-mono">'+esc(m.id)+'</span><br>'+
+    'Copia del perfil: <b>'+esc(cacheText)+'</b></p>'+
+    '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">'+
+    '<button class="btn btn-soft" id="devCopyUid">'+ic('link')+'Copiar uid</button>'+
+    '<button class="btn btn-soft" id="devSyncNow">'+ic('check')+'Sincronizar perfil ahora</button></div>'+
+  '</div>'+
+  '<div class="card"><h3 style="margin:0 0 6px">Este dispositivo</h3>'+
+    '<div class="switch-row"><div class="tx"><b>Copia del perfil</b><span>Borra solo la copia guardada en este dispositivo. No borra tu cuenta ni nada de Firebase.</span></div>'+
+      '<button class="btn btn-soft btn-sm" id="devClearCache" type="button">'+ic('trash')+'Borrar copia</button></div>'+
+    '<div class="switch-row"><div class="tx"><b>Permiso de dispositivo oficial</b><span>'+(official
+      ?'Activado en este dispositivo: puede usar grids en el nombre o @usuario.'
+      :'No activado en este dispositivo: nadie puede usar grids en el nombre o @usuario desde aquí.')+'</span></div>'+
+      (official?'<button class="btn btn-soft btn-sm" id="devOfficialOff" type="button">Desactivar</button>':'')+'</div>'+
+  '</div>'+
+  '<div class="card"><h3 style="margin:0 0 6px">Probar detector de marca de agua</h3>'+
+    '<p class="dev-status">Elige una imagen o usa las pruebas existentes. Solo se analiza: no se publica nada.</p>'+
+    '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">'+
+    '<label class="btn btn-soft" id="devDetectorPick" for="fileDevDetector" tabindex="0" role="button">'+ic('image')+'Elegir una imagen</label>'+
+    '<button class="btn btn-soft" id="devDetectorWm" type="button">'+ic('scan')+'Probar: con marca</button>'+
+    '<button class="btn btn-soft" id="devDetectorClean" type="button">'+ic('check')+'Probar: sin marca</button></div>'+
+    '<div id="devDetectorResult"></div>'+
+  '</div>'+
+  '<div class="card"><h3 style="margin:0 0 6px">Salir</h3>'+
+    '<p class="dev-status" style="margin-bottom:14px">Bloquea el panel en este dispositivo. Para volver a entrar pedirá el código otra vez.</p>'+
+    '<button class="btn btn-soft" id="devLock">'+ic('lock')+'Salir y bloquear modo desarrollador</button>'+
+  '</div>';
+  $('#devVerified',v).addEventListener('click',function(){ setOwnProfileFlag('verified',!me().verified,this); });
+  $('#devOfficial',v).addEventListener('click',function(){ setOwnProfileFlag('officialBadge',!me().officialBadge,this); });
+  $('#devCopyUid',v).addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(m.id).then(function(){ toast('UID copiado'); },function(){ toast(m.id); });
+    else toast(m.id);
+  });
+  $('#devSyncNow',v).addEventListener('click',function(){
+    var btn=this;
+    if(btn.disabled) return;
+    btn.disabled=true; btn.textContent='Sincronizando…';
+    syncOwnProfileNow().then(function(){
+      toast('Perfil sincronizado desde Firebase y copia actualizada en este dispositivo.');
+      renderDeveloper(v);
+    }).catch(function(err){
+      toast(firebaseErrorMessage(err));
+      renderDeveloper(v);
+    });
+  });
+  $('#devClearCache',v).addEventListener('click',function(){
+    openModal('<div class="m-ic">'+ic('trash')+'</div>'+
+      '<h2>Borrar copia del perfil</h2><p>Se elimina solo la copia guardada en este dispositivo. Tu cuenta y tus datos en Firebase no se tocan.</p>'+
+      '<div class="m-actions"><button class="btn btn-primary" id="devClearCacheYes" type="button">Borrar copia</button>'+
+      '<button class="btn btn-soft" id="devClearCacheNo" type="button">Cancelar</button></div>');
+    $('#devClearCacheNo').addEventListener('click',closeModal);
+    $('#devClearCacheYes').addEventListener('click',function(){
+      clearFullProfileCache();
+      closeModal();
+      toast('Copia del perfil borrada de este dispositivo.');
+      renderDeveloper(v);
+    });
+  });
+  var officialOff=$('#devOfficialOff',v);
+  if(officialOff) officialOff.addEventListener('click',function(){
+    openModal('<div class="m-ic" style="background:var(--accent-soft);color:var(--accent)">'+ic('shield')+'</div>'+
+      '<h2>Desactivar permiso oficial</h2><p>Este dispositivo dejará de poder usar grids en el nombre o @usuario. Para reactivarlo necesitarás el enlace privado otra vez.</p>'+
+      '<div class="m-actions"><button class="btn btn-primary" id="devOfficialOffYes" type="button">Desactivar en este dispositivo</button>'+
+      '<button class="btn btn-soft" id="devOfficialOffNo" type="button">Cancelar</button></div>');
+    $('#devOfficialOffNo').addEventListener('click',closeModal);
+    $('#devOfficialOffYes').addEventListener('click',function(){
+      try{ localStorage.removeItem('gridsOfficialDevice'); }catch(e){}
+      closeModal();
+      updateIdentityHints();
+      toast('Permiso de dispositivo oficial desactivado aquí.');
+      renderDeveloper(v);
+    });
+  });
+  bindFileLabel($('#devDetectorPick',v),'fileDevDetector',function(file){
+      var result=$('#devDetectorResult',v);
+      if(result) result.innerHTML='<p class="dev-status" style="margin-top:14px">Preparando imagen…</p>';
+      readAndCompressImage(file,1080,850000).then(function(image){
+        runDevDetectorTest(image,file.name);
+      }).catch(function(err){ toast(firebaseErrorMessage(err)); });
+  });
+  $('#devDetectorWm',v).addEventListener('click',function(){
+    runDevDetectorTest(makeWatermarkSample(),'foto-descargada.jpg');
+  });
+  $('#devDetectorClean',v).addEventListener('click',function(){
+    runDevDetectorTest(makeCleanSample(),'mi-foto-original.jpg');
+  });
+  $('#devLock',v).addEventListener('click',lockDeveloperMode);
+}
+
 function applyTheme(){
   document.documentElement.setAttribute('data-theme',DB.theme==='light'?'light':'dark');
 }
@@ -2776,6 +3297,7 @@ function setAuthMode(mode){
   $('#authPass').setAttribute('autocomplete',mode==='login'?'current-password':'new-password');
   authError('');
   updateIdentityHints();
+  renderLastProfileCard();
   setAuthBusy(authBusy);
 }
 function enterApp(){
@@ -2802,6 +3324,7 @@ function showAuth(mode){
 }
 function clearLocalSessionData(){
   stopSync();
+  markProfileSynced();
   DB.users=[]; DB.posts=[]; DB.stories=[]; DB.session=null;
   DB.follows={}; DB.notifs={}; DB.messages={}; DB.profileComments={};
   DB.savedPostIds=[]; DB.conversations={};
@@ -2809,15 +3332,75 @@ function clearLocalSessionData(){
 }
 function logout(){
   closeDrawer();
-  if(!fbAuth){ clearLocalSessionData(); showAuth('login'); return; }
+  if(!fbAuth){
+    reduceProfileCacheToLastCard(me());
+    clearLocalSessionData();
+    showAuth('login');
+    return;
+  }
   fbAuth.signOut().then(function(){
-    toast('Sesión cerrada. Tu cuenta sigue guardada en Firebase.');
+    toast('Sesión cerrada. Tu cuenta sigue en Firebase; en este dispositivo quedó solo tu tarjeta de perfil.');
   }).catch(function(err){ toast(firebaseErrorMessage(err)); });
 }
+function upsertOwnProfile(profile){
+  var i=DB.users.findIndex(function(u){return u.id===profile.id;});
+  if(i>=0) DB.users[i]=profile;
+  else DB.users.push(profile);
+}
+function saveNewProfileCache(authUser,name,username){
+  saveProfileCache({
+    id:authUser.uid,uid:authUser.uid,username:username,name:name,bio:'',
+    avatarImg:null,decor:defaultDecor('libre'),
+    verified:false,officialBadge:false,
+    createdAt:Date.now(),updatedAt:Date.now()
+  });
+}
+/* Vuelve a leer el perfil propio de Firestore y reemplaza la copia
+   guardada en este dispositivo con esa versión. */
+function syncOwnProfileNow(){
+  if(!fbDb||!currentAuthUser)
+    return Promise.reject(new Error('Tu sesión ya no está activa. Inicia sesión otra vez.'));
+  return fbDb.collection('users').doc(currentAuthUser.uid).get().then(function(doc){
+    if(!doc.exists) throw new Error('No encontramos tu perfil en Firebase.');
+    var profile=mapUserDoc(doc);
+    saveProfileCache(profile);
+    markProfileSynced();
+    DB.session=currentAuthUser.uid;
+    upsertOwnProfile(profile);
+    rerenderCurrentPreserving();
+    return profile;
+  });
+}
 function loadProfileAndEnter(authUser,isNew){
-  authStatus('Cargando tu perfil desde Firebase…');
+  /* Si la copia guardada es de otra cuenta, se reemplaza: nunca se usa
+     el perfil de otra persona para entrar. */
+  var anyCache=readProfileCache();
+  if(anyCache&&anyCache.uid!==authUser.uid) clearFullProfileCache();
+  var cachedUser=userFromProfileCache(readProfileCache(authUser.uid));
+  var enteredFromCache=false;
+  if(cachedUser){
+    /* Hay sesión y copia en el dispositivo: se muestra primero ese
+       perfil para cargar rápido y Firestore sincroniza detrás. */
+    if(enteredForUid&&enteredForUid!==authUser.uid){
+      DB.posts=[]; DB.stories=[]; DB.follows={}; DB.notifs={};
+      DB.messages={}; DB.profileComments={}; DB.savedPostIds=[]; DB.conversations={};
+    }
+    DB.session=authUser.uid;
+    if(enteredForUid!==authUser.uid) DB.users=[cachedUser];
+    else upsertOwnProfile(cachedUser);
+    enteredFromCache=true;
+    authStatus('');
+    markUsingDeviceProfile(false);
+    enterApp();
+    startSync(authUser.uid).catch(function(){});
+    dataReady=true;
+    if(isNew) toast('Cuenta creada en Firebase. Hola, '+cachedUser.name.split(' ')[0]+'.');
+  }else{
+    authStatus('Cargando tu perfil desde Firebase…');
+  }
   return fbDb.collection('users').doc(authUser.uid).get().then(function(doc){
     if(!doc.exists){
+      clearFullProfileCache();
       clearLocalSessionData();
       currentAuthUser=authUser;
       authStatus('');
@@ -2825,7 +3408,15 @@ function loadProfileAndEnter(authUser,isNew){
       return null;
     }
     var profile=mapUserDoc(doc);
+    saveProfileCache(profile);
+    markProfileSynced();
     DB.session=authUser.uid;
+    if(enteredFromCache){
+      upsertOwnProfile(profile);
+      authStatus('');
+      rerenderCurrentPreserving();
+      return profile;
+    }
     DB.users=[profile];
     return startSync(authUser.uid).then(function(){
       authStatus('');
@@ -2833,6 +3424,18 @@ function loadProfileAndEnter(authUser,isNew){
       if(isNew) toast('Cuenta creada en Firebase. Hola, '+profile.name.split(' ')[0]+'.');
       return profile;
     });
+  }).catch(function(err){
+    if(enteredFromCache){
+      /* Firestore tardó o no hay conexión: la copia del dispositivo
+         se queda visible, con aviso discreto, y la sincronización
+         sigue intentándolo con los listeners. */
+      console.error('grids profile sync',err);
+      syncFailed=true;
+      markUsingDeviceProfile(true);
+      authStatus('');
+      return cachedUser;
+    }
+    throw err;
   });
 }
 function handleAuthUser(authUser){
@@ -2840,6 +3443,9 @@ function handleAuthUser(authUser){
   authReady=true;
   if(!authUser){
     registering=false; completingProfile=false;
+    /* Sin sesión en este dispositivo queda solo la tarjeta mínima del
+       último perfil, sin acceso a la cuenta. */
+    reduceProfileCacheToLastCard(me());
     clearLocalSessionData();
     authStatus('');
     showAuth('login');
@@ -2943,7 +3549,8 @@ $('#authForm').addEventListener('submit',function(e){
       if(authMode==='complete'){
         completingProfile=true;
         setAuthBusy(true,'Guardando perfil…');
-        return reserveProfile(currentAuthUser,name,username).then(function(){
+        return reserveProfile(currentAuthUser,name,username).then(function(created){
+          if(created) saveNewProfileCache(currentAuthUser,name,username);
           completingProfile=false;
           return loadProfileAndEnter(currentAuthUser,true);
         }).catch(function(err){
@@ -2957,8 +3564,9 @@ $('#authForm').addEventListener('submit',function(e){
       return fbAuth.createUserWithEmailAndPassword(email,pass).then(function(cred){
         createdUser=cred.user;
         currentAuthUser=createdUser;
-        return reserveProfile(createdUser,name,username).then(function(){
+        return reserveProfile(createdUser,name,username).then(function(created){
           profileReserved=true;
+          if(created) saveNewProfileCache(createdUser,name,username);
         });
       }).then(function(){
         registering=false;
@@ -3006,6 +3614,24 @@ $('#globalSearch').addEventListener('input',function(e){
 });
 
 /* ================= INIT ================= */
+window.addEventListener('offline',function(){
+  if(usingDeviceProfile) markUsingDeviceProfile(true);
+});
+window.addEventListener('online',function(){
+  if(!usingDeviceProfile||!currentAuthUser) return;
+  var wasFailed=syncFailed;
+  syncFailed=false;
+  markUsingDeviceProfile(true);
+  if(wasFailed){
+    startSync(currentAuthUser.uid,true).catch(function(){});
+    dataReady=true;
+  }
+  syncOwnProfileNow().catch(function(err){
+    console.error('grids profile resync',err);
+    syncFailed=true;
+    markUsingDeviceProfile(true);
+  });
+});
 applyTheme();
 setAuthMode('login');
 if(!fbAuth||!fbDb){
