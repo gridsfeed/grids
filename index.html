@@ -627,6 +627,57 @@ html[data-theme="light"] .dropzone{border-color:rgba(60,85,40,.4)}
   background-color:rgba(255,255,255,.2);background-image:var(--g-fill-soft);
   border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .official-pill .ic{width:14px;height:14px}
+/* Píldora de cuenta bot creada por grids: siempre visible junto al nombre */
+.bot-pill{display:inline-flex;align-items:center;gap:5px;margin-left:7px;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.02em;vertical-align:middle;white-space:nowrap;
+  background:var(--text);color:var(--bg);border:1px solid transparent}
+.bot-pill .ic{width:12px;height:12px}
+.greel .bot-pill{background:rgba(255,255,255,.94);color:#11150d;margin-left:2px}
+.official-sign{display:inline-flex;align-items:center;gap:5px;margin-left:7px;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.02em;vertical-align:middle;white-space:nowrap;
+  background:var(--text);color:var(--bg);border:1px solid transparent}
+.official-sign .ic{width:12px;height:12px}
+.greel .official-sign{background:rgba(255,255,255,.94);color:#11150d;margin-left:2px}
+.profile-wrap .official-sign,.mini-profile .official-sign{background:var(--banner-fg);color:var(--banner-chip-fg)}
+.greel-author{flex-wrap:wrap}
+.post-head .bot-pill{margin-left:6px}
+/* Contraste automático sobre el banner: banner oscuro -> texto blanco,
+   banner claro -> texto negro (nombre, @usuario, stats y bio). */
+.profile-wrap.banner-dark,.mini-profile.banner-dark{--banner-fg:#ffffff;--banner-muted:rgba(255,255,255,.8);--banner-chip-bg:rgba(8,10,6,.58);--banner-chip-fg:#11150d}
+.profile-wrap.banner-light,.mini-profile.banner-light{--banner-fg:#11150d;--banner-muted:rgba(17,21,13,.7);--banner-chip-bg:rgba(255,255,255,.85);--banner-chip-fg:#ffffff}
+.profile-wrap .pf-id h1,.profile-wrap .pf-stats div b,.profile-wrap .pf-bio{color:var(--banner-fg)}
+.profile-wrap .pf-handle,.profile-wrap .pf-stats div span{color:var(--banner-muted)}
+.profile-wrap .official-pill{background:var(--banner-fg);color:var(--banner-chip-fg)}
+.profile-wrap .bot-pill{background:var(--banner-fg);color:var(--banner-chip-fg)}
+.profile-wrap .pf-bubble{color:var(--banner-fg);background-color:var(--banner-chip-bg);background-image:none;border-color:transparent}
+.mini-profile .mini-head h3,.mini-profile .mini-bio-text,.mini-profile .mini-mood{color:var(--banner-fg)}
+.mini-profile .mini-head .handle,.mini-profile .mini-stats span{color:var(--banner-muted)}
+.mini-profile .mini-stats b{color:var(--banner-fg)}
+.mini-profile .bot-pill{background:var(--banner-fg);color:var(--banner-chip-fg)}
+.mini-stats{display:flex;gap:22px;margin-top:10px}
+.mini-stats div b{font-size:15px;display:block;line-height:1.1}
+.mini-stats div span{font-size:11.5px;font-weight:600}
+/* Cuando el tono del banner y el del fondo del perfil no coinciden, un
+   respaldo suave detrás de la identidad y la bio mantiene el texto legible
+   sobre el degradado del banner y sobre el fondo. */
+.profile-wrap.banner-scrim .pf-id{border-radius:22px;padding:12px 16px 12px;margin-bottom:2px}
+.profile-wrap.banner-dark.banner-scrim .pf-id,.profile-wrap.banner-dark.banner-scrim .pf-bio{background:rgba(8,10,6,.52)}
+.profile-wrap.banner-light.banner-scrim .pf-id,.profile-wrap.banner-light.banner-scrim .pf-bio{background:rgba(255,255,255,.76)}
+.profile-wrap.banner-scrim .pf-bio{border-radius:22px;margin:14px 22px 0;padding:16px 22px}
+.mini-profile.banner-scrim .mini-id{border-radius:16px;padding:8px 12px}
+.mini-profile.banner-dark.banner-scrim .mini-id,.mini-profile.banner-dark.banner-scrim .mini-bio-wrap{background:rgba(8,10,6,.52)}
+.mini-profile.banner-light.banner-scrim .mini-id,.mini-profile.banner-light.banner-scrim .mini-bio-wrap{background:rgba(255,255,255,.76)}
+.mini-profile.banner-scrim .mini-bio-wrap{border-radius:16px;margin:10px 14px 14px;padding:10px 14px}
+/* Siguiendo: lista de cuentas que sigues */
+.following-people{padding:6px 2px 12px;margin-bottom:14px}
+.following-people h3{margin:2px 0 6px;font-size:15px;font-weight:800}
+.following-people .rail-user{padding:7px 0}
+/* Botón para abrir el video del feed en greels */
+.video-greels-btn{position:absolute;right:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:800;border-radius:999px;padding:8px 13px;color:#fff;
+  background:rgba(10,12,8,.72);border:1px solid rgba(255,255,255,.4)}
+.video-greels-btn .ic{width:14px;height:14px}
+[data-follow][disabled]{opacity:.65;pointer-events:none}
 /* cajas MySpace */
 .myspace-grid{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:16px 24px 0}
 .ms-box{border-radius:28px;padding:19px;margin-bottom:16px;overflow:hidden}
@@ -1515,9 +1566,9 @@ function relTime(t){
 }
 function fmtNum(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace('.0','')+' mil' : String(n); }
 var toastTimer=null;
-function toast(msg){
+function toast(msg,ms){
   var t=$('#toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },3200);
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },ms||3200);
 }
 
 /* ================= FIREBASE / DATOS EN LÍNEA =================
@@ -1777,6 +1828,106 @@ function followerCount(u){
   return n;
 }
 function followingCount(u){ return (DB.follows[u.id]||[]).length; }
+/* ===== FOLLOWS =====
+   La fuente de verdad es Firestore: follows/{followerId_followingId}
+   con followerId, followingId y createdAt. El bug que hacía que seguir
+   no se guardara en pantalla estaba al leer: el listener metía el
+   followingId en la lista del propio followingId (y reventaba si esa
+   lista no existía), así que DB.follows nunca incluía a quien seguías,
+   el botón seguía diciendo Seguir, Siguiendo salía vacío y tocar el
+   botón otra vez borraba el follow que sí existía en Firebase.
+   Ahora se escucha solo lo propio con consultas acotadas
+   (followerId == mi uid y followingId == mi uid), el estado local se
+   actualiza apenas Firebase confirma la escritura y cualquier error
+   se muestra en pantalla con su código real. */
+var followsLoaded=false,followsError='',followCountsCache={},followCountsInflight={};
+function applyFollowState(followerId,followingId,present){
+  if(!followerId||!followingId) return false;
+  if(!DB.follows[followerId]) DB.follows[followerId]=[];
+  var list=DB.follows[followerId],i=list.indexOf(followingId),changed=false;
+  if(present&&i<0){ list.push(followingId); changed=true; }
+  if(!present&&i>=0){ list.splice(i,1); changed=true; }
+  return changed;
+}
+function replaceMyFollows(uid,list){
+  var before=(DB.follows[uid]||[]).join(',');
+  DB.follows[uid]=list.slice();
+  return before!==list.join(',');
+}
+function followsSyncError(err){
+  console.error('grids follows',err);
+  followsError='No se pudo cargar a quién sigues desde Firebase'+(err&&err.code?' ('+err.code+')':'')+'. '+firebaseErrorMessage(err);
+  /* El error se ve en pantalla: nunca se finge que Siguiendo está vacío
+     porque sí. La sincronización inicial no se queda colgada. */
+  noteInitial('follows');
+  toast(followsError,7000);
+  refreshAfterData();
+}
+function refreshMyFollows(){
+  if(!fbDb||!currentAuthUser) return Promise.resolve(false);
+  var uid=currentAuthUser.uid;
+  return fbDb.collection('follows').where('followerId','==',uid).get().then(function(snap){
+    var list=[];
+    snap.docs.forEach(function(doc){
+      var data=doc.data()||{};
+      var id=safeId(data.followingId);
+      if(id&&id!==uid&&list.indexOf(id)<0) list.push(id);
+    });
+    followsLoaded=true; followsError='';
+    var changed=replaceMyFollows(uid,list);
+    if(changed) refreshAfterData();
+    return true;
+  }).catch(function(err){ followsSyncError(err); return false; });
+}
+/* Contadores de otras cuentas: se leen sus follows con consultas
+   acotadas por esa cuenta (seguidores y seguidos) y se mezclan en
+   DB.follows sin pisar lo mío, que manda desde mis listeners. */
+function ensureFollowCounts(ids){
+  if(!fbDb||!currentAuthUser||navigator.onLine===false) return;
+  var myId=currentAuthUser.uid,now=Date.now();
+  (ids||[]).forEach(function(id){
+    if(!id||id===myId||followCountsInflight[id]) return;
+    if(followCountsCache[id]&&now-followCountsCache[id]<60000) return;
+    followCountsCache[id]=now;
+    followCountsInflight[id]=true;
+    var col=fbDb.collection('follows');
+    Promise.all([
+      col.where('followingId','==',id).get(),
+      col.where('followerId','==',id).get()
+    ]).then(function(snaps){
+      var followers=[],following=[];
+      snaps[0].docs.forEach(function(doc){
+        var fid=safeId((doc.data()||{}).followerId);
+        if(fid&&followers.indexOf(fid)<0) followers.push(fid);
+      });
+      snaps[1].docs.forEach(function(doc){
+        var fid=safeId((doc.data()||{}).followingId);
+        if(fid&&following.indexOf(fid)<0) following.push(fid);
+      });
+      var changed=false;
+      var before=(DB.follows[id]||[]).join(',');
+      DB.follows[id]=following.slice();
+      if(before!==following.join(',')) changed=true;
+      followers.forEach(function(fid){ if(applyFollowState(fid,id,true)) changed=true; });
+      Object.keys(DB.follows).forEach(function(k){
+        if(k!==id&&k!==myId&&followers.indexOf(k)<0){
+          if(applyFollowState(k,id,false)) changed=true;
+        }
+      });
+      if(changed) refreshAfterData();
+    }).catch(function(err){
+      console.error('grids follow counts',err);
+    }).then(function(){ delete followCountsInflight[id]; });
+  });
+}
+function isVideoPost(p){ return !!p&&(p.type==='video'||p.type==='greel'||p.mediaType==='video'); }
+function isBotAuthorPost(p){
+  var u=p?userById(p.userId):null;
+  return !!(u&&u.isBot);
+}
+/* Los videos de la cuenta bot etiquetada salen en Para ti para todos,
+   aunque nadie la siga, y nunca caen en No interesante por ser del bot. */
+function inParaTi(p){ return p.feed==='para-ti'||(isVideoPost(p)&&isBotAuthorPost(p)); }
 function normalizeDecor(data){
   var raw=(data&&data.decor)||(data&&data.theme)||{};
   var preset=raw.preset&&PRESETS[raw.preset]?raw.preset:'libre';
@@ -1799,7 +1950,7 @@ function mapUserDoc(doc){
   return {
     id:doc.id,uid:doc.id,username:String(data.username||''),name:String(data.displayName||data.username||'Cuenta de grids'),
     bio:String(data.bio||''),avatarImg:safeImage(data.avatar)||null,decor:normalizeDecor(data),
-    verified:!!data.verified,officialBadge:!!data.officialBadge,
+    verified:!!data.verified,officialBadge:!!data.officialBadge,isBot:!!data.isBot,
     createdAt:timestampMillis(data.createdAt),updatedAt:timestampMillis(data.updatedAt)
   };
 }
@@ -1834,7 +1985,7 @@ function profileCacheFromUser(u){
     theme:JSON.parse(JSON.stringify(decor)),
     decor:decor,
     top8:(decor.top8||[]).map(safeId).filter(Boolean).slice(0,8),
-    verified:!!u.verified,officialBadge:!!u.officialBadge,
+    verified:!!u.verified,officialBadge:!!u.officialBadge,isBot:!!u.isBot,
     createdAt:Number(u.createdAt)||Date.now(),
     updatedAt:Number(u.updatedAt)||Date.now(),
     savedAt:Date.now()
@@ -1853,7 +2004,7 @@ function userFromProfileCache(cache){
       decor:cache.decor||cache.theme||{},banner:cache.banner||'',
       mood:cache.mood,song:cache.song,songArtist:cache.songArtist,top8:cache.top8
     }),
-    verified:!!cache.verified,officialBadge:!!cache.officialBadge,
+    verified:!!cache.verified,officialBadge:!!cache.officialBadge,isBot:!!cache.isBot,
     createdAt:Number(cache.createdAt)||Date.now(),
     updatedAt:Number(cache.updatedAt)||Date.now()
   };
@@ -1928,7 +2079,7 @@ function saveProfileCache(u){
   var seq=++profileCacheSaveSeq;
   var signature=JSON.stringify([cache.uid,cache.username,cache.displayName,cache.bio,
     cache.avatar,cache.banner,cache.mood,cache.song,cache.songArtist,
-    cache.theme,cache.top8,cache.verified,cache.officialBadge,cache.updatedAt]);
+    cache.theme,cache.top8,cache.verified,cache.officialBadge,cache.isBot,cache.updatedAt]);
   if(signature===savedProfileSignature){
     var last=readLastProfile();
     if(!last||last.username!==cache.username||last.displayName!==cache.displayName||(cache.avatar&&!last.avatar))
@@ -2000,12 +2151,17 @@ function markProfileSynced(){
 
 function mapPostDoc(doc,old){
   var data=doc.data()||{};
+  /* Un solo tipo de video: los documentos viejos con type:'greel' y los
+     videos del feed (mediaType:'video') son el mismo post. Al leer se
+     normalizan a type:'video'; al crear se guarda solo ese tipo. Así un
+     video sale en el feed, en greels y en el perfil sin duplicarse. */
+  var isVideo=data.mediaType==='video'||data.type==='greel'||data.type==='video';
   return {
     id:safeId(doc.id),userId:safeId(data.authorId),text:String(data.caption||''),img:safeImage(data.image)||null,video:null,
-    type:data.type==='greel'?'greel':'post',
+    type:isVideo?'video':'post',
     audio:String(data.audio||'').slice(0,80),
     feed:data.feed==='no-interesante'?'no-interesante':'para-ti',
-    mediaType:data.mediaType==='video'?'video':(data.image?'image':'text'),
+    mediaType:isVideo?'video':(data.image?'image':'text'),
     videoMime:String(data.videoMime||'video/mp4'),videoSize:Number(data.videoSize)||0,
     videoChunks:Number(data.videoChunks)||0,videoReady:!!data.videoReady,
     flagged:data.feed==='no-interesante'||!!data.watermarkSuspected,
@@ -2053,6 +2209,7 @@ function rerenderCurrentPreserving(){
   var saved=captureViewInputs();
   var v=$('#view');
   if(state.view==='feed') renderFeed(v);
+  else if(state.view==='gridbot') renderGridBot(v);
   else if(state.view==='explore') renderExplore(v);
   else if(state.view==='profile') renderProfile(v,state.profileId);
   else if(state.view==='notifs') renderNotifs(v);
@@ -2093,6 +2250,7 @@ function stopSync(){
   Object.keys(convoSubscribers).forEach(function(id){ try{convoSubscribers[id]();}catch(e){} });
   convoSubscribers={};
   syncStartedFor=null; dataReady=false; initialSyncResolve=null; initialSyncReject=null; initialSyncSeen={};
+  followsLoaded=false; followsError=''; followCountsCache={}; followCountsInflight={};
   syncReadyPromise=null; syncFailed=false;
   officialRequestLoaded=false; officialAdminSyncFor=null;
   officialRequestError=''; officialAdminError='';
@@ -2169,16 +2327,35 @@ function startSync(uid,force){
     applySavedToPosts();
     noteInitial('posts'); refreshAfterData();
   });
-  listen(fbDb.collection('follows'),function(snap){
-    var follows={};
+  /* A quién sigo yo: consulta acotada a mi uid. Es la que manda para
+     el botón Seguir/Siguiendo y para el feed Siguiendo. */
+  listen(fbDb.collection('follows').where('followerId','==',uid),function(snap){
+    var list=[];
     snap.docs.forEach(function(doc){
       var data=doc.data()||{};
-      if(!data.followerId||!data.followingId) return;
-      if(!follows[data.followerId]) follows[data.followerId]=[];
-      if(follows[data.followerId].indexOf(data.followingId)<0) follows[data.followingId].push(data.followingId);
+      var id=safeId(data.followingId);
+      if(id&&id!==uid&&list.indexOf(id)<0) list.push(id);
     });
-    DB.follows=follows;
+    followsLoaded=true; followsError='';
+    replaceMyFollows(uid,list);
     noteInitial('follows'); refreshAfterData();
+  },followsSyncError);
+  /* Quién me sigue a mí: para mi contador de seguidores. */
+  listen(fbDb.collection('follows').where('followingId','==',uid),function(snap){
+    var followers=[];
+    snap.docs.forEach(function(doc){
+      var data=doc.data()||{};
+      var id=safeId(data.followerId);
+      if(id&&id!==uid&&followers.indexOf(id)<0) followers.push(id);
+    });
+    followers.forEach(function(id){ applyFollowState(id,uid,true); });
+    Object.keys(DB.follows).forEach(function(k){
+      if(k!==uid&&followers.indexOf(k)<0) applyFollowState(k,uid,false);
+    });
+    refreshAfterData();
+  },function(err){
+    console.error('grids followers',err);
+    toast('No se pudo cargar quién te sigue desde Firebase'+(err&&err.code?' ('+err.code+')':'')+'. '+firebaseErrorMessage(err),7000);
   });
   listen(fbDb.collection('profileComments').orderBy('createdAt','desc').limit(500),function(snap){
     var grouped={};
@@ -2544,7 +2721,7 @@ function profileDataFor(authUser,name,username){
   return {
     uid:authUser.uid,username:username,displayName:name,bio:'',avatar:null,banner:null,
     mood:'',song:'',songArtist:'',theme:decor,decor:decor,top8:[],
-    verified:false,officialBadge:false,
+    verified:false,officialBadge:false,isBot:false,
     createdAt:serverTime(),updatedAt:serverTime()
   };
 }
@@ -2643,13 +2820,28 @@ function avatarHTML(u,size,shape){
   return '<span class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.36)+'px;border-radius:'+radius+';background:'+bg+'">'+inner+'</span>';
 }
 function verifiedBadgeHTML(u){
-  if(!u||!u.verified) return '';
+  /* Grid Bot lleva el signo de verificado automáticamente. */
+  if(!u||(!u.verified&&!u.isBot)) return '';
   return '<span class="verified-badge" role="img" aria-label="Cuenta verificada" title="Cuenta verificada">'+
     '<svg viewBox="0 0 24 24" aria-hidden="true">'+
     '<path class="vb-seal" d="M12 1.9l2.4 1.9 3-.4 1 2.9 2.9 1-.4 3 1.9 2.4-1.9 2.4.4 3-2.9 1-1 2.9-3-.4L12 23.5l-2.4-1.9-3 .4-1-2.9-2.9-1 .4-3L1.2 12.7l1.9-2.4-.4-3 2.9-1 1-2.9 3 .4z" transform="translate(0,-.7)"/>'+
     '<path class="vb-check" d="m8.6 12.3 2.3 2.3 4.5-4.7"/></svg></span>';
 }
 function nameWithBadge(u){ return esc(u.name)+verifiedBadgeHTML(u); }
+/* Cuenta bot creada por grids: etiqueta clara y visible, nunca oculta.
+   Solo la cuenta que activa isBot en Modo desarrollador la lleva. */
+function botPillHTML(u){
+  if(!u||!u.isBot) return '';
+  return '<span class="bot-pill" title="Cuenta bot creada por grids">'+ic('shield')+'Bot · creado por grids</span>';
+}
+/* Signo de Oficial junto al nombre. En Grid Bot se muestra por ser el
+   bot de la app (isBot), sin escribir officialBadge=true en Firestore,
+   porque las reglas solo lo permiten a @grids o solicitudes aceptadas. */
+function officialSignHTML(u){
+  if(!u||(!u.isBot&&!u.officialBadge)) return '';
+  return '<span class="official-sign" title="Cuenta oficial de grids">'+ic('shield')+'Oficial</span>';
+}
+function botBadgesHTML(u){ return officialSignHTML(u)+botPillHTML(u); }
 
 /* ================= WATERMARK DETECTOR ================= */
 var WM_SOURCES=[
@@ -3293,6 +3485,7 @@ var NAV=[
   {id:'feed',label:'Inicio',icon:'home'},
   {id:'explore',label:'Explorar',icon:'compass'},
   {id:'greels',label:'greels',icon:'greels'},
+  {id:'gridbot',label:'videos de Grid Bot',icon:'video'},
   {id:'create',label:'Crear publicación',icon:'plus'},
   {id:'profile',label:'Mi perfil',icon:'user'},
   {id:'decorate',label:'Decorar perfil',icon:'palette'}
@@ -3382,7 +3575,7 @@ function renderRail(){
   if(sugg.length){
     suggHTML=sugg.map(function(u){
       return '<div class="rail-user"><button data-profile="'+esc(u.id)+'" aria-label="Ver perfil de '+esc(u.name)+'">'+avatarHTML(u,44)+'</button>'+
-        '<div class="who"><b>'+nameWithBadge(u)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
+        '<div class="who"><b>'+nameWithBadge(u)+botBadgesHTML(u)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
         '<button class="follow-btn" data-follow="'+esc(u.id)+'">Seguir</button></div>';
     }).join('');
   }else if(!others.length){
@@ -3390,6 +3583,7 @@ function renderRail(){
   }else{
     suggHTML='<p style="color:var(--muted);font-size:13.5px;margin:0">Ya sigues a todas las cuentas que hay.</p>';
   }
+  ensureFollowCounts(sugg.map(function(u){return u.id;}));
   $('#rail').innerHTML=
     '<div class="rail-card"><h3>A quién seguir</h3>'+suggHTML+'</div>'+
     (tags.length?'<div class="rail-card"><h3>Etiquetas usadas</h3><div class="tag-chips">'+
@@ -3416,6 +3610,7 @@ function go(view,opts){
   renderChrome();
   var v=$('#view');
   if(view==='feed') renderFeed(v);
+  else if(view==='gridbot') renderGridBot(v);
   else if(view==='explore') renderExplore(v);
   else if(view==='greels') renderGreels(v,opts.startId);
   else if(view==='create') renderCreate(v);
@@ -3434,31 +3629,82 @@ function bindProfileButtons(root){
     b.addEventListener('click',function(e){ e.stopPropagation(); go('profile',{userId:b.getAttribute('data-profile')}); });
   });
 }
+/* Actualiza en el sitio todos los botones de seguir de una cuenta
+   (perfil, feed, búsqueda, greels, modal) sin reconstruir la pantalla. */
+function updateFollowButtons(id){
+  var following=isFollowing(id);
+  $$('[data-follow="'+CSS.escape(id)+'"]').forEach(function(b){
+    b.disabled=false;
+    b.removeAttribute('aria-busy');
+    b.textContent=following?'Siguiendo':'Seguir';
+    b.classList.toggle('following',following);
+    if(b.classList.contains('btn')){
+      b.classList.toggle('btn-soft',following);
+      b.classList.toggle('btn-primary',!following);
+    }
+  });
+}
+var followInFlight={};
 function toggleFollow(id){
-  var m=me(); if(!m||id===m.id) return Promise.resolve();
+  var m=me(); if(!m||id===m.id||followInFlight[id]) return Promise.resolve();
   var target=userById(id); if(!target) return Promise.resolve();
   var ref,actorId;
   try{
     requireOnlineWrite();
     actorId=currentAuthUser.uid;
     ref=fbDb.collection('follows').doc(actorId+'_'+id);
-  }catch(err){ toast(firebaseErrorMessage(err)); return Promise.resolve(); }
-  /* Se lee el documento real antes de escribir: crear con set() sobre un
-     follow que ya existe cuenta como actualización y Firebase lo niega. */
-  return ref.get().then(function(snap){
-    if(snap.exists){
-      return ref.delete().then(function(){ return false; });
-    }
-    return ref.set({
+  }catch(err){ toast(firebaseErrorMessage(err),7000); return Promise.resolve(); }
+  /* La intención sale del estado que se ve en pantalla (Seguir ->
+     seguir, Siguiendo -> dejar de seguir), no de si el documento
+     existe: si pantalla y Firebase se desincronizaron, se reconcilia
+     hacia lo que la persona tocó en vez de invertirlo en silencio. */
+  var wantFollow=!isFollowing(id);
+  followInFlight[id]=true;
+  $$('[data-follow="'+CSS.escape(id)+'"]').forEach(function(b){
+    b.disabled=true; b.setAttribute('aria-busy','true'); b.textContent='Guardando…';
+  });
+  var write;
+  if(wantFollow){
+    /* Crear directo, sin get() previo: leer un follow que aún no existe
+       puede dar permission-denied según las reglas. Si ya existía,
+       set() cuenta como actualización y Firebase lo niega; en ese caso
+       se verifica que existe y se reconcilia como Siguiendo. */
+    write=ref.set({
       followerId:actorId,followingId:id,createdAt:serverTime()
-    }).then(function(){ return true; });
-  }).then(function(nowFollowing){
+    }).then(function(){ return true; }).catch(function(err){
+      return ref.get().then(function(snap){
+        if(snap.exists) return true;
+        throw err;
+      },function(){ throw err; });
+    });
+  }else{
+    write=ref.delete().then(function(){ return false; }).catch(function(err){
+      return ref.get().then(function(snap){
+        if(!snap.exists) return false;
+        throw err;
+      },function(){ throw err; });
+    });
+  }
+  return write.then(function(nowFollowing){
+    /* Firebase confirmó: el estado local cambia ya, sin esperar al
+       listener, y la pantalla se actualiza en todos lados. */
+    applyFollowState(actorId,id,nowFollowing);
+    followsLoaded=true; followsError='';
+    delete followCountsCache[id];
+    updateFollowButtons(id);
+    renderChrome();
+    refreshAfterData();
+    updateFollowButtons(id);
     toast(nowFollowing?'Ahora sigues a @'+target.username:'Dejaste de seguir a @'+target.username);
     if(nowFollowing) return createNotification(id,'follow','empezó a seguirte.',{profileId:actorId});
   }).catch(function(err){
+    /* Error real en pantalla, con su código. El botón vuelve a como
+       estaba: nunca se finge que guardó. */
     console.error('grids follow',err);
-    toast('Firebase no permitió '+(isFollowing(id)?'dejar de seguir':'seguir')+' a @'+target.username+'. '+firebaseErrorMessage(err));
-  });
+    updateFollowButtons(id);
+    toast('No se pudo '+(wantFollow?'seguir':'dejar de seguir')+' a @'+target.username+
+      (err&&err.code?' ('+err.code+')':'')+'. '+firebaseErrorMessage(err),8000);
+  }).then(function(){ delete followInFlight[id]; });
 }
 function pushNotif(toId,type,fromId,text,opts){
   if(fromId!==currentAuthUser.uid) return Promise.resolve();
@@ -3474,15 +3720,19 @@ function postMediaHTML(p){
   var badge=p.flagged?'<span class="wm-badge">'+ic('alert')+'Marca de agua'+(p.wmSource?' de '+esc(p.wmSource):'')+'</span>':'';
   if(p.mediaType==='video'){
     var poster=p.img?'<img src="'+esc(safeImage(p.img))+'" alt="Portada del video de @'+esc((userById(p.userId)||{}).username||'')+'">':'';
+    /* El mismo video del feed es un greel: tocarlo lo abre en greels
+       en esa posición, sin duplicar el documento. */
+    var greelsBtn=p.videoReady
+      ?'<button class="video-greels-btn" data-open-greel="'+esc(p.id)+'" aria-label="Ver este video en greels">'+ic('greels')+'Ver en greels</button>':'';
     if(postVideoUrls[p.id]){
-      return '<div class="post-media"><video src="'+esc(postVideoUrls[p.id])+'" controls playsinline preload="metadata"></video>'+badge+'</div>';
+      return '<div class="post-media"><video src="'+esc(postVideoUrls[p.id])+'" controls playsinline preload="metadata"></video>'+greelsBtn+badge+'</div>';
     }
     return '<div class="post-media">'+poster+
       '<span class="video-note">'+ic('video')+'Video</span>'+
       (p.videoReady
-        ?'<button class="video-play" data-play-video="'+esc(p.id)+'" aria-label="Reproducir video"><span>'+ic('play')+'</span></button>'
+        ?'<button class="video-play" data-open-greel="'+esc(p.id)+'" aria-label="Ver este video en greels"><span>'+ic('play')+'</span></button>'
         :'<span class="video-note" style="top:auto;bottom:12px;left:auto;right:12px">Video subiéndose…</span>')+
-      badge+'</div>';
+      greelsBtn+badge+'</div>';
   }
   if(!p.img) return '';
   return '<div class="post-media"><img src="'+esc(safeImage(p.img))+'" alt="Imagen publicada por @'+esc((userById(p.userId)||{}).username||'')+'">'+badge+'</div>';
@@ -3526,9 +3776,9 @@ function postHTML(p){
   return '<article class="post" data-post="'+esc(p.id)+'">'+
     '<div class="post-head">'+
       '<button data-profile="'+esc(u.id)+'" aria-label="Ver perfil de '+esc(u.name)+'">'+avatarHTML(u,42)+'</button>'+
-      '<button class="who" data-profile="'+esc(u.id)+'"><b>'+nameWithBadge(u)+'</b>'+
+      '<button class="who" data-profile="'+esc(u.id)+'"><b>'+nameWithBadge(u)+botBadgesHTML(u)+'</b>'+
       '<span>@'+esc(u.username)+' · '+relTime(p.time)+'</span></button>'+
-      (p.userId!==m.id&&!isFollowing(u.id)?'<button class="follow-btn" data-follow="'+esc(u.id)+'">Seguir</button>':'')+
+      (p.userId!==m.id?'<button class="follow-btn'+(isFollowing(u.id)?' following':'')+'" data-follow="'+esc(u.id)+'">'+(isFollowing(u.id)?'Siguiendo':'Seguir')+'</button>':'')+
       '<button class="post-menu" data-menu="'+esc(p.id)+'" aria-label="Opciones de la publicación">'+ic('dots')+'</button>'+
     '</div>'+
     (media||(p.text?'<div class="post-text">'+richText(p.text)+'</div>':''))+
@@ -3551,6 +3801,13 @@ function postHTML(p){
 }
 function bindPosts(root){
   bindProfileButtons(root);
+  $$('.post-media [data-open-greel]',root).forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      closeModal();
+      go('greels',{startId:b.getAttribute('data-open-greel')});
+    });
+  });
   $$('[data-play-video]',root).forEach(function(b){
     b.addEventListener('click',function(){
       var p=DB.posts.find(function(x){return x.id===b.getAttribute('data-play-video');});
@@ -3588,7 +3845,7 @@ function bindPosts(root){
       action.then(function(){
         if(!liked){
           b.classList.add('pop');
-          return createNotification(p.userId,'like','le dio me gusta a tu '+(p.type==='greel'?'greel':'publicación')+'.',{postId:p.id});
+          return createNotification(p.userId,'like','le dio me gusta a tu '+(isVideoPost(p)?'video':'publicación')+'.',{postId:p.id});
         }
       }).catch(function(err){ toast(firebaseErrorMessage(err)); })
         .then(function(){ b.disabled=false; });
@@ -3638,7 +3895,7 @@ function bindPosts(root){
         authorId:me().id,text:text,createdAt:serverTime(),updatedAt:serverTime()
       }).then(function(){
         inp.value='';
-        return createNotification(p.userId,'comment','comentó tu '+(p.type==='greel'?'greel':'publicación')+': “'+text.slice(0,80)+'”',{postId:p.id});
+        return createNotification(p.userId,'comment','comentó tu '+(isVideoPost(p)?'video':'publicación')+': “'+text.slice(0,80)+'”',{postId:p.id});
       }).catch(function(err){ toast(firebaseErrorMessage(err)); })
         .then(function(){ btn.disabled=false; });
     });
@@ -3647,7 +3904,7 @@ function bindPosts(root){
     b.addEventListener('click',function(){
       var p=DB.posts.find(function(x){return x.id===b.getAttribute('data-share');});
       var u=userById(p.userId);
-      var txt='@'+u.username+' en grids: '+(p.text||(p.type==='greel'?'mira este greel':'mira esta publicación'));
+      var txt='@'+u.username+' en grids: '+(p.text||(isVideoPost(p)?'mira este video':'mira esta publicación'));
       if(navigator.clipboard&&navigator.clipboard.writeText){
         navigator.clipboard.writeText(txt).then(function(){ toast('Texto de la publicación copiado'); },function(){ toast(txt); });
       }else toast(txt);
@@ -3760,28 +4017,72 @@ function renderFeed(v){
     }).join('')+'</div>';
   var note='';
   var list;
+  /* Los videos son los mismos en feed y greels: ningún video se
+     esconde del feed por ser greel, y los videos de la cuenta bot
+     etiquetada salen en Para ti para todos. */
   if(state.feedTab==='no-interesante'){
     note='<div class="feed-note">'+ic('alert')+'<div><b>Feed No interesante</b>Aquí caen las publicaciones con marca de agua de otra red social.</div></div>';
-    list=sortedPosts(DB.posts.filter(function(p){return p.type!=='greel'&&p.feed==='no-interesante';}));
+    list=sortedPosts(DB.posts.filter(function(p){
+      return p.feed==='no-interesante'&&!(isVideoPost(p)&&isBotAuthorPost(p));
+    }));
   }else if(state.feedTab==='siguiendo'){
     var fol=myFollows();
-    list=sortedPosts(DB.posts.filter(function(p){return p.type!=='greel'&&p.feed==='para-ti'&&(p.userId===m.id||fol.indexOf(p.userId)>=0);}));
+    list=sortedPosts(DB.posts.filter(function(p){
+      return inParaTi(p)&&(p.userId===m.id||fol.indexOf(p.userId)>=0);
+    }));
   }else{
-    list=sortedPosts(DB.posts.filter(function(p){return p.type!=='greel'&&p.feed==='para-ti';}));
+    list=sortedPosts(DB.posts.filter(function(p){return inParaTi(p);}));
   }
-  var body;
+  var body='';
+  if(state.feedTab==='siguiendo'){
+    /* Siguiendo lista primero a las personas que sigues, con su botón
+       Siguiendo, y debajo sus publicaciones. */
+    var followedUsers=myFollows().map(userById).filter(Boolean);
+    ensureFollowCounts(followedUsers.map(function(u){return u.id;}));
+    if(followsError){
+      body+='<div class="feed-note">'+ic('alert')+'<div><b>No se pudo cargar a quién sigues</b>'+esc(followsError)+
+        '<div style="margin-top:10px"><button class="btn btn-primary btn-sm" style="width:auto" id="retryFollows">Reintentar</button></div></div></div>';
+    }else if(!followsLoaded){
+      body+='<div class="feed-note">'+ic('users')+'<div><b>Cargando a quién sigues…</b>Un momento, estamos leyendo tus follows de Firebase.</div></div>';
+    }
+    if(followedUsers.length){
+      body+='<div class="following-people"><h3>Sigues a '+followedUsers.length+(followedUsers.length===1?' cuenta':' cuentas')+'</h3>'+
+        followedUsers.map(function(u){
+          return '<div class="rail-user"><button data-profile="'+esc(u.id)+'" aria-label="Ver perfil de '+esc(u.name)+'">'+avatarHTML(u,48)+'</button>'+
+            '<div class="who"><b>'+nameWithBadge(u)+botBadgesHTML(u)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
+            '<button class="follow-btn following" data-follow="'+esc(u.id)+'">Siguiendo</button></div>';
+        }).join('')+'</div>';
+    }
+  }
   if(!list.length){
     var othersExist=DB.users.some(function(u){return u.id!==m.id;});
-    if(state.feedTab==='siguiendo') body='<div class="empty">'+ic('users')+'<h3>'+(othersExist?'Todavía no sigues a nadie':'Todavía no hay otras cuentas')+'</h3><p>'+(othersExist?'Sigue a quien quieras y sus publicaciones aparecerán aquí.':'Solo está tu cuenta por ahora. Cuando otra persona cree la suya en grids, podrás seguirla.')+'</p>'+(othersExist?'<button class="btn btn-primary" style="width:auto" id="emptyExplore">Ver cuentas</button>':'')+'</div>';
-    else if(state.feedTab==='no-interesante') body='<div class="empty">'+ic('shield')+'<h3>Nada por aquí</h3><p>No hay publicaciones con marca de agua.</p></div>';
-    else body='<div class="empty">'+ic('grid')+'<h3>Todavía no hay publicaciones</h3><p>Publica la primera cuando quieras. Nada obligado.</p><button class="btn btn-primary" style="width:auto" id="emptyCreate">Crear publicación</button></div>';
+    var folCount=myFollows().length;
+    if(state.feedTab==='siguiendo'&&!followsError){
+      if(folCount>0)
+        body+='<div class="empty">'+ic('users')+'<h3>Las cuentas que sigues todavía no han publicado</h3><p>Cuando publiquen una foto, un texto o un video, aparecerá aquí.</p></div>';
+      else if(followsLoaded)
+        body+='<div class="empty">'+ic('users')+'<h3>'+(othersExist?'Todavía no sigues a nadie':'Todavía no hay otras cuentas')+'</h3><p>'+(othersExist?'Sigue a quien quieras y sus publicaciones aparecerán aquí.':'Solo está tu cuenta por ahora. Cuando otra persona cree la suya en grids, podrás seguirla.')+'</p>'+(othersExist?'<button class="btn btn-primary" style="width:auto" id="emptyExplore">Ver cuentas</button>':'')+'</div>';
+    }
+    else if(state.feedTab==='no-interesante') body+='<div class="empty">'+ic('shield')+'<h3>Nada por aquí</h3><p>No hay publicaciones con marca de agua.</p></div>';
+    else if(state.feedTab!=='siguiendo') body+='<div class="empty">'+ic('grid')+'<h3>Todavía no hay publicaciones</h3><p>Publica la primera cuando quieras. Nada obligado.</p><button class="btn btn-primary" style="width:auto" id="emptyCreate">Crear publicación</button></div>';
   }else{
-    body=list.map(postHTML).join('');
+    body+=list.map(postHTML).join('');
   }
   v.innerHTML=stories+tabs+note+body;
   bindPosts(v);
+  var retryFollows=$('#retryFollows',v);
+  if(retryFollows) retryFollows.addEventListener('click',function(){
+    retryFollows.disabled=true; retryFollows.textContent='Reintentando…';
+    refreshMyFollows().then(function(){ renderFeed(v); });
+  });
   $$('[data-tab]',v).forEach(function(b){
-    b.addEventListener('click',function(){ state.feedTab=b.getAttribute('data-tab'); renderFeed(v); });
+    b.addEventListener('click',function(){
+      state.feedTab=b.getAttribute('data-tab');
+      renderFeed(v);
+      /* Al abrir Siguiendo se relee de Firebase a quién sigo, por si
+         el listener se había quedado atrás. */
+      if(state.feedTab==='siguiendo') refreshMyFollows();
+    });
   });
   $$('[data-story]',v).forEach(function(b){
     b.addEventListener('click',function(){
@@ -3812,9 +4113,35 @@ function renderFeed(v){
   var ec=$('#emptyCreate',v); if(ec) ec.addEventListener('click',function(){ go('create'); });
 }
 
+/* Pantalla "videos de Grid Bot": se abre desde el menú de las tres
+   rayas. Todos los videos de la cuenta bot etiquetada, solo videos,
+   del más nuevo al más viejo, con verificado, oficial y su píldora.
+   Esos mismos videos siguen saliendo también en Para ti y en greels. */
+function renderGridBot(v){
+  var m=me();
+  var botUsers=DB.users.filter(function(u){return u.isBot;});
+  ensureFollowCounts(botUsers.map(function(u){return u.id;}));
+  var list=sortedPosts(DB.posts.filter(function(p){
+    return isVideoPost(p)&&isBotAuthorPost(p);
+  }));
+  var header=botUsers.length
+    ? '<div class="following-people">'+botUsers.map(function(u){
+        return '<div class="rail-user"><button data-profile="'+esc(u.id)+'" aria-label="Ver perfil de '+esc(u.name)+'">'+avatarHTML(u,48)+'</button>'+
+          '<div class="who"><b>'+nameWithBadge(u)+botBadgesHTML(u)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
+          (u.id!==m.id?'<button class="follow-btn'+(isFollowing(u.id)?' following':'')+'" data-follow="'+esc(u.id)+'">'+(isFollowing(u.id)?'Siguiendo':'Seguir')+'</button>':'')+'</div>';
+      }).join('')+'</div>'
+    : '';
+  var body=list.length
+    ? list.map(postHTML).join('')
+    : '<div class="empty">'+ic('video')+'<h3>Grid Bot todavía no ha publicado videos</h3><p>Cuando la cuenta bot creada por grids publique un video, aparecerá aquí, y también en Para ti y en greels.</p></div>';
+  v.innerHTML='<h1 class="view-title">videos de Grid Bot</h1>'+
+    '<p class="view-sub">Todos los videos de Grid Bot, la cuenta bot creada por grids.</p>'+
+    header+body;
+  bindPosts(v);
+}
 function renderExplore(v){
   var q=(state.search||'').trim().toLowerCase();
-  var posts=sortedPosts(DB.posts.filter(function(p){return p.type!=='greel'&&p.feed==='para-ti'&&userById(p.userId);}));
+  var posts=sortedPosts(DB.posts.filter(function(p){return inParaTi(p)&&userById(p.userId);}));
   var people=[];
   if(q){
     posts=posts.filter(function(p){
@@ -3835,12 +4162,13 @@ function renderExplore(v){
   v.innerHTML='<div class="explore-search">'+ic('search')+
     '<input id="exploreSearch" type="search" placeholder="Buscar" aria-label="Buscar personas, publicaciones y etiquetas" value="'+esc(state.search||'')+'"></div>'+
     (people.length?'<div class="explore-people">'+people.map(function(u){
-      return '<div class="rail-user"><button data-profile="'+esc(u.id)+'">'+avatarHTML(u,48)+'</button><div class="who"><b>'+nameWithBadge(u)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
+      return '<div class="rail-user"><button data-profile="'+esc(u.id)+'">'+avatarHTML(u,48)+'</button><div class="who"><b>'+nameWithBadge(u)+botBadgesHTML(u)+'</b><span>@'+esc(u.username)+' · '+fmtNum(followerCount(u))+' seguidores</span></div>'+
       (u.id!==me().id?'<button class="follow-btn'+(isFollowing(u.id)?' following':'')+'" data-follow="'+esc(u.id)+'">'+(isFollowing(u.id)?'Siguiendo':'Seguir')+'</button>':'')+'</div>';
     }).join('')+'</div>':'')+
     (posts.length?'<div class="explore-grid">'+grid+'</div>'
       :'<div class="empty">'+ic('search')+'<h3>'+(q?'Sin resultados':'Todavía no hay publicaciones')+'</h3><p>'+(q?'No hay nada con “'+esc(state.search)+'”.':'Cuando tú u otra cuenta publiquen algo, aparecerá aquí en cuadrícula.')+'</p></div>');
   bindProfileButtons(v);
+  ensureFollowCounts(people.map(function(u){return u.id;}));
   $$('[data-follow]',v).forEach(function(b){ b.addEventListener('click',function(){ toggleFollow(b.getAttribute('data-follow')); }); });
   var exploreInput=$('#exploreSearch',v);
   if(exploreInput){
@@ -3859,6 +4187,7 @@ function renderExplore(v){
   $$('[data-open-post]',v).forEach(function(b){
     b.addEventListener('click',function(){
       var p=DB.posts.find(function(x){return x.id===b.getAttribute('data-open-post');});
+      if(p&&isVideoPost(p)){ go('greels',{startId:p.id}); return; }
       state.openComments[p.id]=true;
       openModal('<div style="margin:-28px -28px -8px">'+postHTML(p)+'</div><button class="btn btn-soft" id="mClosePost" style="width:100%;margin-top:14px">Cerrar</button>');
       bindPosts($('#modalBox'));
@@ -3868,7 +4197,7 @@ function renderExplore(v){
 }
 function renderSaved(v){
   var m=me();
-  var list=sortedPosts(DB.posts.filter(function(p){return p.type!=='greel'&&DB.savedPostIds.indexOf(p.id)>=0;}));
+  var list=sortedPosts(DB.posts.filter(function(p){return DB.savedPostIds.indexOf(p.id)>=0;}));
   v.innerHTML='<h1 class="view-title">Guardados</h1><p class="view-sub">Tu colección privada de publicaciones.</p>'+
     (list.length?list.map(postHTML).join('')
       :'<div class="empty">'+ic('bookmark')+'<h3>Nada guardado todavía</h3><p>Toca el marcador en cualquier publicación y aparecerá aquí.</p><button class="btn btn-primary" style="width:auto" id="savedExplore">Ir a Explorar</button></div>');
@@ -3885,7 +4214,9 @@ function renderSaved(v){
    fragmentos de video funcionan igual que en el feed. */
 var greelsObserver=null,greelsActiveId=null,greelsRenderedIds='';
 function greelsList(){
-  return sortedPosts(DB.posts.filter(function(p){return p.type==='greel'&&userById(p.userId);}));
+  /* greels son los videos del feed: todo post de video (incluidos los
+     viejos type:'greel' y los de la cuenta bot) sale aquí. */
+  return sortedPosts(DB.posts.filter(function(p){return isVideoPost(p)&&userById(p.userId);}));
 }
 function greelHTML(p){
   var u=userById(p.userId), m=me();
@@ -3908,7 +4239,7 @@ function greelHTML(p){
     '<div class="greel-info">'+
       '<div class="greel-author">'+
         '<button class="g-ava" data-profile="'+esc(u.id)+'" aria-label="Ver perfil de '+esc(u.name)+'">'+avatarHTML(u,38)+'</button>'+
-        '<button class="g-name" data-profile="'+esc(u.id)+'">@'+esc(u.username)+verifiedBadgeHTML(u)+'</button>'+follow+
+        '<button class="g-name" data-profile="'+esc(u.id)+'">@'+esc(u.username)+verifiedBadgeHTML(u)+'</button>'+botBadgesHTML(u)+follow+
       '</div>'+
       (p.text?'<div class="greel-caption" data-greel-caption>'+richText(p.text)+'</div>':'')+
       '<div class="greel-audio">'+ic('music')+'<span>'+esc(p.audio||('Audio original de @'+u.username))+'</span></div>'+
@@ -4079,8 +4410,8 @@ function renderGreels(v,startId){
   var body;
   if(!list.length){
     body='<div class="greels-empty">'+ic('greels')+'<h2>Todavía no hay greels</h2>'+
-      '<p>Sube el primer video vertical y aparecerá aquí a pantalla completa.</p>'+
-      '<button class="btn btn-primary" id="greelFirstBtn">Subir el primer greel</button></div>';
+      '<p>Los greels son los videos del feed. Sube el primer video y aparecerá aquí a pantalla completa y también en el feed.</p>'+
+      '<button class="btn btn-primary" id="greelFirstBtn">Subir el primer video</button></div>';
   }else{
     body='<div class="greels-scroll" id="greelsScroll" tabindex="0" aria-label="greels, desliza para ver el siguiente">'+
       list.map(greelHTML).join('')+'</div>';
@@ -4176,8 +4507,8 @@ function renderCreate(v){
   draft=emptyDraft();
   v.innerHTML='<h1 class="view-title">'+(isGreel?'Nuevo greel':'Crear publicación')+'</h1>'+
   '<p class="view-sub">'+(isGreel
-    ?'Sube un video vertical de hasta 8 MB y saldrá en greels a pantalla completa.'
-    :'Escribe, sube una foto o un video de hasta 8 MB.')+'</p>'+
+    ?'Sube un video vertical de hasta 8 MB: saldrá en greels a pantalla completa y también como video en el feed y en tu perfil.'
+    :'Escribe, sube una foto o un video de hasta 8 MB. Si es video, también saldrá en greels.')+'</p>'+
   '<div class="create-mode" role="tablist">'+
     '<button role="tab" data-create-mode="post" class="'+(isGreel?'':'on')+'">'+ic('grid')+'Publicación</button>'+
     '<button role="tab" data-create-mode="greel" class="'+(isGreel?'on':'')+'">'+ic('greels')+'greel</button>'+
@@ -4321,9 +4652,9 @@ function renderCreate(v){
         if(res.flagged){
           zone.innerHTML='<div class="detector warn">'+ic('alert')+'<div><b>Marca de agua de '+esc(res.source||'otra red social')+' detectada</b>'+
             esc(res.reasons[0]||'La firma de otra red social coincide en una esquina.')+
-            (isGreel?' Si publicas así, tu greel quedará marcado con el aviso de marca de agua.':' Si publicas así, puede ir al feed <b style="display:inline">No interesante</b>.')+'</div></div>';
+            ' Si publicas así, puede ir al feed <b style="display:inline">No interesante</b> con el aviso de marca de agua.</div></div>';
         }else{
-          zone.innerHTML='<div class="detector ok">'+ic('shield')+'<div><b>Sin marca de agua</b>Ninguna firma de otra red coincide. '+(isGreel?'Va directo a greels.':'Va directo al feed Para ti.')+'</div></div>';
+          zone.innerHTML='<div class="detector ok">'+ic('shield')+'<div><b>Sin marca de agua</b>Ninguna firma de otra red coincide. '+(draft.videoFile?'Va al feed Para ti y también a greels.':'Va directo al feed Para ti.')+'</div></div>';
         }
       },wait);
     });
@@ -4349,20 +4680,20 @@ function renderCreate(v){
       for(var i=0;i<base64.length;i+=800000) chunks.push(base64.slice(i,i+800000));
       requireOnlineWrite();
       var postRef=fbDb.collection('posts').doc();
+      /* Un solo documento y un solo tipo: type:'video'. Ese mismo post
+         sale en el feed Para ti/Siguiendo, en greels y en el perfil. */
       var postData={
         authorId:me().id,caption:text,image:poster||null,
+        type:'video',
         mediaType:'video',videoMime:file.type||'video/mp4',
         videoSize:file.size,videoChunks:chunks.length,videoReady:false,
         feed:flagged?'no-interesante':'para-ti',
         watermarkSuspected:!!flagged,watermarkSource:source||null,
         createdAt:serverTime(),updatedAt:serverTime()
       };
-      if(isGreel){
-        postData.type='greel';
-        var audioEl=$('#audioName',v);
-        var audioText=audioEl?audioEl.value.trim().slice(0,80):'';
-        if(audioText) postData.audio=audioText;
-      }
+      var audioEl=$('#audioName',v);
+      var audioText=audioEl?audioEl.value.trim().slice(0,80):'';
+      if(audioText) postData.audio=audioText;
       return postRef.set(postData).then(function(){
         var batch=fbDb.batch();
         chunks.forEach(function(chunk,index){
@@ -4405,6 +4736,7 @@ function renderCreate(v){
         if(image&&image.length>900000) throw new Error('Esa imagen no se pudo reducir lo suficiente para guardarla en Firebase gratis. Prueba con una foto más pequeña.');
         return fbDb.collection('posts').add({
           authorId:me().id,caption:text,image:image||null,
+          type:'post',
           mediaType:image?'image':'text',videoReady:false,
           feed:flagged?'no-interesante':'para-ti',
           watermarkSuspected:!!flagged,watermarkSource:source||null,
@@ -4414,9 +4746,10 @@ function renderCreate(v){
     }
     publishPromise.then(function(){
       closeModal();
-      if(isGreel){ toast('greel publicado'); go('greels'); }
+      if(isGreel){ toast('greel publicado · también está en el feed y en tu perfil'); go('greels'); }
       else{
-        toast(flagged?'Publicado en el feed No interesante':'Publicado en Para ti');
+        toast(flagged?'Publicado en el feed No interesante'
+          :(draft.videoFile?'Video publicado en Para ti · también sale en greels':'Publicado en Para ti'));
         go('feed',{tab:flagged?'no-interesante':'para-ti'});
       }
     }).catch(function(err){
@@ -4441,7 +4774,7 @@ function renderCreate(v){
         '<h2>¡Ojo! Marca de agua detectada</h2>'+
         '<p>Detectamos la marca de agua'+(a.source?' de <b style="color:var(--text)">'+esc(a.source)+'</b>':' de otra red social')+' en lo que vas a subir.</p>'+
         '<div class="m-detail">'+a.reasons.map(function(r){return '• '+esc(r);}).join('<br>')+
-        '<br><br>'+(isGreel?'Si publicas así, tu greel quedará marcado con el aviso de marca de agua.':'Si publicas así, tu publicación <b>puede mandarse al feed “No interesante”</b> y casi nadie la verá en Para ti.')+'</div>'+
+        '<br><br>Si publicas así, tu publicación <b>puede mandarse al feed “No interesante”</b> y casi nadie la verá en Para ti.</div>'+
         '<div class="m-actions">'+
         (draft.videoFile?'':'<button class="btn btn-primary" id="wmCrop">'+ic('crop')+'Recortar bordes y revisar</button>')+
         '<button class="btn btn-warn" id="wmAnyway">'+ic('eyeOff')+'Publicar de todos modos</button>'+
@@ -4511,12 +4844,100 @@ function isLightColor(hex){
   var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
   return (0.299*r+0.587*g+0.114*b)>165;
 }
+/* ===== Contraste automático del texto sobre el banner =====
+   Banner oscuro/negro -> texto blanco. Banner claro/blanco -> texto
+   negro. Se aplica a nombre, @usuario, stats y bio del perfil y a la
+   vista previa de decoración. Con banner de imagen subida se calcula
+   la luminosidad promedio de la imagen (pesando más la parte baja,
+   que es donde va el nombre). */
+var BANNER_PRESET_TONES={
+  'rejilla':'#141713','rayas':'#33401f','verde-degradado':'#20261a',
+  'arena-degradado':'#6e5a38','gris-degradado':'#1b1d1f',
+  'claro':'#eceee6','negro-degradado':'#08090a'
+};
+function hexLuminance(hex){
+  var h=String(hex||'#000000').replace('#','');
+  if(h.length===3) h=h.split('').map(function(c){return c+c;}).join('');
+  function lin(v){ v=v/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }
+  var r=lin(parseInt(h.slice(0,2),16)||0),g=lin(parseInt(h.slice(2,4),16)||0),b=lin(parseInt(h.slice(4,6),16)||0);
+  return 0.2126*r+0.7152*g+0.0722*b;
+}
+function toneFromLuminance(lum){ return lum>0.22?'light':'dark'; }
+function bannerPresetTone(key){
+  var t=TEXTURES[key];
+  if(t){
+    var colors=[t.base].concat(t.blobs||[]);
+    var sum=colors.reduce(function(n,c){return n+hexLuminance(c);},0);
+    return toneFromLuminance(sum/colors.length);
+  }
+  return toneFromLuminance(hexLuminance(BANNER_PRESET_TONES[key]||'#141713'));
+}
+var bannerImageToneCache={},bannerImageTonePending={};
+function bannerImageKey(src){
+  var hash=0,str=String(src||'');
+  for(var i=0;i<str.length;i+=97) hash=((hash*31)+str.charCodeAt(i))>>>0;
+  return 'img-'+str.length+'-'+hash.toString(36);
+}
+function applyBannerTone(key,tone){
+  $$('[data-banner-key="'+CSS.escape(key)+'"]').forEach(function(el){
+    el.classList.remove('banner-dark','banner-light','banner-scrim');
+    el.classList.add('banner-'+tone);
+    if(el.getAttribute('data-pf-bg-tone')!==tone) el.classList.add('banner-scrim');
+  });
+}
+function ensureBannerImageTone(src){
+  var key=bannerImageKey(src);
+  if(bannerImageToneCache[key]||bannerImageTonePending[key]) return;
+  bannerImageTonePending[key]=true;
+  var img=new Image();
+  if(/^https:\/\//.test(src)) img.crossOrigin='anonymous';
+  img.onload=function(){
+    delete bannerImageTonePending[key];
+    try{
+      var size=72,canvas=document.createElement('canvas');
+      canvas.width=size; canvas.height=size;
+      var ctx=canvas.getContext('2d');
+      ctx.drawImage(img,0,0,size,size);
+      var data=ctx.getImageData(0,0,size,size).data;
+      function lin(v){ v=v/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }
+      var sum=0,weight=0;
+      for(var y=0;y<size;y++){
+        var w=y>size*0.45?2:1;
+        for(var x=0;x<size;x++){
+          var i=(y*size+x)*4;
+          if(data[i+3]<10) continue;
+          sum+=w*(0.2126*lin(data[i])+0.7152*lin(data[i+1])+0.0722*lin(data[i+2]));
+          weight+=w;
+        }
+      }
+      var tone=toneFromLuminance(weight?sum/weight:0);
+      bannerImageToneCache[key]=tone;
+      applyBannerTone(key,tone);
+    }catch(e){ /* imagen sin permiso de lectura: queda el tono del fondo */ }
+  };
+  img.onerror=function(){ delete bannerImageTonePending[key]; };
+  img.src=src;
+}
+function bannerToneAttrs(d){
+  var bgTone=isLightColor(d.bg)?'light':'dark';
+  var tone,key;
+  if(d.bannerImg){
+    key=bannerImageKey(d.bannerImg);
+    tone=bannerImageToneCache[key]||bgTone;
+    if(!bannerImageToneCache[key]) ensureBannerImageTone(d.bannerImg);
+  }else{
+    key='preset-'+d.banner;
+    tone=bannerPresetTone(d.banner);
+  }
+  return ' banner-'+tone+(tone!==bgTone?' banner-scrim':'')+
+    '" data-banner-key="'+key+'" data-pf-bg-tone="'+bgTone;
+}
 function profileTiles(list,emptyTitle,emptyText){
   if(!list.length) return '<div class="pf-empty">'+ic('grid')+'<b>'+emptyTitle+'</b>'+emptyText+'</div>';
   return '<div class="pf-grid">'+list.map(function(p){
     var inner=p.img?'<img src="'+esc(safeImage(p.img))+'" alt="">'
       :'<span class="txt-tile" style="'+textureCSS('camo-verde')+'">'+esc((p.text||'').slice(0,80))+'</span>';
-    return '<button '+(p.type==='greel'?'data-open-greel':'data-open-post')+'="'+esc(p.id)+'" aria-label="'+(p.type==='greel'?'Ver greel':'Abrir publicación')+'">'+inner+
+    return '<button '+(isVideoPost(p)?'data-open-greel':'data-open-post')+'="'+esc(p.id)+'" aria-label="'+(isVideoPost(p)?'Ver video en greels':'Abrir publicación')+'">'+inner+
       (p.mediaType==='video'?'<span class="pf-tile-c" style="left:7px;right:auto">'+ic('play')+'</span>':'')+
       (p.comments.length?'<span class="pf-tile-c">'+ic('comment')+'</span>':'')+
       '<span class="pf-tile-meta">'+ic('heart')+fmtNum(p.likedBy.length)+'</span>'+
@@ -4528,8 +4949,11 @@ function profileHTML(u,preview){
   var d=u.decor||defaultDecor('libre');
   var mine=!!(me()&&u.id===me().id);
   var posts=sortedPosts(DB.posts.filter(function(p){return p.userId===u.id;}));
-  var feedPosts=posts.filter(function(p){return p.type!=='greel';});
-  var greelPosts=posts.filter(function(p){return p.type==='greel';});
+  /* Publicaciones incluye los videos (son los mismos que greels) y la
+     pestaña greels muestra solo esos videos. Sin duplicar documentos. */
+  var feedPosts=posts;
+  var greelPosts=posts.filter(function(p){return isVideoPost(p);});
+  if(!preview&&!mine) ensureFollowCounts([u.id]);
   var top8=(d.top8||[]).map(userById).filter(Boolean);
   var light=isLightColor(d.bg);
   var boxStyle=light?'background:rgba(255,255,255,.92);border-color:rgba(0,0,0,.1);color:#22281a;--muted:#55604a;':'';
@@ -4581,8 +5005,8 @@ function profileHTML(u,preview){
     }).join('')+'</div>';
 
     if(tab==='greels'){
-      content=profileTiles(greelPosts,'Todavía no hay greels',
-        mine?'Cuando subas un video vertical a greels, saldrá en esta cuadrícula.':'Cuando suba un greel, saldrá en esta cuadrícula.');
+      content=profileTiles(greelPosts,'Todavía no hay videos',
+        mine?'Cuando subas un video al feed o a greels, saldrá en esta cuadrícula.':'Cuando suba un video, saldrá en esta cuadrícula.');
     }else if(tab==='comments'){
       var m=me();
       content='<div class="pf-wall">'+
@@ -4609,11 +5033,11 @@ function profileHTML(u,preview){
         'Sin me gusta todavía',mine?'Las publicaciones a las que les des me gusta aparecerán aquí.':'Todavía no le ha dado me gusta a nada.');
     }else{
       content=profileTiles(feedPosts,'Todavía no hay publicaciones',
-        mine?'Cuando publiques una foto o un texto, saldrá en esta cuadrícula.':'Cuando publique algo, saldrá en esta cuadrícula.');
+        mine?'Cuando publiques una foto, un texto o un video, saldrá en esta cuadrícula.':'Cuando publique algo, saldrá en esta cuadrícula.');
     }
   }
 
-  return '<div class="profile-wrap" style="--pf-bg:'+safeColor(d.bg)+';background:'+safeColor(d.bg)+';font-family:'+(FONTS[d.font]||FONTS.moderna)+';'+(light?'color:#22281a;--muted:#55604a;--panel:#fff;--panel2:#eef0e6;--line:rgba(0,0,0,.12);':'color:#f4f4f6;--muted:#a9a9b4;--panel:#1a1a21;--panel2:rgba(255,255,255,.08);--line:rgba(255,255,255,.15);')+'">'+
+  return '<div class="profile-wrap'+bannerToneAttrs(d)+'" style="--pf-bg:'+safeColor(d.bg)+';background:'+safeColor(d.bg)+';font-family:'+(FONTS[d.font]||FONTS.moderna)+';'+(light?'color:#22281a;--muted:#55604a;--panel:#fff;--panel2:#eef0e6;--line:rgba(0,0,0,.12);':'color:#f4f4f6;--muted:#a9a9b4;--panel:#1a1a21;--panel2:rgba(255,255,255,.08);--line:rgba(255,255,255,.15);')+'">'+
     '<div class="profile-bg" style="'+patternCSS(d.pattern)+'"></div>'+
     '<div class="profile-inner" style="padding-bottom:0">'+
       '<div class="pf-banner">'+bannerInner+'</div>'+
@@ -4622,9 +5046,9 @@ function profileHTML(u,preview){
           '<span class="pf-ava'+(d.avatarShape==='cuadrado'?' sq':'')+'">'+avatarHTML(u,132,d.avatarShape)+'</span>'+
           (mine&&!preview?'<button class="pf-plus" id="pfPlus" aria-label="Cambiar mi foto de perfil">'+ic('plus')+'</button>':'')+
         '</span>'+
-        '<div class="pf-id"><h1>'+nameWithBadge(u)+'</h1>'+
+        '<div class="pf-id"><h1>'+nameWithBadge(u)+botBadgesHTML(u)+'</h1>'+
           '<div class="pf-handle">@'+esc(u.username)+'</div>'+
-          (u.officialBadge?'<div><span class="official-pill">'+ic('shield')+'Oficial</span></div>':'')+
+          ((u.officialBadge||u.isBot)?'<div><span class="official-pill">'+ic('shield')+'Oficial</span></div>':'')+
           '<div class="pf-stats">'+
             '<div><b>'+fmtNum(followingCount(u))+'</b><span>Siguiendo</span></div>'+
             '<div><b>'+fmtNum(followerCount(u))+'</b><span>Seguidores</span></div>'+
@@ -4833,15 +5257,17 @@ function renderDecorate(v){
   }
   function refreshPreview(){
     var pu=previewUser();
-    $('#decorPreview',v).innerHTML='<div class="mini-profile" style="--pf-bg:'+safeColor(d.bg)+';background:'+safeColor(d.bg)+';font-family:'+(FONTS[d.font]||FONTS.moderna)+';'+(isLightColor(d.bg)?'color:#22281a;--muted:#55604a;':'color:#f4f4f6;--muted:#a9a9b4;')+'">'+
+    $('#decorPreview',v).innerHTML='<div class="mini-profile'+bannerToneAttrs(d)+'" style="--pf-bg:'+safeColor(d.bg)+';background:'+safeColor(d.bg)+';font-family:'+(FONTS[d.font]||FONTS.moderna)+';'+(isLightColor(d.bg)?'color:#22281a;--muted:#55604a;':'color:#f4f4f6;--muted:#a9a9b4;')+'">'+
       '<div class="profile-bg" style="'+patternCSS(d.pattern)+'"></div>'+
       '<div class="mini-banner" style="'+(d.bannerImg?'':bannerCSS(d.banner))+'position:relative;overflow:hidden">'+
         (d.bannerImg?'<img class="banner-img" src="'+esc(safeImage(d.bannerImg))+'" alt="">':'')+'<div class="mini-fade"></div></div>'+
       '<div class="mini-head"><span class="mini-ava">'+avatarHTML(pu,72,d.avatarShape)+'</span>'+
-      '<div style="min-width:0;padding-bottom:4px"><h3>'+nameWithBadge(pu)+'</h3><div class="handle" style="color:var(--muted);font-size:13px;font-weight:600">@'+esc(m.username)+'</div></div></div>'+
-      '<div style="padding:12px 18px 18px;text-align:center">'+
-      (pu.decor.mood?'<p style="margin:0 0 6px;font-size:13px;font-weight:700">'+esc(pu.decor.mood)+'</p>':'')+
-      (pu.bio?'<p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:0;white-space:pre-wrap">'+esc(pu.bio)+'</p>':'')+
+      '<div class="mini-id" style="min-width:0;padding-bottom:4px"><h3>'+nameWithBadge(pu)+botBadgesHTML(pu)+'</h3><div class="handle" style="font-size:13px;font-weight:600">@'+esc(m.username)+'</div>'+
+      '<div class="mini-stats"><div><b>'+fmtNum(followingCount(m))+'</b><span>Siguiendo</span></div>'+
+      '<div><b>'+fmtNum(followerCount(m))+'</b><span>Seguidores</span></div></div></div></div>'+
+      '<div class="mini-bio-wrap" style="padding:12px 18px 18px;text-align:center">'+
+      (pu.decor.mood?'<p class="mini-mood" style="margin:0 0 6px;font-size:13px;font-weight:700">'+esc(pu.decor.mood)+'</p>':'')+
+      (pu.bio?'<p class="mini-bio-text" style="font-size:13.5px;line-height:1.6;margin:0;white-space:pre-wrap">'+esc(pu.bio)+'</p>':'')+
       (pu.decor.song?'<p style="color:'+safeColor(d.accent,'#a8bd7a')+';font-weight:700;font-size:13.5px;margin:8px 0 0">'+ic('music')+' '+esc(pu.decor.song)+'</p>':'')+
       '</div></div>';
     updateDecorateNameHint(v,m);
@@ -5345,11 +5771,22 @@ function lockDeveloperMode(){
   toast('Modo desarrollador bloqueado en este dispositivo.');
   go('feed');
 }
+/* Grid Bot solo se activa desde el dispositivo oficial activado o con
+   la cuenta @grids, para que nadie se haga pasar por Grid Bot. */
+function canSetBotFlag(){
+  var m=me();
+  return !!(m&&(isOfficialDevice()||m.username==='grids'));
+}
 function setOwnProfileFlag(field,value,btn){
   var m=me();
   if(!m||btn.disabled) return;
   /* Verificado: todo el que desbloquee el Modo desarrollador.
-     Oficial: solo @grids o una solicitud aceptada por @grids. */
+     Oficial: solo @grids o una solicitud aceptada por @grids.
+     Grid Bot (isBot): solo dispositivo oficial o la cuenta @grids. */
+  if(field==='isBot'&&!canSetBotFlag()){
+    toast('Grid Bot solo se activa desde el dispositivo oficial de grids o con la cuenta @grids.',7000);
+    return;
+  }
   if(field==='officialBadge'&&value&&!canUseOfficialBadge()){
     toast('La insignia Oficial solo la da grids. Manda tu solicitud con el botón “Mandar solicitud a grids” de este panel.');
     var reqCard=$('#officialRequestCard');
@@ -5360,9 +5797,14 @@ function setOwnProfileFlag(field,value,btn){
   btn.disabled=true;
   var update={updatedAt:serverTime()};
   update[field]=value;
+  /* Al activar Grid Bot se guarda también verified=true. El signo
+     Oficial se muestra en la interfaz por isBot, sin escribir
+     officialBadge=true (las reglas lo rechazarían para esta cuenta). */
+  if(field==='isBot'&&value) update.verified=true;
   fbDb.collection('users').doc(m.id).update(update).then(function(){
     var updated=Object.assign({},m);
     updated[field]=value;
+    if(field==='isBot'&&value) updated.verified=true;
     updated.updatedAt=Date.now();
     upsertOwnProfile(updated);
     saveProfileCache(updated);
@@ -5370,7 +5812,9 @@ function setOwnProfileFlag(field,value,btn){
     renderDeveloper($('#view'));
     toast(field==='verified'
       ?(value?'Ya estás verificado.':'Verificado quitado.')
-      :(value?'Insignia Oficial activada en tu perfil.':'Insignia Oficial quitada.'));
+      :field==='isBot'
+        ?(value?'Grid Bot activado: verificado, oficial y píldora «Bot · creado por grids» junto a tu nombre.':'Etiqueta de Grid Bot quitada de tu cuenta.')
+        :(value?'Insignia Oficial activada en tu perfil.':'Insignia Oficial quitada.'));
   }).catch(function(err){
     btn.disabled=false;
     toast(firebaseErrorMessage(err));
@@ -5466,6 +5910,10 @@ function renderDeveloper(v){
       ?'Tienes permiso de grids para usar la insignia «Oficial» en tu perfil.'
       :'La insignia «Oficial» es limitada: solo la activa @grids o una cuenta con solicitud aceptada por grids.')+'</span></div>'+
       '<button class="switch'+(m.officialBadge?' on':'')+'" id="devOfficial" role="switch" aria-checked="'+!!m.officialBadge+'" aria-label="Insignia Oficial"></button></div>'+
+    (canSetBotFlag()
+      ? '<div class="switch-row"><div class="tx"><b>Cuenta bot creada por grids (Grid Bot)</b><span>Marca tu propia cuenta como Grid Bot, el bot de grids. Lleva automáticamente el signo de verificado y el de oficial, además de la píldora «Bot · creado por grids», en tu perfil, tus posts, greels y la búsqueda. Tus videos salen en el feed Para ti de todos, en «videos de Grid Bot» del menú de las tres rayas y en greels. Solo aparece en el dispositivo oficial o con @grids, para que nadie se haga pasar por Grid Bot.</span></div>'+
+        '<button class="switch'+(m.isBot?' on':'')+'" id="devBot" role="switch" aria-checked="'+!!m.isBot+'" aria-label="Cuenta bot creada por grids"></button></div>'
+      : '')+
   '</div>'+
   officialRequestCardHTML(m)+
   officialAdminCardHTML(m)+
@@ -5501,6 +5949,8 @@ function renderDeveloper(v){
   '</div>';
   $('#devVerified',v).addEventListener('click',function(){ setOwnProfileFlag('verified',!me().verified,this); });
   $('#devOfficial',v).addEventListener('click',function(){ setOwnProfileFlag('officialBadge',!me().officialBadge,this); });
+  var devBotBtn=$('#devBot',v);
+  if(devBotBtn) devBotBtn.addEventListener('click',function(){ setOwnProfileFlag('isBot',!me().isBot,this); });
   var sendReq=$('#devSendOfficialRequest',v);
   if(sendReq) sendReq.addEventListener('click',function(){ sendOfficialRequest(this); });
   $$('[data-official-action]',v).forEach(function(b){
@@ -5688,7 +6138,7 @@ function saveNewProfileCache(authUser,name,username){
   saveProfileCache({
     id:authUser.uid,uid:authUser.uid,username:username,name:name,bio:'',
     avatarImg:null,decor:defaultDecor('libre'),
-    verified:false,officialBadge:false,
+    verified:false,officialBadge:false,isBot:false,
     createdAt:Date.now(),updatedAt:Date.now()
   });
 }
