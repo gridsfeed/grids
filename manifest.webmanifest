@@ -1,1 +1,16 @@
-{"name":"grids","short_name":"grids","start_url":"./","scope":"./","display":"standalone","background_color":"#0b0f0c","theme_color":"#0b0f0c","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "name": "greels",
+  "short_name": "greels",
+  "description": "greels: publica lo tuyo, Moments Now a pantalla completa y Moments Live en vivo.",
+  "lang": "es",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#F3F1F5",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
