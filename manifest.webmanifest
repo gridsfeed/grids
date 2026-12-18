@@ -1,7 +1,7 @@
 {
-  "name": "Nows",
-  "short_name": "Nows",
-  "description": "Nows: publica lo tuyo, Moments Now a pantalla completa y Moments Live en vivo.",
+  "name": "greeds",
+  "short_name": "greeds",
+  "description": "greeds: publica lo tuyo, videos a pantalla completa en Moments Now y en vivo en Moments Live.",
   "lang": "es",
   "start_url": ".",
   "scope": ".",
