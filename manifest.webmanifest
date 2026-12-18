@@ -1,7 +1,7 @@
 {
-  "name": "greeds",
-  "short_name": "greeds",
-  "description": "greeds: publica lo tuyo, videos a pantalla completa en Moments Now y en vivo en Moments Live.",
+  "name": "reeds",
+  "short_name": "reeds",
+  "description": "reeds: publica lo tuyo, videos a pantalla completa en greeds y en vivo en glives.",
   "lang": "es",
   "start_url": ".",
   "scope": ".",
