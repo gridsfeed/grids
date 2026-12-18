@@ -16,7 +16,7 @@
    index.html, para que el aviso de nueva versión compare bien. */
 'use strict';
 
-var VERSION = '2026.12.17.9';
+var VERSION = '2026.12.17.10';
 var CACHE = 'grids-cache-' + VERSION;
 
 self.addEventListener('install', function (event) {
