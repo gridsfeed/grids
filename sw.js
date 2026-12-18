@@ -1,4 +1,4 @@
-/* greels — service worker
+/* Nows — service worker
    Subir este archivo a GitHub JUNTO a index.html en cada publicación
    (y manifest.webmanifest + iconos, que ya están en el repo).
 
@@ -11,12 +11,12 @@
    recarga las ventanas abiertas para salir de la versión vieja sin
    que nadie tenga que borrar datos.
 
-   Al publicar una versión nueva de greels, sube también el número de
+   Al publicar una versión nueva de Nows, sube también el número de
    VERSION aquí y el de GRIDS_VERSION / meta grids-version en
    index.html, para que el aviso de nueva versión compare bien. */
 'use strict';
 
-var VERSION = '2026.12.17.12';
+var VERSION = '2026.12.17.14';
 var CACHE = 'grids-cache-' + VERSION;
 
 self.addEventListener('install', function (event) {

@@ -1,7 +1,7 @@
 {
-  "name": "greels",
-  "short_name": "greels",
-  "description": "greels: publica lo tuyo, Moments Now a pantalla completa y Moments Live en vivo.",
+  "name": "Nows",
+  "short_name": "Nows",
+  "description": "Nows: publica lo tuyo, Moments Now a pantalla completa y Moments Live en vivo.",
   "lang": "es",
   "start_url": ".",
   "scope": ".",
@@ -10,7 +10,17 @@
   "background_color": "#000000",
   "theme_color": "#F3F1F5",
   "icons": [
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
